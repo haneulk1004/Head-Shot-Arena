@@ -1,64 +1,48 @@
-# 🔫 Head-Shot Arena
+# Head-Shot Arena · V6
 
-**Head-Shot Arena**는 HTML5와 Three.js로 제작된 **3D 웹 기반 서바이벌 슈팅 게임**입니다.
-끊임없이 몰려오는 적들을 물리치고, 레벨업을 통해 무기를 강화하여 보스 **'INFERNO REACTOR'**를 격파하세요!
+**무기를 바꾸면 머리가 변신하고, 보스 코어를 모으면 몸체가 진화합니다.**  
+몰려오는 적을 피해 성장하고 보스 INFERNO REACTOR에 도전하는 3D 웹 서바이벌 게임입니다.
 
-![게임 스크린샷](https://github.com/user-attachments/assets/여기에_아까_복사한_이미지_주소를_넣으세요)
+[**V6 게임 다운로드**](https://github.com/haneulk1004/Head-Shot-Arena/raw/refs/heads/main/ArenaV6-WASD.html) · [모션 영상](Motion-v6.mp4) · [12가지 외형](Lineup-v6.jpg) · [사용 안내](Guide-v6.md)
 
-## 🎮 게임 플레이 (Play Now)
-별도의 설치 없이 웹 브라우저에서 바로 즐길 수 있습니다.
-👉 **[게임 하러 가기 (Click Here)](https://본인아이디.github.io/Head-Shot-Arena/)**
-*(위 링크는 GitHub Pages 설정 후 작동합니다)*
+![미니봇, 하이브리드, 타이탄의 동작을 비교하는 V6 모션 체험 화면](Motion-Lab.png)
 
-## ✨ 주요 특징 (Features)
+## 시작하기
 
-### 1. ⚔️ 다양한 무기 시스템
-상황에 맞춰 4가지 무기를 전략적으로 교체하세요.
-* **🗡️ Saber (1번):** 근접 공격용 광선검
-* **🔫 Pistol (2번):** 기본 권총 (밸런스형)
-* **🔥 Rifle (3번):** 빠른 연사 속도의 소총
-* **💣 Mecha Skull (4번):** 강력한 폭발 데미지를 주는 투척형 해골 폭탄
+1. [ArenaV6-WASD.html](ArenaV6-WASD.html)을 열고 오른쪽 위의 **Download raw file** 버튼으로 저장하세요.
+2. 저장한 HTML 파일을 WebGL이 지원되는 Chrome이나 Edge에서 여세요. 설치 없이 오프라인에서도 실행됩니다.
+3. **GAME START**로 게임을 시작하거나 **모션 체험**에서 세 단계의 이동과 변신을 비교하세요.
 
-### 2. 🤖 다양한 적과 보스 레이드
-* **Normal:** 일반적인 속도와 체력을 가진 적
-* **Fast:** 체력은 낮지만 빠르게 접근하는 적
-* **Melee:** 체력이 높고 덩치가 큰 근접 탱커
-* **Healer:** 동료를 치유하는 지원형 드론
-* **💀 BOSS - Inferno Reactor:** * 거대한 체력과 미사일/레이저 패턴 보유
-    * 체력이 50% 이하로 떨어지면 **'TITAN MODE'**로 폭주하며 패턴 변화
+## 조작 방법
 
-### 3. 🆙 성장 시스템 (Roguelike Elements)
-적을 처치하고 경험치를 모아 레벨업하세요. 매 레벨마다 랜덤한 업그레이드를 선택할 수 있습니다.
-* **공격력 / 연사 속도 / 이동 속도 증가**
-* **멀티샷 (Multishot):** 한 번에 여러 발 발사
-* **무기 스킨:** 골드, 네온, 플라즈마 등 특수 스킨 잠금 해제
+| 동작 | PC | 모바일 |
+| --- | --- | --- |
+| 이동 | WASD 또는 방향키 | 화면 왼쪽 드래그 |
+| 머리 교체 | 숫자 1~4 | 화면 상단 아이콘 |
+| 공격 | 범위 안의 적에게 자동 공격 | 자동 공격 또는 화면 오른쪽 터치 |
 
-### 4. 📱 크로스 플랫폼 지원
-* **PC:** 키보드(WASD) + 마우스 조작
-* **Mobile:** 가상 조이스틱(이동) + 터치(사격) 지원
+V6에서는 한글 입력 상태에서도 WASD 키 위치를 인식합니다. 모션 체험에서는 발판 위에서 동작을 확인하고, 일반 게임에서는 맵을 자유롭게 이동할 수 있습니다.
 
-## 🕹️ 조작 방법 (Controls)
+## 변신과 진화
 
-| 동작 | PC (키보드) | Mobile (터치) |
-| :--- | :--- | :--- |
-| **이동** | `W`, `A`, `S`, `D` | 화면 왼쪽 드래그 (가상 조이스틱) |
-| **공격** | 자동 조준 / 클릭 | 화면 오른쪽 터치 |
-| **무기 교체** | 숫자키 `1`, `2`, `3`, `4` | 화면 상단 무기 아이콘 터치 |
+![미니봇에서 하이브리드를 거쳐 타이탄으로 진화하는 모습](Evolution-v6.jpg)
 
-## 🛠️ 기술 스택 (Tech Stack)
-* **Core:** HTML5, CSS3, JavaScript (ES6+)
-* **3D Engine:** [Three.js](https://threejs.org/) (CDN)
-* **Effect:** Custom Particle System, Shader Materials
+- **머리 4종**　1 SABER · 2 PISTOL · 3 RIFLE · 4 MECHA SKULL
+- **몸체 3종**　MINI BOT으로 시작해 첫 번째 보스 코어를 획득하면 HYBRID, 두 번째에는 TITAN으로 진화합니다. 코어는 떨어진 뒤 5초 안에 획득하세요.
+- **레벨업**　일반 적과 빠른 적, 근접 탱커, 치유 드론을 상대하며 경험치를 모으세요. 레벨을 올리면 능력 강화와 스킨 등 무작위로 제시된 항목에서 하나를 선택할 수 있습니다.
 
-## 🚀 설치 및 실행 (Local Run)
-이 게임은 단일 HTML 파일로 구성되어 있어 실행이 매우 간편합니다.
+## 개발 및 테스트
 
-1.  이 저장소를 클론합니다.
-    ```bash
-    git clone [https://github.com/YourID/Head-Shot-Arena.git](https://github.com/YourID/Head-Shot-Arena.git)
-    ```
-2.  `index.html` 파일을 더블 클릭하거나 브라우저로 엽니다.
-3.  게임 시작!
+HTML5, CSS, JavaScript, Three.js r128을 사용합니다. [index.html](index.html)은 외부 CDN을 사용하는 개발용 파일입니다. [쇼룸](Showroom-v6.html)에서는 캐릭터를 회전하고 확대할 수 있습니다.
 
----
-Made with ❤️ by [하늘]
+```bash
+git clone https://github.com/haneulk1004/Head-Shot-Arena.git
+cd Head-Shot-Arena
+npm ci
+npx playwright install chromium
+npm test
+```
+
+[버전 6](https://github.com/haneulk1004/Head-Shot-Arena/tree/v6) · [버전 5](https://github.com/haneulk1004/Head-Shot-Arena/tree/v5)
+
+Made with ❤️ by 하늘
