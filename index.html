@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Head-Shot Arena · Evolution VI</title>
+    <title>Head-Shot Arena · V7.2 Hybrid</title>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&display=swap" rel="stylesheet">
     <style>
         body { margin: 0; overflow: hidden; background: #2f3542; user-select: none; font-family: 'Segoe UI', sans-serif; }
@@ -326,16 +326,30 @@ body.inlab #ui-layer,body.inlab #level-display,body.inlab #game-timer,body.inlab
 
     <div id="start-screen" class="fullscreen-overlay">
         <h1>HEAD-SHOT <i>ARENA</i></h1>
-        <p style="color:#ccc; font-size:20px;">V6　/　MOTION UPDATE</p>
+        <p style="color:#ccc; font-size:20px;">V7.2　/　HYBRID PREVIEW</p>
         <div id="start-volume-control">
             <label for="volume-slider">SYSTEM VOLUME: <span id="volume-val" style="color:#fff">40%</span></label>
             <input type="range" id="volume-slider" min="0" max="100" value="40">
         </div>
         <button onclick="startGame()">GAME START</button><small style="margin:10px 0;color:#a9c5dc">이동　W A S D　/　방향키　/　왼쪽 터치</small>
+        <button id="open7" style="background:#ff9463;margin-top:8px">V7 적 5종 보기　↗</button>
         <button id="openLab">모션 체험　↗</button>
     </div>
 
-    <div id="levelup-screen" class="fullscreen-overlay">
+    <style>
+#exhibit{position:fixed;inset:0;z-index:400;color:#f1f5fa;font:700 14px Arial,sans-serif;text-align:center;touch-action:none;pointer-events:auto;cursor:grab}
+#exhibit header{margin:4vh auto;pointer-events:none}
+#exhibit b{color:#ff986b;letter-spacing:3px;font:700 12px monospace}
+#exhibit h2{font-size:clamp(16px,3vw,27px);margin:8px 0}
+#exhibit footer{position:absolute;bottom:4vh;width:100%;color:#a5bbd2;font-size:12px}
+#exhibit button{padding:11px 16px;margin:12px 3px 0;border:1px solid #52667c;background:#233345;color:white;box-shadow:none;border-radius:8px;font:700 14px Arial}
+#exhibit #close7{background:#ff986b;color:#111926}
+@media(max-width:480px){#exhibit button{padding:11px 7px;margin:10px 2px 0;font-size:12px}}
+@media(max-height:460px){#exhibit header{margin:5px}#exhibit b,#exhibit span{display:none}#exhibit footer{bottom:5px}}
+</style>
+<section id="exhibit" hidden><header><b>V7.2　/　HYBRID</b><h2>추격형　 ×　 중장갑형</h2></header>
+<footer><span>좌우로 드래그해 회전</span><div><button id="focus7">추격형 확대</button><button id="angle7">전투 시점</button><button id="walk7">걷기</button><button id="close7">돌아가기</button></div></footer></section>
+<div id="levelup-screen" class="fullscreen-overlay">
         <h1 style="font-size: 40px; color:#00d2d3;">LEVEL UP!</h1>
         <p style="color:#fff;">SELECT UPGRADE MODULE</p>
         <div class="card-container" id="upgrade-cards"></div>
@@ -712,7 +726,7 @@ body.inlab #ui-layer,body.inlab #level-display,body.inlab #game-timer,body.inlab
                         if(child.material.map && child.material.map !== holoTexture && child.material.map !== floor.material.map) child.material.map.dispose();
                         if (Array.isArray(child.material)) child.material.forEach(m => m.dispose());
                         else if(child.material) child.material.dispose();
-                        if(child.geometry) child.geometry.dispose();
+                        if(child.geometry && !child.geometry.userData.hybrid) child.geometry.dispose();
                     }
                 }
             });
@@ -1408,6 +1422,415 @@ function cue(what){
 return {select,transform,tick,strike(){shot=rigTime()},damage(){hurt=rigTime()},type:()=>selected}
 }
 
+// D series. Bake each moving section once per class, including vertex colours.
+const hybridCache=new Map()
+function hybridParts(type,detail){
+ const fast=type==='fast',medic=type==='healer',boss=type==='boss',heavy=type==='melee'||boss
+ const id=type+':'+detail
+ if(hybridCache.has(id))return hybridCache.get(id)
+ const red=fast?0xc84112:boss?0x812023:0x993025,edge=0xee5932,rust=0x722720,dark=0x211d24,steel=0x534951,
+ iron=0x887777,bone=0xe1bd90,root=0xae7753,amber=medic?0x0df987:fast?0xff9707:0xff5804,hot=0xffda39
+ const parts={},V=THREE.Vector3
+ let pos=[],rgb=[],norm=[],finish=[]
+ function add(g,c,x=0,y=0,z=0,rx=0,ry=0,rz=0){
+  if(g.index)g=g.toNonIndexed()
+  if(!g.attributes.normal)g.computeVertexNormals()
+  const enamel=c===red||c===rust||c===edge
+  const luminous=c===hot||c===amber
+  for(let i=0;i<g.attributes.normal.count;i++){
+   const z=Math.abs(g.attributes.normal.getZ(i))
+   finish.push(c===bone||luminous?0:1,enamel&&z>.05&&z<.98?1:0,luminous?1:0)
+  }
+  g.rotateX(rx);g.rotateY(ry);g.rotateZ(rz);g.translate(x,y,z)
+  const col=new THREE.Color(c).multiplyScalar(c===hot?1.85:c===amber?1.48:1)
+  norm.push(...g.attributes.normal.array)
+  pos.push(...g.attributes.position.array)
+  if(g.attributes.color)rgb.push(...g.attributes.color.array)
+  else for(let i=0;i<g.attributes.position.count;i++)rgb.push(col.r,col.g,col.b)
+ }
+ function bake(name){
+  const g=new THREE.BufferGeometry()
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3))
+  g.setAttribute('color',new THREE.Float32BufferAttribute(rgb,3))
+  g.setAttribute('normal',new THREE.Float32BufferAttribute(norm,3))
+  g.setAttribute('finish',new THREE.Float32BufferAttribute(finish,3))
+  g.userData.hybrid=true;norm=[];finish=[]
+  parts[name]=g;pos=[];rgb=[]
+ }
+ // Chamfered plates with a narrow bevel on both faces.
+ function plate(c,x,y,z,w,h,d,tilt=0,pitch=0){
+  if(!detail && Math.min(w,h,d)<.145 && !pitch)return bar(c,x,y,z,w,h,d,tilt)
+  let a=w/2,b=h/2,k=Math.min(a,b)*.34,f=Math.min(k*.48,d*.18)
+  let shape=new THREE.Shape([[-a+k,b],[a-k,b],[a,b-k],[a,k-b],[a-k,-b],[k-a,-b],[-a,k-b],[-a,b-k]].map(p=>new THREE.Vector2(...p)))
+  const g=new THREE.ExtrudeGeometry(shape,{depth:d-2*f,bevelSize:f,bevelThickness:f,bevelSegments:1,steps:1})
+  add(g.translate(0,0,f-d/2),c,x,y,z,pitch,0,tilt)
+ }
+ function bar(c,x,y,z,w,h,d,angle=0){add(new THREE.BoxGeometry(w,h,d),c,x,y,z,0,0,angle)}
+ function disc(c,x,y,z,r,d){add(new THREE.CylinderGeometry(r,r,d,10),c,x,y,z,Math.PI/2)}
+ // Sweep continuously along the centreline. A raised keel runs down the outer shell.
+ function horn(side,...points){
+  const path=new THREE.CatmullRomCurve3(points.map(([x,y,z])=>new V(x*side,y,z)))
+  const subdivisions=detail?4:2, steps=(points.length-1)*subdivisions,N=detail?12:7
+  const vertices=[],indices=[],tints=[]
+  const low=new THREE.Color(0x854536),mid=new THREE.Color(0xc39468),tip=new THREE.Color(0xffe4b8)
+  for(let i=0;i<=steps;i++){
+   const u=i/steps,k=Math.min(points.length-2,Math.floor(i/subdivisions)),f=i/subdivisions-k
+   const radius=THREE.MathUtils.lerp(points[k][3],points[k+1][3],f)
+   const center=path.getPoint(u),axis=path.getTangent(u)
+   const normal=new V(0,0,1).projectOnPlane(axis).normalize(),bin=new V().crossVectors(axis,normal)
+   for(let j=0;j<N;j++){
+    const a=2*Math.PI*j/N
+    let pt=center.clone().addScaledVector(normal,radius*Math.cos(a)*(j===0?1.24:.85)).addScaledVector(bin,radius*Math.sin(a))
+    vertices.push(...pt.toArray())
+    const tint=u<.32?low.clone().lerp(mid,u/.32):mid.clone().lerp(tip,(u-.32)/.68)
+    tint.multiplyScalar(j===0?1.2:j===1||j===N-1?.82:1)
+    tints.push(...tint.toArray())
+    if(i){
+     const m=(i-1)*N+j,n=(i-1)*N+(j+1)%N
+     indices.push(m,n,m+N,n,n+N,m+N)
+    }
+   }
+  }
+  const shell=new THREE.BufferGeometry()
+  shell.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3))
+  shell.setAttribute('color',new THREE.Float32BufferAttribute(tints,3))
+  shell.setIndex(indices);shell.computeVertexNormals()
+  add(shell,bone)
+ }
+ if(medic){
+  plate(steel,0,0,0,1.1,.74,.86)
+  plate(red,0,.19,-.045,1.22,.49,.91)
+  plate(dark,0,.025,.439,.858,.56,.12)
+  bar(amber,0,.025,.511,.44,.13,.032)
+  bar(amber,0,.025,.512,.133,.43,.031)
+  bar(amber,0,.47,0,.51,.026,.143)
+  bar(amber,0,.47,0,.143,.026,.51)
+  bar(amber,0,.103,-.524,.435,.12,.03)
+  bar(amber,0,.103,-.524,.127,.407,.03)
+  for(const s of [-1,1]){
+   bar(steel,s*.75,.07,0,.48,.18,.24)
+   plate(red,s*1.185,.05,0,.705,.25,.73)
+   add(new THREE.TorusGeometry(.52,.097,6,24),dark,s*1.185,.25,0,Math.PI/2)
+   add(new THREE.TorusGeometry(.515,.041,5,24),amber,s*1.185,.33,0,Math.PI/2)
+   horn(s,[.41,-.07,.18,.14],[.56,-.28,.27,.119],[.49,-.55,.31,.086],[.33,-.75,.36,.003])
+   horn(s,[.42,.13,-.31,.15],[.54,.355,-.364,.109],[.6,.59,-.47,.063],[.49,.76,-.58,.002])
+  }
+  add(new THREE.OctahedronGeometry(.268),amber,0,-.477,0)
+  bake('hull')
+  for(let j=0;j<3;j++){
+   const t=j*Math.PI/3
+   add(new THREE.BoxGeometry(.87,.038,.106),iron,0,0,0,0,t)
+  }
+  add(new THREE.CylinderGeometry(.127,.163,.14,8),red)
+  bake('fan')
+  hybridCache.set(id,parts)
+  return parts
+ }
+ const H=heavy
+ // Torso and sunken power cell.
+ plate(dark,0,1.55,0,H?1.29:.73,1,.64)
+ plate(steel,0,1.12,0,.62,.31,.48)
+ plate(red,0,1.85,.08,H?1.36:.87,.59,.68)
+ plate(rust,0,1.7,-.34,.65,.66,.18)
+ for(let j=0;j<3;j++){
+  bar(dark,0,1.97-j*.115,.43,.34,.061,.035)
+  bar(dark,0,1.85-j*.12,-.444,.46,.055,.03)
+ }
+ let y=H?1.63:1.39,r=H?.39:.211
+ for(const [c,k,z] of [[dark,1.15,.44],[rust,.96,.49],[amber,.78,.54],[0xd5370b,.59,.56],[hot,.42,.59]])disc(c,0,y,z,r*k,.075)
+ for(let i=0;i<8;i++){
+  let t=i*Math.PI/4
+  const rim=(c,dist,z,w,h)=>bar(c,Math.sin(t)*r*dist,y+Math.cos(t)*r*dist,z,w*r,h*r,.046,-t)
+  rim(steel,.98,.559,.57,.19)
+  rim(dark,.74,.598,.066,.22)
+  if(H)rim(iron,.97,.591,.126,.09)
+ }
+ add(new THREE.IcosahedronGeometry(r*.38,1),hot,0,y,.569)
+ for(const s of [-1,1]){
+  for(let j=0;j<3;j++)bar(dark,s*.316,1.97-j*.115,.43,.105,.052,.03,s*.37)
+  plate(steel,s*(H?.76:.565),1.94,0,.34,.39,.51)
+  plate(red,s*(H?.98:.71),2.07,0,H?.55:.38,H?.55:.35,H?.82:.63,-s*.65)
+  const sx=s*(H?.98:.71),sz=H?.449:.353
+  bar(rust,sx,2.019,sz,.272,.034,.012,-s*.65)
+  bar(iron,sx,2.017,sz+.009,.18,.009,.012,-s*.65)
+  plate(rust,s*(H?1.105:.785),1.866,-.044,H?.434:.26,.238,H?.735:.537,-s*.41)
+  bar(edge,s*(H?1.13:.79),2.1,H?.426:.33,.048,.24,.02,-s*.65)
+  for(let j of [-1,1])disc(iron,s*(H?.94:.684)+j*.068,2.12-j*s*.055,H?.435:.34,.03,.035)
+  if(H||s===1){
+   let x=H?.68:.62
+   horn(s,[x,1.88,.12,.21],[x+.045,2.11,.15,.245],[x+.11,2.32,.12,.135],[x+.10,2.55,.135,.095],[x-.064,2.775,.161,.002])
+   horn(s,[x-.12,1.95,.25,.15],[x+.08,2.14,.285,.127],[x+.26,2.24,.29,.092],[x+.34,2.42,.22,.003])
+   horn(s,[x+.1,2.12,.25,.15],[x,2.06,.34,.115],[x-.12,1.94,.41,.07],[x-.14,1.77,.42,.002])
+   horn(s,[x+.18,1.99,.04,.097],[x+.215,2.13,-.08,.145],[x+.25,2.35,-.16,.085],[x+.145,2.59,-.242,.003])
+   if(H){
+    horn(s,[.77,2,.29,.18],[.56,2.06,.43,.135],[.26,1.98,.54,.097],[0,1.83,.63,.003])
+    horn(s,[.74,1.45,.22,.13],[.61,1.68,.41,.135],[.48,1.79,.52,.08],[.285,1.81,.6,.003])
+    horn(s,[.68,1.57,.24,.14],[.52,1.43,.39,.11],[.45,1.28,.46,.073],[.32,1.17,.4,.002])
+   }
+  }
+ }
+ if(H){
+  for(const s of [-1,1]){
+   horn(s,[.015,2.115,.452,.113],[.095,2.041,.57,.108],[.055,1.91,.653,.078],[0,1.74,.714,.002])
+   horn(s,[.32,1.07,.25,.092],[.41,1.18,.335,.11],[.325,1.3,.47,.067],[.18,1.32,.552,.002])
+  }
+ }
+ // The upper back is visible for enemies approaching from the foreground.
+ for(const s of [-1,1]){
+  bar(steel,s*.292,1.7,-.458,.052,.475,.058)
+  for(let j of [-1,1])disc(iron,s*.29,1.7+j*.19,-.494,.022,.02)
+  const x=H?.98:.71
+  bar(rust,s*x,2.052,H?-.45:-.35,.255,.071,.025,-s*.65)
+  for(let j of [-1,1])disc(iron,s*x+j*.09,2.05-s*j*.065,H?-.468:-.365,.02,.02)
+  if(H||s===1){
+   const a=H?.75:.54
+   horn(s,[a,2.18,-.14,.114],[a-.061,2.03,-.32,.133],[a-.155,1.873,-.434,.086],[.28,1.802,-.477,.003])
+   if(H)horn(s,[.565,1.88,-.247,.121],[.54,1.67,-.369,.102],[.437,1.531,-.386,.075],[.246,1.36,-.412,.002])
+  }
+ }
+ for(let i=0;i<3;i++)bar(amber,0,1.84-i*.12,-.464,.31,.014,.01)
+ if(fast)for(const s of [-1,1]){
+  plate(rust,s*.498,2.04,-.312,.28,.416,.987,-s*.31,.39)
+  horn(s,[.51,2.01,-.08,.108],[.688,2.28,-.33,.112],[.88,2.49,-.669,.08],[1.03,2.65,-1.119,.003])
+  horn(s,[.63,2.11,-.15,.099],[.803,2.28,-.42,.081],[1.037,2.39,-.815,.003])
+  bar(amber,s*.556,2.22,-.35,.083,.054,.59,-s*.21)
+ }
+ if(boss)for(const s of [-1,1]){
+  plate(steel,s*1.037,2.309,-.348,.522,.85,.566,-s*.458)
+  plate(red,s*1.157,2.49,-.362,.494,.678,.592,-s*.458)
+  for(let i=0;i<3;i++)bar(amber,s*1.16,2.39+i*.112,-.033,.308,.052,.052,-s*.36)
+  horn(s,[1.03,2.292,.03,.18],[1.338,2.483,.111,.171],[1.53,2.804,.104,.115],[1.57,3.23,.088,.003])
+  horn(s,[.663,2.22,-.316,.12],[.721,2.705,-.411,.133],[.64,3.011,-.533,.089],[.43,3.301,-.51,.003])
+  horn(s,[.81,1.85,.123,.129],[1.18,2.036,.411,.141],[1.517,2.259,.423,.003])
+ }
+ if(boss){
+  add(new THREE.TorusGeometry(.828,.086,6,24),steel,0,2.45,-.728)
+  add(new THREE.TorusGeometry(.825,.039,6,24),amber,0,2.45,-.641)
+  for(let i=-2;i<=2;i++){
+   const t=i*.419
+   plate(rust,.9*Math.sin(t),2.45+.9*Math.cos(t),-.722,.173,.228,.167,-t)
+   bar(hot,.9*Math.sin(t),2.45+.9*Math.cos(t),-.622,.072,.133,.028,-t)
+  }
+ }
+ bake('torso')
+ // Recessed horizontal sensor with a bright inner line.
+ plate(dark,0,0,0,.65,.46,.64)
+ plate(red,0,.06,-.045,.71,.46,.6)
+ plate(steel,0,0,.284,.67,.392,.135)
+ plate(0x100f16,0,0,.365,.55,.268,.055)
+ bar(amber,0,0,.402,.424,.091,.03)
+ bar(hot,0,.006,.423,.358,.038,.01)
+ for(const s of [-1,1]){
+  disc(iron,s*.289,.14,.362,.018,.022)
+  disc(iron,s*.289,-.14,.362,.018,.022)
+  bar(rust,s*.228,.331,-.04,.027,.024,.5)
+  bar(iron,s*.23,.337,.144,.057,.018,.055)
+  for(const [offset,r,c] of [[.417,.096,dark],[.436,.061,iron],[.452,.035,rust]])
+   add(new THREE.CylinderGeometry(r,r,.024,10),c,s*offset,-.025,-.09,0,0,Math.PI/2)
+  add(new THREE.CylinderGeometry(.127,.127,.087,10),steel,s*.37,-.025,-.09,0,0,Math.PI/2)
+ }
+ for(let j=-1;j<=1;j++)bar(dark,0,.33,-.10+j*.06,.227,.018,.029)
+ plate(dark,0,.025,-.37,.465,.195,.056)
+ for(let j=-1;j<=1;j++)bar(steel,0,.02+j*.053,-.407,.34,.025,.022)
+ for(let j of [-1,1])disc(iron,.282*j,.074,-.368,.025,.018)
+ bake('visor')
+ for(const s of [-1,1]){
+  plate(dark,0,-.33,0,.217,.68,.23,-s*.22)
+  bar(iron,s*.095,-.345,.09,.072,.475,.08,-s*.22)
+  disc(steel,s*.094,-.57,.046,.154,.26)
+  plate(red,s*.12,-.805,.113,H?.48:.288,H?.58:.39,H?.47:.332,s*.08,-.24)
+  bar(amber,s*.12,-.8,H?.368:.298,.05,.22,.03)
+  if(H||s===1){
+   horn(s,[.17,-.85,.389,.14],[.21,-.68,.394,.122],[.175,-.56,.23,.063],[.085,-.45,.22,.002])
+   horn(s,[.25,-.74,.413,.109],[.11,-.74,.441,.084],[-.026,-.81,.41,.06],[-.06,-.97,.33,.002])
+  }
+  if(H){
+   plate(rust,s*.118,-.985,.375,.438,.145,.183,s*.05)
+   for(let k of [-1,0,1])bar(amber,s*.118+k*.103,-.99,.478,.049,.073,.014)
+   horn(s,[.24,-.97,.254,.098],[.304,-.803,.335,.091],[.362,-.685,.308,.054],[.32,-.548,.268,.004])
+  }
+  plate(dark,s*.117,-1.1,.238,H?.52:.235,H?.45:.223,H?.53:.244)
+  if(H){
+   for(let j=-1;j<=1;j++){
+    plate(steel,s*.12+j*.158,-1.21,.483,.123,.245,.155)
+    bar(amber,s*.12+j*.158,-1.086,.565,.074,.064,.017)
+   }
+  }else for(let j of [-1,1])horn(s,[.12,-1.12,.25,.06],[.12+j*.128,-1.21,.32,.064],[.12+j*.147,-1.34,.35,.045],[.12+j*.062,-1.51,.42,.002])
+  if(H)for(let j of [-1,0,1])bar(steel,s*.11,-.86+j*.07,-.126,.21,.032,.036,s*.09)
+  if(fast)horn(s,[.143,-.62,.122,.104],[.29,-.789,.213,.095],[.369,-1.093,.3,.061],[.332,-1.527,.53,.003])
+  bake('arm'+s)
+  plate(dark,0,-.27,.043,H?.39:.236,.55,.32,0,-.28)
+  plate(red,s*.038,-.235,.184,H?.35:.26,.38,.214,s*.18)
+  if(H)horn(s,[.17,-.415,.26,.12],[.19,-.23,.36,.118],[.13,-.05,.36,.08],[.025,.038,.26,.002])
+  for(let j of [-1,1])disc(steel,j*.081,-.36,.307,.02,.03)
+  bar(rust,0,-.302,.304,.147,.031,.02)
+  disc(steel,0,-.496,.12,.126,.212)
+  plate(rust,0,-.795,.105,H?.35:.19,.168,.086,0,.23)
+  for(const side of [-1,1])bar(iron,side*(H?.15:.083),-.637,.031,.035,.234,.037)
+  disc(dark,0,-.496,.237,.092,.037)
+  disc(iron,0,-.496,.259,.047,.025)
+  plate(steel,0,-.68,0,H?.32:.169,.396,.19,0,.52)
+  plate(H?red:rust,0,-.841,-.043,H?.367:.207,.225,.257)
+  plate(dark,0,-.992,.022,H?.46:.303,.185,.49)
+  for(let j=-1;j<=1;j++)plate(H?red:iron,j*(H?.145:.096),-1.014,.214,H?.123:.081,.136,.201)
+  bake('leg'+s)
+ }
+ hybridCache.set(id,parts)
+ return parts
+}
+// One repeatable surface atlas shared by every D-series bot.
+let surfaceAtlas
+function hybridFinish(){
+ if(!surfaceAtlas){
+  const c=document.createElement('canvas');c.width=c.height=512
+  const ctx=c.getContext('2d'),d=ctx.createImageData(512,512)
+  let state=713
+  function rand(){state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296}
+  for(let i=0;i<d.data.length;i+=4){
+   d.data[i]=rand()*255;d.data[i+1]=0;d.data[i+2]=rand()*255;d.data[i+3]=255
+  }
+  ctx.putImageData(d,0,0)
+  for(let i=0;i<850;i++){
+   let x=rand()*512,y=rand()*512
+   ctx.strokeStyle='rgba(128,255,128,'+(.25+rand()*.65)+')'
+   ctx.lineWidth=rand()*1.55+.35
+   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+rand()*24-8,y+rand()*13-6);ctx.stroke()
+  }
+  surfaceAtlas=new THREE.CanvasTexture(c)
+  surfaceAtlas.wrapS=surfaceAtlas.wrapT=THREE.RepeatWrapping
+ }
+ const mat=new THREE.MeshPhongMaterial({vertexColors:true,shininess:38,specular:0x34373f,side:THREE.DoubleSide})
+ mat.userData.phase={value:0}
+ mat.onBeforeCompile=shader=>{
+  shader.uniforms.overload7=mat.userData.phase
+  shader.uniforms.atlas7={value:surfaceAtlas}
+  const shared='varying vec3 vFinish; varying vec2 vGrain;\n'
+  shader.vertexShader=shared+'attribute vec3 finish;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+   #include <begin_vertex>
+   vFinish=finish;
+   vGrain=vec2(position.x+position.z*.57,position.y-position.z*.83)*1.28;`)
+  shader.fragmentShader=shared+'uniform sampler2D atlas7; uniform float overload7;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+   #include <color_fragment>
+   vec3 tex=texture2D(atlas7,vGrain).rgb;
+   float noise=texture2D(atlas7,vGrain*.115).r;
+   float chip=smoothstep(.54,.83,tex.g+vFinish.y*(noise*.66+tex.b*.36));
+   float metal=vFinish.x;
+   float lightMask=vFinish.z;
+   diffuseColor.rgb*=.915+.135*tex.r+.14*(noise-.5);
+   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.51,.48,.47),chip*metal*.89);
+   diffuseColor.rgb+=vFinish.y*vec3(.103,.095,.091)*metal;
+   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.68,.14,1.4),overload7*lightMask);
+   totalEmissiveRadiance+=lightMask*diffuseColor.rgb*.51;`).replace('#include <lights_phong_fragment>',`
+   #include <lights_phong_fragment>
+   material.specularColor*=mix(.24,1.05,metal)*(.6+tex.b*.78+chip);
+   material.specularShininess=mix(17.,54.,metal);`).replace('#include <output_fragment>',`
+   float grazing=pow(1.-abs(dot(normal,normalize(vViewPosition))),3.);
+   outgoingLight+=vec3(.19,.235,.3)*grazing*(.4+metal);
+   #include <output_fragment>`)
+ }
+ return mat
+}
+
+function hybridRig(parent,type,detail=false){
+ const boss=type==='boss',fast=type==='fast',heavy=type==='melee'||boss
+ const parts=hybridParts(type,detail)
+ const mat=hybridFinish()
+ function section(name,p,x=0,y=0,z=0){
+  const m=new THREE.Mesh(parts[name],mat)
+  m.position.set(x,y,z);p.add(m);m.receiveShadow=true;m.castShadow=true;return m
+ }
+ const root=new THREE.Group();parent.add(root);root.scale.setScalar(.59)
+ if(type==='healer'){
+  const head=section('hull',root)
+  const fans=[-1,1].map(s=>section('fan',head,s*1.185,.268,0))
+  function pose(t,walk){
+   head.position.y=(detail?1.57:2.02)+.115*Math.sin(t)
+   head.rotation.x=walk?.14:0
+   head.rotation.z=.045*Math.sin(t*.74)
+   fans[0].rotation.y=t*3.62;fans[1].rotation.y=-t*3.62
+  }
+  pose(0,false)
+  return {head,pose,type}
+ }
+ if(fast)root.scale.set(.51,.553,.59)
+ const trunk=section('torso',root),head=section('visor',trunk,0,2.395,.144)
+ const limbs=[-1,1].map(s=>({s,arm:section('arm'+s,trunk,s*(heavy?.94:.668),1.916),leg:section('leg'+s,root,s*(heavy?.368:.26),1.09)}))
+ function pose(t,walk,attack=0){
+  let stride=walk?Math.sin(t):0
+  trunk.position.y=(walk?Math.abs(Math.cos(t))*.067:Math.sin(t)*.018)-.112*attack
+  trunk.rotation.y=stride*.079
+  if(fast){
+   trunk.rotation.x=.426
+   trunk.position.z=-.435
+   trunk.position.y+=.172
+   head.rotation.x=-.314
+  }
+  if(!fast)head.rotation.x=.045+Math.sin(t)*.031-attack*.18
+  for(let {s,arm,leg} of limbs){
+   let step=stride*s
+   leg.rotation.x=step*(heavy?.29:.431)
+   leg.position.y=1.09+(walk?Math.max(0,s*Math.cos(t))*.132:0)
+   arm.rotation.x=-.094-step*(heavy?.207:.403)-attack*(heavy||s===1?1.24:.35)
+   arm.rotation.z=s*(heavy?.121:.035)
+   if(fast){arm.rotation.x=.38-step*.512-attack*1.33;leg.rotation.x=step*.59}
+  }
+ }
+ pose(0,false)
+ return {pose,head,type,overload(){mat.userData.phase.value=1}}
+}
+let exhibit=null,viewOpen=false
+function makeExhibit(){
+ const world=new THREE.Scene(),cam=new THREE.OrthographicCamera(-2,2,2,-2,.01,50)
+ world.background=new THREE.Color(0x101925)
+ world.add(new THREE.HemisphereLight(0xeaf3ff,0x938298,.51))
+ for(const [x,y,z,c,v] of [[-4,8,5,0xffe4cf,.77],[4,3,-4,0x92caff,1.05],[0,1,5,0xffceb3,.29]]){
+  const l=new THREE.DirectionalLight(c,v);l.position.set(x,y,z);if(y===8){l.castShadow=true;l.shadow.mapSize.set(1024,1024);l.shadow.normalBias=.012} world.add(l)
+ }
+ const kinds=['normal','melee','fast','healer','boss']
+ const labels=['추격형','중장갑형','고속형','치유형','보스']
+ const pair=kinds.map((type,i)=>{
+  const g=new THREE.Group();world.add(g);g.position.x=i?1.03:-1.18
+  g.scale.setScalar([1,1.3,1,1.05,1.01][i])
+  const rig=hybridRig(g,type,true),stage=new THREE.Group();world.add(stage)
+  for(const [r,y,c] of [[.93,-.089,0x233344],[.89,-.061,0xd9603a],[.88,-.047,0x273342]]){
+   let m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,.09,64),new THREE.MeshPhongMaterial({color:c}))
+   m.position.set(g.position.x,y,0);m.receiveShadow=true;stage.add(m)
+  }
+  stage.visible=g.visible=i<2
+  return {g,rig,stage,origin:g.position.x}
+ })
+ let yaw=.46,down=null,high=false,walk=false
+ const el=id=>document.getElementById(id),pane=el('exhibit')
+ let focus=-1
+ el('focus7').onclick=e=>{
+  focus=focus===4?-1:focus+1
+  pane.querySelector('h2').textContent=focus<0?'추격형　 ×　 중장갑형':labels[focus]
+  e.target.textContent=focus===4?'함께 보기':labels[focus+1]+' 확대'
+  pair.forEach(({g,stage,origin},i)=>{
+   stage.visible=g.visible=focus<0?i<2:focus===i
+   stage.position.x=focus<0?0:-origin
+   g.position.x=focus<0?origin:0
+  })
+ }
+ pane.onpointerdown=e=>{if(e.target===pane){down=e.clientX;pane.setPointerCapture(e.pointerId)}}
+ pane.onpointermove=e=>{if(down!==null){yaw+=(e.clientX-down)*.013;down=e.clientX}}
+ pane.onlostpointercapture=()=>down=null
+ el('angle7').onclick=e=>{high=!high;e.target.textContent=high?'정면 시점':'전투 시점'}
+ el('walk7').onclick=e=>{walk=!walk;e.target.textContent=walk?'정지':'걷기'}
+ el('close7').onclick=()=>{document.body.classList.remove('inlab');viewOpen=false;pane.hidden=true;el('start-screen').style.display='flex';resetClock()}
+ return now=>{
+  const aspect=innerWidth/innerHeight,factor=focus===0||focus===2?.78:focus===3?.89:1,k=Math.max(factor*(focus<0?1.91:1.74),(focus<0?2.44:focus===0?1.04:1.27)/aspect,1.27*factor/Math.max(.25,1-164/innerHeight))
+  cam.left=-k*aspect;cam.right=k*aspect;cam.top=k;cam.bottom=-k;cam.updateProjectionMatrix()
+  cam.position.set(0,high?12:2.8,high?8:10);cam.lookAt(0,(high?.73:1)*factor,0)
+  pair.forEach(({g,rig},i)=>{if(!g.visible)return;g.rotation.y=yaw;rig.pose(now*(i===3?.005:walk?[.009,.0057,.016,.005,.0054][i]:.002),walk)})
+  renderer.render(world,cam)
+ }
+}
+document.getElementById('open7').onclick=()=>{
+ if(!exhibit)exhibit=makeExhibit()
+ document.getElementById('start-screen').style.display='none'
+ document.getElementById('exhibit').hidden=false;document.body.classList.add('inlab');viewOpen=true
+}
         class Character {
             constructor(color, x, z, isPlayer = false, type = 'normal') {
                 this.group = new THREE.Group();
@@ -1435,48 +1858,11 @@ return {select,transform,tick,strike(){shot=rigTime()},damage(){hurt=rigTime()},
                     color = 0x34495e;
                 }
 
-                const baseMat = new THREE.MeshToonMaterial({ color: color });
-                const skinMat = isPlayer ? MATS.skinPlayer : MATS.skinEnemy;
-                const gearMat = MATS.gear;
-
-                this.bodyGroup = new THREE.Group();
-                this.group.add(this.bodyGroup);
-
-                const bodyScale = (type === 'melee') ? [1.5, 1.0, 1.5] : (type === 'boss' ? [0.01, 0.01, 0.01] : (type === 'healer' ? [0.6, 0.6, 0.6] : [1, 1, 1]));
-                const bodyMat = isPlayer ? gearMat : (type === 'fast' ? MATS.matDirtySteel : (type === 'healer' ? MATS.healerBody : baseMat));
-                
-                // Healer does not use standard body sometimes, but let's stick to standard for simplicity
-                this.body = addMesh(this.bodyGroup, GEOS.charBody, bodyMat, { pos: [0, 0.7, 0], scale: bodyScale });
-                
-                this.headGroup = new THREE.Group();
-                this.headGroup.position.y = isPlayer ? 1.4 : 1.3;
-                this.bodyGroup.add(this.headGroup);
-                
-                const headScale = (type === 'melee') ? 0.5 : 1.0;
-                if (isPlayer) {
-                    this.baseHead = addMesh(this.headGroup, GEOS.charHead, baseMat, { scale: headScale });
-                } else if (type === 'healer') {
-                     // Healer has no head
-                     this.baseHead = new THREE.Group();
-                     this.headGroup.add(this.baseHead);
-                } else {
-                    this.baseHead = new THREE.Group(); 
-                    this.headGroup.add(this.baseHead);
-                }
-
-                const config = ATTACH_CONFIG[isPlayer ? 'player' : type];
-                if (config) {
-                    if (config.bodyGroup) config.bodyGroup.forEach(p => addMesh(this.bodyGroup, p.geo, p.mat.clone(), p)); 
-                    if (config.baseHead) config.baseHead.forEach(p => addMesh(this.baseHead, p.geo, p.mat.clone(), p)); 
-                    if (config.body) config.body.forEach(p => {
-                        const m = addMesh(this.body, p.geo, p.mat.clone(), p); 
-                        if (p.name === 'bossCore') this.bossCore = m;
-                    });
-                }
-
-                if (isPlayer) {
-                    // Companion is managed by the player rig.
-                } else if (type === 'boss') {
+                if(!isPlayer){
+                    this.bodyGroup=new THREE.Group()
+                    this.group.add(this.bodyGroup)
+                    this.hybrid=hybridRig(this.bodyGroup,type)
+                    if(type==='boss'){
                     this.laserTimer = 0;
                     this.isFiringLaser = false;
                     this.laserMesh = addMesh(this.group, GEOS.bossLaser, MATS.bossLaser, { pos: [0, 2.0, 0.5], rot: [Math.PI/2, 0, 0], castShadow: false });
@@ -1485,40 +1871,33 @@ return {select,transform,tick,strike(){shot=rigTime()},damage(){hurt=rigTime()},
                     this.bossLight = new THREE.PointLight(0xff3300, 3.0, 20); 
                     this.bossLight.position.set(0, 2, 0);
                     this.group.add(this.bossLight);
-                    this.group.scale.setScalar(3.5); 
+                    }
+                    if(type==='healer')this.group.position.y=1
+                    this.group.position.set(x,0,z)
+                    scene.add(this.group)
+                    return
                 }
-
-                const limbX = (type === 'boss') ? 0.8 : 0.5;
-                const limbY = (type === 'boss') ? 0.5 : 0.9;
-                const rArmScale = (type === 'normal') ? 2.0 : 1.0;
-
-                this.leftHand = addMesh(this.bodyGroup, GEOS.limbSmall, skinMat, { pos: [-limbX, limbY, 0.2] });
-                if (config && config.leftArm) config.leftArm.forEach(p => addMesh(this.leftHand, p.geo, p.mat.clone(), p)); 
-
-                this.rightHand = addMesh(this.bodyGroup, GEOS.limbSmall, skinMat, { pos: [limbX, limbY, 0.2], scale: rArmScale });
-                if (config && config.rightArm) config.rightArm.forEach(p => addMesh(this.rightHand, p.geo, p.mat.clone(), p)); 
-
-                this.leftFoot = addMesh(this.group, GEOS.charFoot, gearMat, { pos: [-0.25, 0.1, 0] });
-                this.rightFoot = addMesh(this.group, GEOS.charFoot, gearMat, { pos: [0.25, 0.1, 0] });
-                
-                if (type === 'healer') {
-                    // Healer floats, no feet needed usually, but keep for simplicity or hide
-                    this.leftFoot.visible = false;
-                    this.rightFoot.visible = false;
-                    this.bodyGroup.position.y = 1.0;
-                }
-
-                this.group.position.set(x, 0, z);
-                scene.add(this.group);
-                
-                if(isPlayer){
-                    this.bodyGroup.clear();this.headGroup.clear();this.bodyGroup.add(this.headGroup);
-                    this.group.remove(this.leftFoot,this.rightFoot);
-                    this.rig=arenaRig(this);this.setWeaponMesh('pistol');
-                }
+                this.bodyGroup=new THREE.Group()
+                this.headGroup=new THREE.Group()
+                this.group.add(this.bodyGroup)
+                this.bodyGroup.add(this.headGroup)
+                this.group.position.set(x,0,z)
+                scene.add(this.group)
+                this.rig=arenaRig(this)
+                this.setWeaponMesh('pistol')
             }
 
             animateWalk(isMoving) {
+                if(this.hybrid){
+                    this.walkCycle+=this.type==='healer'?.084:isMoving?(this.type==='fast'?.265:this.type==='boss'?.091:this.type==='melee'?.095:.15):.034
+                    if(this.type==='healer')this.group.position.y=1+.3*Math.sin(Date.now()*.005)
+                    if(this.type==='boss' && isMoving){
+                        if(this.isPhase2 && Math.random()<.15)spawnMagmaTrail(this.group.position)
+                        if(Math.sin(this.walkCycle)>.9){camera.position.y-=.15;createDust(this.group.position)}
+                    }
+                    this.hybrid.pose(this.walkCycle,isMoving)
+                    return
+                }
                 let currentSpeed = playerStats.speed;
                 const speedMult = this.isPlayer ? (currentSpeed / 0.09) * 1.5 : (this.speed / 0.03); 
                 
@@ -1620,7 +1999,7 @@ return {select,transform,tick,strike(){shot=rigTime()},damage(){hurt=rigTime()},
                         if (dist < 5.0) {
                             // Heal
                             if (this.healCooldown <= 0) {
-                                target.hp = Math.min(target.maxHp, target.hp + this.typeData.healAmount || 5); // Heal 5
+                                target.hp = Math.min(target.maxHp, target.hp + (this.typeData.healAmount ?? 5)); // Heal 5
                                 this.healCooldown = 60; // 1 sec cooldown
                                 AudioEngine.playHealBeam();
                                 // Visual Beam
@@ -1667,13 +2046,8 @@ return {select,transform,tick,strike(){shot=rigTime()},damage(){hurt=rigTime()},
                         msg.style.display = 'block';
                         setTimeout(() => msg.style.display = 'none', 3000);
                         
-                        // Visual update handled in animateWalk
-                        // Replace magma material with void material
-                        this.baseHead.children.forEach(c => {
-                             if(c.material === MATS.bossMagma) c.material = MATS.bossVoid;
-                        });
-                        this.leftArm.children.forEach(c => { if(c.material === MATS.bossMagma) c.material = MATS.bossVoid; });
-                        this.rightArm.children.forEach(c => { if(c.material === MATS.bossMagma) c.material = MATS.bossVoid; });
+                        this.hybrid.overload()
+                        this.bossLight.color.setHex(0x8e44ad)
                     }
 
                     this.laserTimer++;
@@ -1714,6 +2088,7 @@ return {select,transform,tick,strike(){shot=rigTime()},damage(){hurt=rigTime()},
                 const originalPos = this.bodyGroup.position.clone();
                 const originalRot = this.bodyGroup.rotation.x;
                 AudioEngine.playEnemyAttack(this.type);
+                if(this.hybrid)this.hybrid.pose(this.walkCycle,false,-.4)
                 
                 setTimeout(() => {
                     this.bodyGroup.rotation.x = (this.type === 'melee' || this.type === 'boss') ? -0.5 : -0.3;
@@ -1721,13 +2096,19 @@ return {select,transform,tick,strike(){shot=rigTime()},damage(){hurt=rigTime()},
                     else if (this.type === 'melee' || this.type === 'boss') this.bodyGroup.position.y = 1.5;
                 }, 0);
                 setTimeout(() => {
-                    this.bodyGroup.rotation.x = 0.5;
+                    if(this.hybrid){
+                        if(this.hp<=0)return
+                        this.hybrid.pose(this.walkCycle,false,1)
+                        this.bodyGroup.position.y=0
+                    }
+                    this.bodyGroup.rotation.x = this.hybrid?.18:0.5;
                     this.bodyGroup.position.z = (this.type === 'fast' || this.type === 'normal') ? 0.3 : 0;
                     if (this.type === 'melee' || this.type === 'boss') createDust(this.group.position.clone());
                     const distSq = this.group.position.distanceToSquared(target.group.position);
                     if (distSq < 6.25) dealDamageToPlayer();
                 }, 400);
                 setTimeout(() => {
+                    if(this.hybrid)this.hybrid.pose(this.walkCycle,false)
                     this.bodyGroup.position.copy(originalPos);
                     this.bodyGroup.rotation.x = originalRot;
                     this.isAttacking = false; 
@@ -2223,7 +2604,8 @@ labButton('openLab').onclick=()=>{
                 });
             };
 
-            applyFlash(enemy.bodyGroup);
+            if(enemy.hybrid)enemy.hybrid.head.material.emissive.setHex(0x888888)
+            else applyFlash(enemy.bodyGroup);
 
             const scaleFactor = enemy.type === 'boss' ? 1.05 : 1.2;
             enemy.group.scale.multiplyScalar(scaleFactor); 
@@ -2231,7 +2613,8 @@ labButton('openLab').onclick=()=>{
             setTimeout(() => { 
                 enemy.group.scale.multiplyScalar(1 / scaleFactor); 
                 if (enemy.hp > 0) {
-                    revertFlash(enemy.bodyGroup); 
+                    if(enemy.hybrid)enemy.hybrid.head.material.emissive.setHex(0)
+                    else revertFlash(enemy.bodyGroup); 
                 }
             }, 80);
 
@@ -2606,6 +2989,7 @@ labButton('openLab').onclick=()=>{
         function animate(now=performance.now()){
             if(isGameOver)return
             requestAnimationFrame(animate)
+            if(viewOpen){exhibit(now);return}
             if(labActive){labDraw(now);return}
             if(!isGameStarted||isPaused||document.hidden){resetClock();return}
             advanceWorld(now)

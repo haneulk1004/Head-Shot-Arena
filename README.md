@@ -1,15 +1,23 @@
-# Head-Shot Arena · V6
+# Head-Shot Arena · V7.2
 
 **무기를 바꾸면 머리가 변신하고, 보스 코어를 모으면 몸체가 진화합니다.**  
 몰려오는 적을 피해 성장하고 보스 INFERNO REACTOR에 도전하는 3D 웹 서바이벌 게임입니다.
 
-[**V6 게임 다운로드**](https://github.com/haneulk1004/Head-Shot-Arena/raw/refs/heads/main/ArenaV6-WASD.html) · [모션 영상](Motion-v6.mp4) · [12가지 외형](Lineup-v6.jpg) · [사용 안내](Guide-v6.md)
+[**V7.2 게임 다운로드**](https://github.com/haneulk1004/Head-Shot-Arena/raw/refs/heads/v7.2/Arena-V7.2.html) · [ZIP 다운로드](https://github.com/haneulk1004/Head-Shot-Arena/raw/refs/heads/v7.2/Arena-V7.2.zip) · [모션 영상](Motion-v6.mp4) · [12가지 외형](Lineup-v6.jpg) · [사용 안내](Guide-v6.md)
+
+## V7.2 생존 모드
+
+추격형, 중장갑형, 고속형, 치유형, 보스 모두 붉은 기계 장갑과 상아색 변이 장갑을 조합한 모델을 사용합니다. 시작 메뉴의 **V7 적 5종 보기**에서 확대 버튼을 눌러 각 모델을 비교하고 드래그로 회전해 보세요.
+
+![고속형, 치유형, 보스의 게임 내 모델](Enemies-v7.2.png)
+
+## 플레이어 모션 체험
 
 ![미니봇, 하이브리드, 타이탄의 동작을 비교하는 V6 모션 체험 화면](Motion-Lab.png)
 
 ## 시작하기
 
-1. [ArenaV6-WASD.html](ArenaV6-WASD.html)을 열고 오른쪽 위의 **Download raw file** 버튼으로 저장하세요.
+1. [Arena-V7.2.html](Arena-V7.2.html)을 열고 오른쪽 위의 **Download raw file** 버튼으로 저장하세요.
 2. 저장한 HTML 파일을 WebGL이 지원되는 Chrome이나 Edge에서 여세요. 설치 없이 오프라인에서도 실행됩니다.
 3. **GAME START**로 게임을 시작하거나 **모션 체험**에서 세 단계의 이동과 변신을 비교하세요.
 
@@ -21,7 +29,7 @@
 | 머리 교체 | 숫자 1~4 | 화면 상단 아이콘 |
 | 공격 | 범위 안의 적에게 자동 공격 | 자동 공격 또는 화면 오른쪽 터치 |
 
-V6에서는 한글 입력 상태에서도 WASD 키 위치를 인식합니다. 모션 체험에서는 발판 위에서 동작을 확인하고, 일반 게임에서는 맵을 자유롭게 이동할 수 있습니다.
+한글 입력 상태에서도 WASD 키 위치를 인식합니다. 모션 체험에서는 발판 위에서 동작을 확인하고, 일반 게임에서는 맵을 자유롭게 이동할 수 있습니다.
 
 ## 변신과 진화
 
@@ -43,6 +51,7 @@ npx playwright install chromium
 npm test
 ```
 
-[버전 6](https://github.com/haneulk1004/Head-Shot-Arena/tree/v6) · [버전 5](https://github.com/haneulk1004/Head-Shot-Arena/tree/v5)
+[V7.2 생존 모드 보관본](https://github.com/haneulk1004/Head-Shot-Arena/tree/v7.2) · [버전 6](https://github.com/haneulk1004/Head-Shot-Arena/tree/v6) · [버전 5](https://github.com/haneulk1004/Head-Shot-Arena/tree/v5)
 
 Made with ❤️ by 하늘
+
