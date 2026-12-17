@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Head-Shot Arena · V7.2 Hybrid</title>
+    <title>Head-Shot Arena · V7.3</title>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&display=swap" rel="stylesheet">
     <style>
         body { margin: 0; overflow: hidden; background: #2f3542; user-select: none; font-family: 'Segoe UI', sans-serif; }
@@ -200,12 +200,6 @@
             flex-direction: column;
             align-items: center;
         }
-        #result-summary #result-char-icon {
-            width: 80px; height: 80px; border-radius: 50%;
-            background: white; margin-bottom: 10px; border: 3px solid #e91e63;
-        }
-        #result-nickname { font-size: 24px; font-weight: 900; color: #fff; margin-bottom: 10px; }
-        #final-score-display { font-size: 32px; font-weight: 900; color: #2ecc71; text-shadow: 1px 1px 0 #000; }
     #start-screen h1{font-size:clamp(25px,6vw,70px);text-align:center}
 @media(max-width:780px){
  #top-hud{top:17px;left:10px;right:10px}
@@ -261,6 +255,32 @@
  #start-screen{justify-content:safe center}#start-screen p{margin-bottom:6px}
  #start-screen button{padding:10px;margin-top:7px}#start-volume-control{margin:4px auto}
 }
+
+        /* V7.3: 시작 안내 · 최고 기록 · 결과 화면 · 적 방향 표시 */
+        #start-objective { color:#dbeafb; font-size:15px; font-weight:700; text-align:center; margin:2px 16px 4px; line-height:1.5; word-break:keep-all; }
+        #start-best-record { color:#f1c40f; font-size:14px; font-weight:900; letter-spacing:.04em; margin:8px 16px 0; text-align:center; }
+        #start-controls { margin:10px 16px 0; color:#a9c5dc; font-size:13px; text-align:center; line-height:1.6; word-break:keep-all; }
+        #enemy-indicator { display:none; position:absolute; width:34px; height:34px; pointer-events:none; z-index:11; }
+        #enemy-indicator .indicator-arrow { border-left-width:11px; border-right-width:11px; border-bottom:28px solid #f5b041; filter:drop-shadow(0 0 8px rgba(245,176,65,.8)); }
+        #enemy-indicator .indicator-text { top:30px; color:#f5b041; font-size:10px; text-shadow:0 0 8px rgba(245,176,65,.8); }
+        .game-over-box { width:min(92vw, 460px); box-sizing:border-box; }
+        #result-record-badge { color:#f1c40f; font-size:18px; font-weight:900; margin-bottom:12px; word-break:keep-all; }
+        .result-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px 18px; width:100%; }
+        .result-item { background:rgba(255,255,255,.06); border-radius:10px; padding:10px 6px; }
+        .result-label { display:block; color:#9db7d7; font-size:12px; font-weight:700; letter-spacing:.08em; margin-bottom:4px; }
+        .result-value { display:block; color:#fff; font-size:26px; font-weight:900; }
+        #result-score { color:#2ecc71; }
+        @media (max-width:640px) {
+            .card-container { width:100%; box-sizing:border-box; padding:0 10px; gap:8px; margin-top:18px; }
+            .upgrade-card { flex:1 1 0; min-width:0; width:auto; height:210px; }
+            .card-icon { font-size:34px; margin-bottom:12px; }
+            .card-title { font-size:14px; text-align:center; word-break:keep-all; }
+            .card-desc { font-size:11px; padding:0 6px; }
+            #levelup-screen h1 { font-size:30px !important; }
+            .game-over-box { padding:28px 18px; }
+            .game-over-box h1 { font-size:38px; }
+            .result-value { font-size:21px; }
+        }
 body.inlab #ui-layer,body.inlab #level-display,body.inlab #game-timer,body.inlab #boss-timer-display,body.inlab #exp-container{display:none}
 </style>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
@@ -288,6 +308,11 @@ body.inlab #ui-layer,body.inlab #level-display,body.inlab #game-timer,body.inlab
     <div id="boss-indicator">
         <div class="indicator-arrow"></div>
         <div class="indicator-text">WARNING</div>
+    </div>
+
+    <div id="enemy-indicator">
+        <div class="indicator-arrow"></div>
+        <div class="indicator-text">ENEMY</div>
     </div>
 
     <div id="bomb-countdown"></div>
@@ -326,12 +351,15 @@ body.inlab #ui-layer,body.inlab #level-display,body.inlab #game-timer,body.inlab
 
     <div id="start-screen" class="fullscreen-overlay">
         <h1>HEAD-SHOT <i>ARENA</i></h1>
-        <p style="color:#ccc; font-size:20px;">V7.2　/　HYBRID PREVIEW</p>
+        <p style="color:#ccc; font-size:20px;">V7.3　/　HYBRID</p>
         <div id="start-volume-control">
             <label for="volume-slider">SYSTEM VOLUME: <span id="volume-val" style="color:#fff">40%</span></label>
             <input type="range" id="volume-slider" min="0" max="100" value="40">
         </div>
-        <button onclick="startGame()">GAME START</button><small style="margin:10px 0;color:#a9c5dc">이동　W A S D　/　방향키　/　왼쪽 터치</small>
+        <div id="start-objective">60초마다 보스가 옵니다. 코어를 모아 HYBRID, TITAN으로 진화하며 최대한 오래 살아남으세요.</div>
+        <div id="start-best-record">최고 기록 없음 — 첫 기록에 도전하세요</div>
+        <button onclick="startGame()">GAME START</button>
+        <small id="start-controls">이동 WASD / 방향키 / 왼쪽 드래그 · 무기 머리 교체 1~4 (모바일은 상단 슬롯 터치) · 공격은 자동</small>
         <button id="open7" style="background:#ff9463;margin-top:8px">V7 적 5종 보기　↗</button>
         <button id="openLab">모션 체험　↗</button>
     </div>
@@ -347,7 +375,7 @@ body.inlab #ui-layer,body.inlab #level-display,body.inlab #game-timer,body.inlab
 @media(max-width:480px){#exhibit button{padding:11px 7px;margin:10px 2px 0;font-size:12px}}
 @media(max-height:460px){#exhibit header{margin:5px}#exhibit b,#exhibit span{display:none}#exhibit footer{bottom:5px}}
 </style>
-<section id="exhibit" hidden><header><b>V7.2　/　HYBRID</b><h2>추격형　 ×　 중장갑형</h2></header>
+<section id="exhibit" hidden><header><b>V7.3　/　HYBRID</b><h2>추격형　 ×　 중장갑형</h2></header>
 <footer><span>좌우로 드래그해 회전</span><div><button id="focus7">추격형 확대</button><button id="angle7">전투 시점</button><button id="walk7">걷기</button><button id="close7">돌아가기</button></div></footer></section>
 <div id="levelup-screen" class="fullscreen-overlay">
         <h1 style="font-size: 40px; color:#00d2d3;">LEVEL UP!</h1>
@@ -358,14 +386,14 @@ body.inlab #ui-layer,body.inlab #level-display,body.inlab #game-timer,body.inlab
     <div id="game-over" class="fullscreen-overlay">
         <div class="game-over-box">
             <h1>GAME OVER</h1>
-            <p style="color:#fff; font-size:20px;">TIME: <span id="final-time">00:00</span></p>
-            <p style="color:#f1c40f; font-size:30px; font-weight:bold;">SCORE: <span id="final-score">0</span></p>
-            
             <div id="result-summary">
-                <img src="" id="result-char-icon" alt="선택 캐릭터">
-                <span id="result-nickname">Player</span>
-                <p style="margin: 5px 0 0 0; color: #fff;">총 점수</p>
-                <span id="final-score-display">0</span>
+                <div id="result-record-badge"></div>
+                <div class="result-grid">
+                    <div class="result-item"><span class="result-label">점수</span><span class="result-value" id="result-score">0</span></div>
+                    <div class="result-item"><span class="result-label">생존 시간</span><span class="result-value" id="final-time">00:00</span></div>
+                    <div class="result-item"><span class="result-label">처치 수</span><span class="result-value" id="result-kills">0</span></div>
+                    <div class="result-item"><span class="result-label">도달 진화</span><span class="result-value" id="result-stage">MINI BOT</span></div>
+                </div>
             </div>
 
             <button onclick="location.reload()">REBOOT SYSTEM</button>
@@ -488,7 +516,7 @@ body.inlab #ui-layer,body.inlab #level-display,body.inlab #game-timer,body.inlab
         
         // --- GLOBALS ---
         const MAP_LIMIT = 44; 
-        let hp = 100; let score = 0; let level = 1; let exp = 0; let nextLevelExp = 100;
+        let hp = 100; let score = 0; let killCount = 0; let level = 1; let exp = 0; let nextLevelExp = 100;
         let isGameOver = false; let isPaused = false; let isGameStarted = false;
         let lastDamageTime = 0; let gameTime = 0; let bossActive = false; let lastShotTime = 0;
         let nextBossTimer = 60; 
@@ -496,6 +524,35 @@ body.inlab #ui-layer,body.inlab #level-display,body.inlab #game-timer,body.inlab
         let currentSkin = 'default';
         let isHeadless = false;
         let isMoving = false;
+
+        // --- V7.3: 최고 기록 (localStorage) ---
+        const RECORD_KEY = 'head-shot-arena-best-v1';
+        const STAGE_NAMES = ['MINI BOT', 'HYBRID', 'TITAN'];
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60).toString().padStart(2, '0');
+            const ss = Math.floor(sec % 60).toString().padStart(2, '0');
+            return `${m}:${ss}`;
+        }
+        function loadBestRecord() {
+            try {
+                const raw = localStorage.getItem(RECORD_KEY);
+                if (!raw) return null;
+                const r = JSON.parse(raw);
+                if (!r || typeof r.score !== 'number') return null;
+                return { score: r.score || 0, time: r.time || 0, kills: r.kills || 0 };
+            } catch (e) { return null; }
+        }
+        function saveBestRecord(record) {
+            try { localStorage.setItem(RECORD_KEY, JSON.stringify(record)); } catch (e) {}
+        }
+        function renderStartBestRecord() {
+            const el = document.getElementById('start-best-record');
+            if (!el) return;
+            const best = loadBestRecord();
+            el.innerText = best
+                ? `최고 기록 ${best.score}점 · ${formatTime(best.time)} 생존 · ${best.kills}처치`
+                : '최고 기록 없음 — 첫 기록에 도전하세요';
+        }
         
         const _tempVec = new THREE.Vector3();
         const _tempDir = new THREE.Vector3();
@@ -1865,7 +1922,9 @@ document.getElementById('open7').onclick=()=>{
                     if(type==='boss'){
                     this.laserTimer = 0;
                     this.isFiringLaser = false;
-                    this.laserMesh = addMesh(this.group, GEOS.bossLaser, MATS.bossLaser, { pos: [0, 2.0, 0.5], rot: [Math.PI/2, 0, 0], castShadow: false });
+                    this.laserState = 'chase'; // chase -> telegraph(예고) -> firing -> missile
+                    this.laserAimDir = null; this.laserLength = 0; this.laserHasHit = false;
+                    this.laserMesh = addMesh(this.group, GEOS.bossLaser, MATS.bossLaser.clone(), { pos: [0, 0.6, 0.5], rot: [Math.PI/2, 0, 0], castShadow: false });
                     this.laserMesh.visible = false;
                     
                     this.bossLight = new THREE.PointLight(0xff3300, 3.0, 20); 
@@ -2053,20 +2112,57 @@ document.getElementById('open7').onclick=()=>{
                     this.laserTimer++;
                     const cycle = this.isPhase2 ? 180 : 240; // Faster cycle in phase 2
                     const fireTime = this.isPhase2 ? 80 : 120;
-                    
+                    const warnTime = 45; // 0.75초 예고: 조준 방향을 고정해 피할 시간을 준다
+                    const beamTime = 45; // 0.75초 발사
+
                     const phase = this.laserTimer % cycle;
                     if (phase < fireTime) {
+                        this.laserState = 'chase';
                         this.isFiringLaser = false; this.isAttacking = false; this.laserMesh.visible = false;
                         _tempDir.subVectors(player.group.position, this.group.position).normalize().multiplyScalar(this.speed);
                         this.group.position.add(_tempDir); this.group.lookAt(player.group.position); this.animateWalk(true);
-                    } else if (phase < (fireTime + 60)) {
-                        this.isFiringLaser = true; this.isAttacking = true; this.laserMesh.visible = true;
-                        this.animateWalk(false); this.group.lookAt(player.group.position);
-                        const dist = this.group.position.distanceTo(player.group.position);
-                        this.laserMesh.scale.set(0.2, dist, 0.2);
-                        this.laserMesh.material.color.setHex(this.isPhase2 ? 0x8e44ad : 0xff0000);
+                    } else if (phase < fireTime + warnTime + beamTime) {
+                        const firing = phase >= fireTime + warnTime;
+                        if (phase === fireTime || !this.laserAimDir) {
+                            // 예고 시작 시점의 방향으로 고정 (이후 플레이어를 따라가지 않음)
+                            const dx = player.group.position.x - this.group.position.x;
+                            const dz = player.group.position.z - this.group.position.z;
+                            const len = Math.hypot(dx, dz) || 1;
+                            this.laserAimDir = { x: dx / len, z: dz / len };
+                            this.laserHasHit = false;
+                            // 맵 경계(±MAP_LIMIT)까지의 거리로 레이저 길이 제한 (최대 40)
+                            let tMax = 40;
+                            if (this.laserAimDir.x > 0.001) tMax = Math.min(tMax, (MAP_LIMIT - this.group.position.x) / this.laserAimDir.x);
+                            if (this.laserAimDir.x < -0.001) tMax = Math.min(tMax, (-MAP_LIMIT - this.group.position.x) / this.laserAimDir.x);
+                            if (this.laserAimDir.z > 0.001) tMax = Math.min(tMax, (MAP_LIMIT - this.group.position.z) / this.laserAimDir.z);
+                            if (this.laserAimDir.z < -0.001) tMax = Math.min(tMax, (-MAP_LIMIT - this.group.position.z) / this.laserAimDir.z);
+                            this.laserLength = Math.max(4, tMax);
+                        }
+                        this.laserState = firing ? 'firing' : 'telegraph';
+                        this.isFiringLaser = firing; this.isAttacking = true; this.laserMesh.visible = true;
+                        this.animateWalk(false);
+                        this.group.rotation.y = Math.atan2(this.laserAimDir.x, this.laserAimDir.z);
+                        // 보스 그룹 스케일(3.5)이 곱해지므로 나눠서 월드 길이를 맞춘다
+                        const bossScale = this.typeData.scale;
+                        const radius = firing ? 0.45 : 0.08;
+                        this.laserMesh.scale.set(radius / (0.1 * bossScale), this.laserLength / bossScale, radius / (0.1 * bossScale));
+                        this.laserMesh.position.set(0, 0.6, this.laserLength / (2 * bossScale));
+                        this.laserMesh.material.color.setHex(firing ? (this.isPhase2 ? 0x8e44ad : 0xff0000) : 0xffcc33);
+                        this.laserMesh.material.opacity = firing ? 0.85 : 0.35;
+                        if (firing && !this.laserHasHit) {
+                            const relX = player.group.position.x - this.group.position.x;
+                            const relZ = player.group.position.z - this.group.position.z;
+                            const along = relX * this.laserAimDir.x + relZ * this.laserAimDir.z;
+                            const perp = Math.abs(relX * this.laserAimDir.z - relZ * this.laserAimDir.x);
+                            if (along > 0 && along < this.laserLength && perp < 0.9) {
+                                this.laserHasHit = true;
+                                dealDamageToPlayer(20);
+                            }
+                        }
                     } else {
-                        this.laserMesh.visible = false; 
+                        this.laserState = 'missile';
+                        this.isFiringLaser = false; this.isAttacking = false;
+                        this.laserMesh.visible = false; this.laserAimDir = null;
                         const missileRate = this.isPhase2 ? 15 : 20;
                         if (this.laserTimer % missileRate === 0) this.fireBossMissile(this.group.position, player.group.position);
                     }
@@ -2625,6 +2721,7 @@ labButton('openLab').onclick=()=>{
             if (enemy.type === 'boss') { document.getElementById('boss-hp-bar').style.width = (Math.max(0, enemy.hp / enemy.maxHp) * 100) + '%'; }
             
             if (enemy.hp <= 0) {
+                killCount++;
                 const debrisMat = enemy.typeData.debrisMat || MATS.gear;
                 createExplosionDebris(enemy.group.position, debrisMat);
                 if (enemy.type === 'boss') {
@@ -2775,8 +2872,31 @@ labButton('openLab').onclick=()=>{
             const warn = document.getElementById('warning-msg'); warn.style.display = 'block'; setTimeout(() => warn.style.display = 'none', 3000);
             document.getElementById('boss-hud').style.display = 'block'; document.getElementById('boss-hp-bar').style.width = '100%';
             const angle = Math.random() * Math.PI * 2; const dist = 40;
-            const x = Math.cos(angle) * dist + player.group.position.x; const z = Math.sin(angle) * dist + player.group.position.z;
+            const limit = MAP_LIMIT - 1;
+            const x = Math.max(-limit, Math.min(limit, Math.cos(angle) * dist + player.group.position.x));
+            const z = Math.max(-limit, Math.min(limit, Math.sin(angle) * dist + player.group.position.z));
             const boss = new Character(0xffffff, x, z, false, 'boss'); enemies.push(boss);
+        }
+
+        // 플레이어 기준 min~max 거리, 맵 경계(±MAP_LIMIT) 안쪽 위치를 고른다
+        function spawnPositionAroundPlayer(minDist, maxDist) {
+            const px = player.group.position.x, pz = player.group.position.z;
+            const limit = MAP_LIMIT - 1;
+            for (let i = 0; i < 16; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const dist = minDist + Math.random() * (maxDist - minDist);
+                const x = px + Math.cos(angle) * dist;
+                const z = pz + Math.sin(angle) * dist;
+                if (Math.abs(x) <= limit && Math.abs(z) <= limit) return { x, z };
+            }
+            // 모서리 근처면 맵 중심 방향으로 스폰
+            const toCenter = (px === 0 && pz === 0) ? Math.random() * Math.PI * 2 : Math.atan2(-pz, -px);
+            const angle = toCenter + (Math.random() - 0.5) * 1.2;
+            const dist = (minDist + maxDist) / 2;
+            return {
+                x: Math.max(-limit, Math.min(limit, px + Math.cos(angle) * dist)),
+                z: Math.max(-limit, Math.min(limit, pz + Math.sin(angle) * dist))
+            };
         }
 
         let spawnTimer = 0; let waveDifficulty = 1.0;
@@ -2790,8 +2910,7 @@ labButton('openLab').onclick=()=>{
             spawnTimer += waveDifficulty; waveDifficulty += 0.001;
             
             if (spawnTimer > threshold) {
-                const angle = Math.random() * Math.PI * 2; const dist = 25 + Math.random() * 10;
-                const x = Math.cos(angle) * dist + player.group.position.x; const z = Math.sin(angle) * dist + player.group.position.z;
+                const { x, z } = spawnPositionAroundPlayer(14, 18);
                 let type = 'normal'; const rand = Math.random();
                 if (rand < 0.2) type = 'fast'; else if (rand < 0.4) type = 'melee'; 
                 else if (rand < 0.45) type = 'healer'; // [NEW] Chance to spawn Healer
@@ -3086,23 +3205,64 @@ labButton('openLab').onclick=()=>{
                 } else { indicator.style.display = 'none'; }
             }
 
+            updateEnemyIndicator();
             spawnEnemy();
         }
 
+        // 화면 밖 가장 가까운 적 방향 표시
+        function updateEnemyIndicator() {
+            const indicator = document.getElementById('enemy-indicator');
+            let nearest = null, nearestDistSq = Infinity;
+            for (const enemy of enemies) {
+                if (enemy.type === 'boss') continue;
+                const d = player.group.position.distanceToSquared(enemy.group.position);
+                if (d < nearestDistSq) { nearestDistSq = d; nearest = enemy; }
+            }
+            if (!nearest) { indicator.style.display = 'none'; return; }
+            _tempVec.copy(nearest.group.position); _tempVec.y += 1; _tempVec.project(camera);
+            const offScreen = _tempVec.x < -0.92 || _tempVec.x > 0.92 || _tempVec.y < -0.92 || _tempVec.y > 0.92 || _tempVec.z > 1;
+            if (!offScreen) { indicator.style.display = 'none'; return; }
+            let x = _tempVec.x, y = _tempVec.y;
+            if (_tempVec.z > 1) { x = -x; y = -y; }
+            const len = Math.hypot(x, y) || 1; x /= len; y /= len;
+            const w = window.innerWidth / 2, h = window.innerHeight / 2, pad = 0.82;
+            indicator.style.display = 'block';
+            indicator.style.left = (x * w * pad + w) + 'px';
+            indicator.style.top = (-(y * h * pad) + h) + 'px';
+            const rot = Math.atan2(-y, x) * (180 / Math.PI) + 90;
+            indicator.style.transform = `translate(-50%, -50%) rotate(${rot}deg)`;
+        }
+
         function endGame() {
-            isGameOver = true; 
-            if(window.heartInterval) clearInterval(window.heartInterval); 
+            if (isGameOver) return;
+            isGameOver = true;
+            if(window.heartInterval) clearInterval(window.heartInterval);
             clearInterval(timerInterval);
-            
-            // 점수 표시 (두 곳 모두 업데이트)
-            document.getElementById('final-score').innerText = score;
-            document.getElementById('final-score-display').innerText = score;
-            
-            document.getElementById('game-over').style.display = 'flex'; 
+            document.getElementById('enemy-indicator').style.display = 'none';
+            document.getElementById('boss-indicator').style.display = 'none';
+
+            const prev = loadBestRecord();
+            const isNewRecord = !prev || score > prev.score || gameTime > prev.time || killCount > prev.kills;
+            const best = {
+                score: Math.max(score, prev ? prev.score : 0),
+                time: Math.max(gameTime, prev ? prev.time : 0),
+                kills: Math.max(killCount, prev ? prev.kills : 0)
+            };
+            saveBestRecord(best);
+
+            document.getElementById('result-score').innerText = score;
+            document.getElementById('final-time').innerText = formatTime(gameTime);
+            document.getElementById('result-kills').innerText = killCount;
+            document.getElementById('result-stage').innerText = STAGE_NAMES[player.titanLevel] || STAGE_NAMES[0];
+            document.getElementById('result-record-badge').innerText = isNewRecord
+                ? '🏆 최고 기록 경신!'
+                : `최고 기록 ${best.score}점 · ${formatTime(best.time)} 생존 · ${best.kills}처치`;
+
+            document.getElementById('game-over').style.display = 'flex';
             document.getElementById('game-over').style.zIndex = "9999";
         }
 
-        updateAmmoUI(); animate();
+        updateAmmoUI(); renderStartBestRecord(); animate();
         window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
     </script>
 </body>
