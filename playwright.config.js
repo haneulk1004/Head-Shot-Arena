@@ -3,7 +3,9 @@ const { defineConfig } = require('@playwright/test');
 
 module.exports = defineConfig({
   testDir: './tests',
-  timeout: 30000,
+  // 소프트웨어 렌더링(SwiftShader)에서는 병렬 실행 시 CPU 경합으로 타임아웃이 나므로 직렬 실행
+  workers: 1,
+  timeout: 60000,
   retries: process.env.CI ? 1 : 0,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
