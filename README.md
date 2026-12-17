@@ -4,7 +4,7 @@
 
 ## 게임 선택
 
-| | [아레나 생존 · 뱀서류](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival#readme) | [2.5D 횡스크롤 · 런앤건](https://github.com/haneulk1004/Head-Shot-Arena/tree/side-scroller-2.5d#readme) |
+| | [아레나 · 생존](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival#readme) | [2.5D · 횡스크롤](https://github.com/haneulk1004/Head-Shot-Arena/tree/side-scroller-2.5d#readme) |
 | --- | --- | --- |
 | 최신 버전 | **[V7.3](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-survival/index.html)** | **[V8.6](https://github.com/haneulk1004/Head-Shot-Arena/tree/side-scroller-2.5d/versions/V8.6)** |
 | 목표 | 적 무리 속에서 살아남아 최고 기록에 도전 | 발판과 장애물을 넘어 폐공장의 보스 처치 |
@@ -15,7 +15,7 @@
 
 ## 장르별 버전 기록
 
-### 아레나 생존
+### 아레나 · 생존
 
 <a id="v73"></a>
 
@@ -26,7 +26,7 @@
 - [V7.2](https://github.com/haneulk1004/Head-Shot-Arena/tree/v7.2) · 적 5종과 오프라인 실행 파일
 - [V6](https://github.com/haneulk1004/Head-Shot-Arena/tree/v6) · [V5](https://github.com/haneulk1004/Head-Shot-Arena/tree/v5)
 
-### 2.5D 횡스크롤
+### 2.5D · 횡스크롤
 
 - [V8.6](https://github.com/haneulk1004/Head-Shot-Arena/tree/side-scroller-2.5d/versions/V8.6) · 적 6종의 공격 준비 동작과 회피, 방패형과 포탑형 추가
 - [V8.5](https://github.com/haneulk1004/Head-Shot-Arena/tree/side-scroller-2.5d/versions/V8.5) · 예비 탄약, 보급 상자 5종, 조기 진화
