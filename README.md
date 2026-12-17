@@ -1,17 +1,37 @@
-# Head-Shot Arena
+# Head-Shot Arena · 아레나 생존 (뱀서류)
 
-## 버전 목록
+[두 게임 비교](https://github.com/haneulk1004/Head-Shot-Arena/tree/main#readme) · [2.5D 횡스크롤로 이동](https://github.com/haneulk1004/Head-Shot-Arena/tree/side-scroller-2.5d#readme)
 
-- [V7.3](#v73) — 최신 버전. 최고 기록 저장, 빠른 첫 접촉, 보스 레이저 예고선, 모바일 레벨업 카드 개선
-- [V7.2](#v72) — 생존 모드, 적 5종 하이브리드 모델, 오프라인 실행 파일
-- [버전 6](https://github.com/haneulk1004/Head-Shot-Arena/tree/v6)
-- [버전 5](https://github.com/haneulk1004/Head-Shot-Arena/tree/v5)
+몰려오는 적을 피해 사방으로 이동하고, 자동 공격으로 적을 처치해 레벨을 올리세요. 강화 능력을 선택하고 보스 코어를 모으면 미니봇이 하이브리드와 타이탄으로 진화합니다.
 
----
+**[최신 V7.3 게임 파일](index.html)** · [조작 방법](#조작-방법) · [V7.2 오프라인판](https://github.com/haneulk1004/Head-Shot-Arena/tree/v7.2) · [V6](https://github.com/haneulk1004/Head-Shot-Arena/tree/v6) · [V5](https://github.com/haneulk1004/Head-Shot-Arena/tree/v5)
+
+<a id="v73"></a>
+
+## V7.3
+
+V7.2를 이어서 개선한 버전입니다. 현재 버전 파일은 [index.html](index.html)입니다.
+
+## V7.3에서 달라진 점
+
+- **최고 기록 저장**　최고 점수·최장 생존 시간·최다 처치 수가 브라우저에 저장되고, 시작 화면과 게임오버 결과 화면에 표시됩니다. 기록을 경신하면 결과 화면에 배지가 뜹니다.
+- **빠른 첫 접촉**　적이 더 가까운 거리에서 나타나 시작 직후부터 전투가 이어지고, 화면 밖에 있는 가장 가까운 적의 방향을 화살표로 알려줍니다.
+- **보스 레이저**　발사 전에 예고선이 먼저 표시됩니다. 예고선을 보고 피하세요. 맞으면 20의 피해를 받습니다.
+- **모바일 레벨업 카드**　좁은 화면에서도 카드 3장이 한눈에 들어오도록 다듬었습니다.
+- 시작 화면에 목표와 조작 안내를 추가했습니다.
+
+## V7.3 시작하기
+
+1. [index.html](index.html)을 열고 오른쪽 위의 **Download raw file** 버튼으로 저장하세요.
+2. 저장한 HTML 파일을 WebGL이 지원되는 Chrome이나 Edge에서 여세요. Three.js를 CDN에서 불러오므로 인터넷 연결이 필요합니다.
+3. **GAME START**로 게임을 시작하세요.
+
+조작 방법은 아래 V7.2 안내와 같습니다. 오프라인 실행이 필요하면 V7.2 파일([Arena-V7.2.html](Arena-V7.2.html))을 사용하세요.
+
 
 <a id="v72"></a>
 
-# Head-Shot Arena · V7.2
+## V7.2 보관판
 
 **무기를 바꾸면 머리가 변신하고, 보스 코어를 모으면 몸체가 진화합니다.**  
 몰려오는 적을 피해 성장하고 보스 INFERNO REACTOR에 도전하는 3D 웹 서바이벌 게임입니다.
@@ -28,7 +48,7 @@
 
 ![미니봇, 하이브리드, 타이탄의 동작을 비교하는 V6 모션 체험 화면](Motion-Lab.png)
 
-## 시작하기
+## V7.2 시작하기
 
 1. [Arena-V7.2.html](Arena-V7.2.html)을 열고 오른쪽 위의 **Download raw file** 버튼으로 저장하세요.
 2. 저장한 HTML 파일을 WebGL이 지원되는 Chrome이나 Edge에서 여세요. 설치 없이 오프라인에서도 실행됩니다.
@@ -57,7 +77,7 @@
 HTML5, CSS, JavaScript, Three.js r128을 사용합니다. [index.html](index.html)은 외부 CDN을 사용하는 개발용 파일입니다. [쇼룸](Showroom-v6.html)에서는 캐릭터를 회전하고 확대할 수 있습니다.
 
 ```bash
-git clone https://github.com/haneulk1004/Head-Shot-Arena.git
+git clone --branch arena-survival https://github.com/haneulk1004/Head-Shot-Arena.git
 cd Head-Shot-Arena
 npm ci
 npx playwright install chromium
@@ -67,27 +87,3 @@ npm test
 [V7.2 생존 모드 보관본](https://github.com/haneulk1004/Head-Shot-Arena/tree/v7.2) · [버전 6](https://github.com/haneulk1004/Head-Shot-Arena/tree/v6) · [버전 5](https://github.com/haneulk1004/Head-Shot-Arena/tree/v5)
 
 Made with ❤️ by 하늘
-
----
-
-<a id="v73"></a>
-
-# Head-Shot Arena · V7.3
-
-V7.2를 이어서 개선한 버전입니다. 현재 버전 파일은 [index.html](index.html)입니다.
-
-## V7.3에서 달라진 점
-
-- **최고 기록 저장**　최고 점수·최장 생존 시간·최다 처치 수가 브라우저에 저장되고, 시작 화면과 게임오버 결과 화면에 표시됩니다. 기록을 경신하면 결과 화면에 배지가 뜹니다.
-- **빠른 첫 접촉**　적이 더 가까운 거리에서 나타나 시작 직후부터 전투가 이어지고, 화면 밖에 있는 가장 가까운 적의 방향을 화살표로 알려줍니다.
-- **보스 레이저**　발사 전에 예고선이 먼저 표시됩니다. 예고선을 보고 피하세요. 맞으면 20의 피해를 받습니다.
-- **모바일 레벨업 카드**　좁은 화면에서도 카드 3장이 한눈에 들어오도록 다듬었습니다.
-- 시작 화면에 목표와 조작 안내를 추가했습니다.
-
-## V7.3 시작하기
-
-1. [index.html](index.html)을 열고 오른쪽 위의 **Download raw file** 버튼으로 저장하세요.
-2. 저장한 HTML 파일을 WebGL이 지원되는 Chrome이나 Edge에서 여세요. Three.js를 CDN에서 불러오므로 인터넷 연결이 필요합니다.
-3. **GAME START**로 게임을 시작하세요.
-
-조작 방법은 위 V7.2 안내와 같습니다. 오프라인 실행이 필요하면 위의 V7.2 파일([Arena-V7.2.html](Arena-V7.2.html))을 사용하세요.
