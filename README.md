@@ -1,6 +1,6 @@
-# Head-Shot Arena — 아레나 · 생존
+# Head-Shot Arena — 아레나 생존 모드
 
-[두 게임 비교](https://github.com/haneulk1004/Head-Shot-Arena/tree/main#readme) · [2.5D · 횡스크롤로 이동](https://github.com/haneulk1004/Head-Shot-Arena/tree/side-scroller-2.5d#readme)
+[두 게임 비교](https://github.com/haneulk1004/Head-Shot-Arena/tree/main#readme) · [횡스크롤 런앤건 모드로 이동](https://github.com/haneulk1004/Head-Shot-Arena/tree/side-scroller-2.5d#readme)
 
 몰려오는 적을 피해 사방으로 이동하고, 자동 공격으로 적을 처치해 레벨을 올리세요. 강화 능력을 선택하고 보스 코어를 모으면 미니봇이 하이브리드와 타이탄으로 진화합니다.
 
