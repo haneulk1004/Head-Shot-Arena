@@ -6,7 +6,7 @@
 
 | | [아레나 생존 · 뱀서류](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival#readme) | [2.5D 횡스크롤 · 런앤건](https://github.com/haneulk1004/Head-Shot-Arena/tree/side-scroller-2.5d#readme) |
 | --- | --- | --- |
-| 최신 버전 | **[V7.3](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-survival/index.html)** | **[V8.6](https://github.com/haneulk1004/Head-Shot-Arena/tree/side-scroller-2.5d/versions/V8.6)** |
+| 최신 버전 | **[V7.4 · Muse 버전](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-survival/index.html)** | **[V8.6](https://github.com/haneulk1004/Head-Shot-Arena/tree/side-scroller-2.5d/versions/V8.6)** |
 | 목표 | 적 무리 속에서 살아남아 최고 기록에 도전 | 발판과 장애물을 넘어 폐공장의 보스 처치 |
 | 이동과 공격 | WASD로 사방 이동 · 자동 공격 | A/D로 좌우 이동 · 점프와 대시 · 마우스 공격 |
 | 성장과 보급 | 레벨업 강화 선택 · 보스 코어로 진화 | 탄약과 아이템 상자 수집 · 에너지로 조기 진화 |
@@ -16,6 +16,10 @@
 ## 장르별 버전 기록
 
 ### 아레나 생존
+
+<a id="v74"></a>
+
+- [V7.4 · Muse 버전](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival#v74) · 끊김 수정, 원자로 아레나 배경, 중간 카메라 각도, 보스 등장 시 배경 전환
 
 <a id="v73"></a>
 
