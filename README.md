@@ -4,25 +4,7 @@
 
 몰려오는 적을 피해 사방으로 이동하고, 자동 공격으로 적을 처치해 레벨을 올리세요. 강화 능력을 선택하고 보스 코어를 모으면 미니봇이 하이브리드와 타이탄으로 진화합니다.
 
-**[최신 V7.4 · Muse 버전 게임 파일](index.html)** · [V7.4 오프라인판](Arena-V7.4.html) · [조작 방법](#조작-방법) · [V7.2 오프라인판](https://github.com/haneulk1004/Head-Shot-Arena/tree/v7.2) · [V6](https://github.com/haneulk1004/Head-Shot-Arena/tree/v6) · [V5](https://github.com/haneulk1004/Head-Shot-Arena/tree/v5)
-
-<a id="v74"></a>
-
-## V7.4 · Muse 버전
-
-Muse와 함께 다듬은 버전입니다. 캐릭터는 그대로 두고, 플레이 중 툭툭 끊기던 문제와 배경, 카메라를 손봤습니다. 현재 버전 파일은 [index.html](index.html)이고, 인터넷 없이 실행되는 오프라인판은 [Arena-V7.4.html](Arena-V7.4.html)입니다.
-
-## V7.4에서 달라진 점
-
-- **끊김 수정**　드롭 아이템과 보스의 조명 때문에 그래픽 프로그램이 플레이 중에 반복해서 다시 만들어지던 문제를 고쳤습니다. 조명 개수를 고정하고, 적 형상은 시작 전에 미리 만들어 두며, 그림자 범위와 화면 해상도 배율을 줄였습니다.
-- **원자로 아레나 배경**　질감 있는 금속 패널 바닥, 전투 구역 둘레의 소품, 먼 냉각탑과 원자로 돔, 하늘과 안개로 층을 나눈 배경으로 바꿨습니다. 보스가 등장하면 배경 발광과 안개가 붉게 바뀌고, 보스를 잡으면 청록으로 돌아옵니다.
-- **카메라 각도**　위에서 내려다보던 각도를 중간 각도(플레이어 위 14 · 뒤 18)로 낮춰 앞쪽 시야와 깊이감을 확보했습니다. 모바일에서는 같은 각도로 조금 멀리서 잡아 시야를 넓힙니다.
-
-## V7.4 시작하기
-
-1. 오프라인판 [Arena-V7.4.html](Arena-V7.4.html)을 열고 오른쪽 위의 **Download raw file** 버튼으로 저장하세요. 인터넷 없이 바로 실행됩니다.
-2. 저장한 HTML 파일을 WebGL이 지원되는 Chrome이나 Edge에서 여세요.
-3. **GAME START**로 게임을 시작하세요. 조작 방법은 아래 안내와 같습니다.
+**[최신 V7.3 게임 파일](index.html)** · [조작 방법](#조작-방법) · [V7.2 오프라인판](https://github.com/haneulk1004/Head-Shot-Arena/tree/v7.2) · [V6](https://github.com/haneulk1004/Head-Shot-Arena/tree/v6) · [V5](https://github.com/haneulk1004/Head-Shot-Arena/tree/v5)
 
 <a id="v73"></a>
 
