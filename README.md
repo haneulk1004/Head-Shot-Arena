@@ -4,7 +4,7 @@
 
 ## 게임 선택
 
-| | [아레나 생존 모드](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival#readme) | [횡스크롤 런앤건 모드](https://github.com/haneulk1004/Head-Shot-Arena/tree/side-scroller-2.5d#readme) |
+|  | [아레나 생존 모드](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival#readme) | [횡스크롤 런앤건 모드](https://github.com/haneulk1004/Head-Shot-Arena/tree/side-scroller-2.5d#readme) |
 | --- | --- | --- |
 | 최신 버전 | **[V7.3](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-survival/index.html)** | **[V8.6](https://github.com/haneulk1004/Head-Shot-Arena/tree/side-scroller-2.5d/versions/V8.6)** |
 | 목표 | 적 무리 속에서 살아남아 최고 기록에 도전 | 발판과 장애물을 넘어 폐공장의 보스 처치 |
