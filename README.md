@@ -6,7 +6,7 @@
 
 |  | [아레나 생존 모드](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival#readme) | [Muse 버전](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/muse-version) |
 | --- | --- | --- |
-| 최신 버전 | **[V7.3](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-survival/index.html)** | **[Muse 버전](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-survival/muse-version/index.html)** |
+| 최신 버전 | **[V7.3](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-survival/index.html)** | **[Muse v1.2](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-survival/muse-version/index.html)** |
 | 목표 | 적 무리 속에서 살아남아 최고 기록에 도전 | 적 무리 속에서 살아남아 최고 기록에 도전 · 원자로 아레나 배경, 대치 시작 화면, 끊김 수정 |
 | 이동과 공격 | WASD로 사방 이동 · 자동 공격 | WASD로 사방 이동 · 자동 공격 |
 | 성장과 보급 | 레벨업 강화 선택 · 보스 코어로 진화 | 레벨업 강화 선택 · 보스 코어로 진화 |
