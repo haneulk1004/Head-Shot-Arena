@@ -1,4 +1,4 @@
-// Run with node tests/boss-c1.cjs. V8.4-C1 boss: locked laser, marked missiles, phase pressure, cleanup.
+// Run with node tests/boss-c1.cjs. Claude C1 boss: locked laser, marked missiles, phase pressure, cleanup.
 const html=require('fs').readFileSync(__dirname+'/../dist/index.html','utf8')
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1])
 const bundle={exports:{}}

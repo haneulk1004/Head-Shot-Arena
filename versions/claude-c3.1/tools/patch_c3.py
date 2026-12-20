@@ -1,4 +1,4 @@
-"""Apply V8.4-C3 on top of a V8.4-C2 dist/index.html.
+"""Apply Claude C3 on top of a Claude C2 dist/index.html.
 
 Boss health rises each round, the saber reaches large enemies, and every projectile gets
 pooled effects: tracers, enemy plasma bolts, a real boss missile, muzzle flashes and impacts.
@@ -35,7 +35,7 @@ swap("                const distSq = player.group.position.distanceToSquared(ene
      "                const distSq = Math.max(0, player.group.position.distanceTo(enemy.group.position) - pad) ** 2;\n")
 
 # 3. Tracers for the player's guns, defined before the bullet pool is filled.
-TRACERS = r'''        // V8.4-C3 tracers. Friendly fire reads cyan and white, hostile fire red and orange.
+TRACERS = r'''        // Claude C3 tracers. Friendly fire reads cyan and white, hostile fire red and orange.
         function bodyReach(e){ return Math.max(0, e.typeData.scale - 1) * .85 }
         const tracerGeo = { head: new THREE.OctahedronGeometry(1, 0), halo: new THREE.SphereGeometry(1, 8, 6), streak: new THREE.BoxGeometry(1, 1, 1).translate(0, 0, -.5) };
         const tracerPaint = (color, opacity = .55) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false });
@@ -68,7 +68,7 @@ swap("                    scene.add(bullet); bullets.push(bullet);",
 swap(" return {mesh,dir:new THREE.Vector3(),i,damage:i?4:5}", " dressBolt(mesh,i)\n return {mesh,dir:new THREE.Vector3(),i,damage:i?4:5}")
 
 # 4. Pooled effects, a real boss missile and its shared materials.
-FX = r'''// V8.4-C3 effects. Every effect mesh is pooled, so firing and impacts allocate nothing in combat.
+FX = r'''// Claude C3 effects. Every effect mesh is pooled, so firing and impacts allocate nothing in combat.
 const fxGeo={star:new THREE.OctahedronGeometry(1,0),ball:new THREE.SphereGeometry(1,10,8),ring:new THREE.RingGeometry(.72,1,28).rotateX(-Math.PI/2)}
 const fxShape={flash:'star',ring:'ring',burst:'ball',fire:'ball',smoke:'ball'}
 const fxFree={},fxLive=[]
@@ -160,8 +160,8 @@ swap(" for(const b of enemyBolts.splice(0))retireBolt(b)", " for(const b of enem
 swap("beamFree.pool[0],missilePool.pool[0],...bossLines,", "beamFree.pool[0],missilePool.pool[0],...bossLines,...fxWarm(),")
 
 # 6. Version label and page description.
-swap('Head-Shot Arena Survival · V8.4-C2', 'Head-Shot Arena Survival · V8.4-C3')
-swap('<div id="mast8"><b>V8.4-C2</b>', '<div id="mast8"><b>V8.4-C3</b>')
+swap('Head-Shot Arena Survival · Claude C2', 'Head-Shot Arena Survival · Claude C3')
+swap('<div id="mast8"><b>Claude C2</b>', '<div id="mast8"><b>Claude C3</b>')
 swap('and the boss laser locks onto a line before it fires.',
      'the boss laser locks onto a line before it fires, and shots fly as glowing tracers, plasma bolts and smoking missiles.')
 

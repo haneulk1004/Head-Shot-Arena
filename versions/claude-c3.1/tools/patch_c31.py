@@ -1,4 +1,4 @@
-"""Apply V8.4-C3.1 on top of a V8.4-C3 dist/index.html.
+"""Apply Claude C3.1 on top of a Claude C3 dist/index.html.
 
 Tracers and shell casings take their direction from the actual flight or facing vector, not from
 player.group.rotation.y, which lookAt() leaves mirrored for targets behind the player. Tails are shorter.
@@ -34,8 +34,8 @@ swap("head: [.07, .07, .34], halo: .17, streak: [.06, 2.6] }", "head: [.07, .07,
 swap("streak.scale.set(.16, .16, 1.1); streak.position.z = -.15;", "streak.scale.set(.13, .13, .45); streak.position.z = -.15;")
 
 # 4. Version label.
-swap('Head-Shot Arena Survival · V8.4-C3', 'Head-Shot Arena Survival · V8.4-C3.1')
-swap('<div id="mast8"><b>V8.4-C3</b>', '<div id="mast8"><b>V8.4-C3.1</b>')
+swap('Head-Shot Arena Survival · Claude C3', 'Head-Shot Arena Survival · Claude C3.1')
+swap('<div id="mast8"><b>Claude C3</b>', '<div id="mast8"><b>Claude C3.1</b>')
 
 open(path, 'w', encoding='utf8').write(s)
 print('patched', len(s))

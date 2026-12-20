@@ -1,4 +1,4 @@
-// Run with node tests/fx-c3.cjs. V8.4-C3 boss rounds, saber reach and pooled projectile effects.
+// Run with node tests/fx-c3.cjs. Claude C3 boss rounds, saber reach and pooled projectile effects.
 const html=require('fs').readFileSync(__dirname+'/../dist/index.html','utf8')
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1])
 const bundle={exports:{}}

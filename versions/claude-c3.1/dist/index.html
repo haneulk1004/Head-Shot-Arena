@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Head-Shot Arena Survival · V8.4-C3.1</title>
+    <title>Head-Shot Arena Survival · Claude C3.1</title>
     <meta name="claude:search" content="A browser 3D arena survival shooter where a small robot whose head is its weapon fights waves of rusty robots and a large boss. Move with WASD or arrow keys; the robot aims and fires on its own. Level-up cards grow each weapon head its own way, such as ricochet, pierce, bolt-cutting saber swings and chain explosions, the boss laser locks onto a line before it fires, and shots fly as glowing tracers, plasma bolts and smoking missiles.">
 
     <style>
@@ -392,7 +392,7 @@ body.lobby :is(#exp-container,#game-timer,#level-display,#ui-layer,#boss-timer-d
  <button id="keepShot">선택한 총성 적용</button></section>
 </dialog>
 <div id="start-screen" class="fullscreen-overlay">
-        <div id="mast8"><b>V8.4-C3.1</b><div id="start-volume-control"><button id="openRoom"><svg viewBox="0 0 24 24"><path d="M2 10v4M7 6v12M12 2v20M17 7v10M22 10v4"/></svg>효과음</button><label for="volume-slider">음량　<span id="volume-val">40%</span></label><input type="range" id="volume-slider" min="0" max="100" value="40"></div></div>
+        <div id="mast8"><b>Claude C3.1</b><div id="start-volume-control"><button id="openRoom"><svg viewBox="0 0 24 24"><path d="M2 10v4M7 6v12M12 2v20M17 7v10M22 10v4"/></svg>효과음</button><label for="volume-slider">음량　<span id="volume-val">40%</span></label><input type="range" id="volume-slider" min="0" max="100" value="40"></div></div>
 <svg id="crest" viewBox="0 0 792 115" role="img" aria-label="Head-Shot Arena Survival">
 <defs><linearGradient id="metal8" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".6" stop-color="#f2f8ff"/><stop offset="1" stop-color="#96b1cc"/></linearGradient></defs>
 <g transform="translate(11 1) skewX(-9)" fill-rule="evenodd" fill="url(#metal8)"><path transform="translate(0)" d="M0 0H16V24H35V0H51V64H35V39H16V64H0Z"/><path transform="translate(56)" d="M0 0H50V14H16V25H44V38H16V50H50V64H0Z"/><path transform="translate(112)" d="M0 64V12L12 0H51V64H35V43H16V64ZM16 29H35V14H20L16 18Z"/><path transform="translate(168)" d="M0 0H38L51 13V51L38 64H0ZM16 14V50H30L35 45V19L30 14Z"/><path d="M224 25h29v14h-29Z"/><path transform="translate(258)" d="M11 0H51V14H16V25H40L51 36V53L40 64H0V50H35V39H11L0 28V11Z"/><path transform="translate(314)" d="M0 0H16V24H35V0H51V64H35V39H16V64H0Z"/><path transform="translate(370)" d="M11 0H51V53L40 64H0V11ZM16 14V50H35V14Z"/><path transform="translate(426)" d="M0 0H52V15H34V64H18V15H0Z"/><path transform="translate(502)" d="M0 64V12L12 0H51V64H35V43H16V64ZM16 29H35V14H20L16 18Z"/><path transform="translate(558)" d="M0 0H40L51 11V32L41 42L54 64H35L23 43H16V64H0ZM16 14V29H35V14Z"/><path transform="translate(614)" d="M0 0H50V14H16V25H44V38H16V50H50V64H0Z"/><path transform="translate(670)" d="M0 0H16L36 34V0H51V64H35L15 30V64H0Z"/><path transform="translate(726)" d="M0 64V12L12 0H51V64H35V43H16V64ZM16 29H35V14H20L16 18Z"/></g>
@@ -648,7 +648,7 @@ body.lobby :is(#exp-container,#game-timer,#level-display,#ui-layer,#boss-timer-d
         const bossProjectiles = []; const grenades = []; const fenceSparks = []; const shells = [];
         const magmaTrails = [];
         
-        // V8.4-C3 tracers. Friendly fire reads cyan and white, hostile fire red and orange.
+        // Claude C3 tracers. Friendly fire reads cyan and white, hostile fire red and orange.
         function bodyReach(e){ return Math.max(0, e.typeData.scale - 1) * .85 }
         const tracerGeo = { head: new THREE.OctahedronGeometry(1, 0), halo: new THREE.SphereGeometry(1, 8, 6), streak: new THREE.BoxGeometry(1, 1, 1).translate(0, 0, -.5) };
         const tracerPaint = (color, opacity = .55) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false });
@@ -2489,7 +2489,7 @@ function acquireEnemy(type,x,z){
  if(!e.group.parent)scene.add(e.group)
  return e
 }
-// V8.4-C3 effects. Every effect mesh is pooled, so firing and impacts allocate nothing in combat.
+// Claude C3 effects. Every effect mesh is pooled, so firing and impacts allocate nothing in combat.
 const fxGeo={star:new THREE.OctahedronGeometry(1,0),ball:new THREE.SphereGeometry(1,10,8),ring:new THREE.RingGeometry(.72,1,28).rotateX(-Math.PI/2)}
 const fxShape={flash:'star',ring:'ring',burst:'ball',fire:'ball',smoke:'ball'}
 const fxFree={},fxLive=[]
@@ -2803,7 +2803,7 @@ function startRaid(e,target){
  beginMove(e,target,0);return true
 }
 
-// V8.4-C1 boss: the laser aims, then commits to a direction, then fires along that line.
+// Claude C1 boss: the laser aims, then commits to a direction, then fires along that line.
 // Missiles mark their landing spot first and fall where the mark is.
 const bossBeamShape=new THREE.CylinderGeometry(1,1,1,6).rotateX(Math.PI/2).translate(0,0,.5)
 const bossLines=[0,1,2].map(()=>{
@@ -3770,7 +3770,7 @@ function startGame() {
             document.getElementById('exp-bar').style.width = (Math.min(exp / nextLevelExp, 1) * 100) + '%';
         }
 
-        // V8.4-C2: each weapon head grows its own way. Two upgrades per head, two levels each.
+        // Claude C2: each weapon head grows its own way. Two upgrades per head, two levels each.
         const HEAD_UPS={
          headshot:{weapon:'pistol',title:'헤드샷',icon:'🎯',desc:['치명타 확률 35%, 치명타 피해 2배','치명타 확률 50%, 치명타 피해 2.5배']},
          ricochet:{weapon:'pistol',title:'도탄',icon:'↯',desc:['명중한 탄이 근처 적 1기에게 튕깁니다','탄이 2번까지 튕깁니다']},

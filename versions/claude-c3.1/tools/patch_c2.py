@@ -1,4 +1,4 @@
-"""Apply the V8.4-C2 weapon-head upgrades on top of a V8.4-C1 dist/index.html.
+"""Apply the Claude C2 weapon-head upgrades on top of a Claude C1 dist/index.html.
 
 Usage: python3 patch_c2.py path/to/index.html
 """
@@ -16,7 +16,7 @@ def swap(old, new, count=1):
 
 
 # 1. Upgrade catalogue, state and helpers.
-UPS = r'''        // V8.4-C2: each weapon head grows its own way. Two upgrades per head, two levels each.
+UPS = r'''        // Claude C2: each weapon head grows its own way. Two upgrades per head, two levels each.
         const HEAD_UPS={
          headshot:{weapon:'pistol',title:'헤드샷',icon:'🎯',desc:['치명타 확률 35%, 치명타 피해 2배','치명타 확률 50%, 치명타 피해 2.5배']},
          ricochet:{weapon:'pistol',title:'도탄',icon:'↯',desc:['명중한 탄이 근처 적 1기에게 튕깁니다','탄이 2번까지 튕깁니다']},
@@ -168,8 +168,8 @@ swap("currentSkin='default';weapons.pistol.ammo=40;weapons.rifle.ammo=100",
      "currentSkin='default';resetHeads();weapons.pistol.ammo=40;weapons.rifle.ammo=100")
 
 # 11. Version label and page description.
-swap('Head-Shot Arena Survival · V8.4-C1', 'Head-Shot Arena Survival · V8.4-C2')
-swap('<div id="mast8"><b>V8.4-C1</b>', '<div id="mast8"><b>V8.4-C2</b>')
+swap('Head-Shot Arena Survival · Claude C1', 'Head-Shot Arena Survival · Claude C2')
+swap('<div id="mast8"><b>Claude C1</b>', '<div id="mast8"><b>Claude C2</b>')
 swap('This build reworks the boss so its laser locks onto a line before firing and its missiles mark their landing spots on the floor.',
      'Level-up cards grow each weapon head its own way, such as ricochet, pierce, bolt-cutting saber swings and chain explosions, and the boss laser locks onto a line before it fires.')
 

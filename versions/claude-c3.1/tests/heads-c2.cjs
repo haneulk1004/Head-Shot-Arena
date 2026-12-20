@@ -1,4 +1,4 @@
-// Run with node tests/heads-c2.cjs. V8.4-C2 weapon-head upgrades and the level-up card draw.
+// Run with node tests/heads-c2.cjs. Claude C2 weapon-head upgrades and the level-up card draw.
 const html=require('fs').readFileSync(__dirname+'/../dist/index.html','utf8')
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1])
 const bundle={exports:{}}

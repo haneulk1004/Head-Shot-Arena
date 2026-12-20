@@ -1,4 +1,4 @@
-"""Apply the V8.4-C1 boss rework to a copy of V8.4.0 dist/index.html.
+"""Apply the Claude C1 boss rework to a copy of V8.4.0 dist/index.html.
 
 Usage: python3 patch_c1.py path/to/index.html
 """
@@ -24,7 +24,7 @@ s = s[:start] + '                    bossTick(this,player)\n                    
 
 # 2. Boss attack system, inserted before the Character class.
 BOSS = r'''
-// V8.4-C1 boss: the laser aims, then commits to a direction, then fires along that line.
+// Claude C1 boss: the laser aims, then commits to a direction, then fires along that line.
 // Missiles mark their landing spot first and fall where the mark is.
 const bossBeamShape=new THREE.CylinderGeometry(1,1,1,6).rotateX(Math.PI/2).translate(0,0,.5)
 const bossLines=[0,1,2].map(()=>{
@@ -194,9 +194,9 @@ swap("            const boss = acquireEnemy('boss',x,z); enemies.push(boss);",
 swap('beamFree.pool[0],missilePool.pool[0],', 'beamFree.pool[0],missilePool.pool[0],...bossLines,')
 
 # 7. Version label.
-swap('Head-Shot Arena Survival · V8.4.0 Remastered', 'Head-Shot Arena Survival · V8.4-C1')
-swap('<div id="mast8"><b>V8.4.0</b>', '<div id="mast8"><b>V8.4-C1</b>')
+swap('Head-Shot Arena Survival · V8.4.0 Remastered', 'Head-Shot Arena Survival · Claude C1')
+swap('<div id="mast8"><b>V8.4.0</b>', '<div id="mast8"><b>Claude C1</b>')
 
-swap('<title>Head-Shot Arena Survival · V8.4-C1</title>', '<title>Head-Shot Arena Survival · V8.4-C1</title>\n    '+'<meta name="claude:search" content="A browser 3D arena survival shooter where a small robot whose head is its weapon fights waves of rusty robots and a large boss. Move with WASD or arrow keys; the robot aims and fires on its own. This build reworks the boss so its laser locks onto a line before firing and its missiles mark their landing spots on the floor.">')
+swap('<title>Head-Shot Arena Survival · Claude C1</title>', '<title>Head-Shot Arena Survival · Claude C1</title>\n    '+'<meta name="claude:search" content="A browser 3D arena survival shooter where a small robot whose head is its weapon fights waves of rusty robots and a large boss. Move with WASD or arrow keys; the robot aims and fires on its own. This build reworks the boss so its laser locks onto a line before firing and its missiles mark their landing spots on the floor.">')
 open(path, 'w', encoding='utf8').write(s)
 print('patched', len(s))
