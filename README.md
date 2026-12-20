@@ -2,15 +2,27 @@
 
 [게임 선택](https://github.com/haneulk1004/Head-Shot-Arena/tree/main#readme)
 
-몰려오는 적을 피해 사방으로 이동하고, 자동 공격으로 적을 처치해 레벨을 올리세요. 강화 능력을 선택하고 보스 코어를 모으면 미니봇이 하이브리드와 타이탄으로 진화합니다.
+**로봇의 머리가 곧 무기입니다.** 세이버로 가까운 적을 베고, 권총과 라이플로 거리를 벌리세요. 적이 한곳에 몰리면 스컬로 변신해 머리 자체를 던질 수 있습니다. 아레나에서 최대한 오래 살아남아 최고 점수에 도전하세요.
 
-**[최신 V8.4.0 실행 안내](versions/v8.4.0/)** · [V8.4.0 게임 파일](versions/v8.4.0/dist/) · [V7.3 보관판](index.html) · [조작 방법](#조작-방법) · [V7.2 오프라인판](https://github.com/haneulk1004/Head-Shot-Arena/tree/v7.2) · [V6](https://github.com/haneulk1004/Head-Shot-Arena/tree/v6) · [V5](https://github.com/haneulk1004/Head-Shot-Arena/tree/v5)
+**[최신 V8.4.0 실행 안내](versions/v8.4.0/)** · [V8.4.0 게임 파일](versions/v8.4.0/dist/) · [V7.3 보관판](index.html) · [조작 방법](versions/v8.4.0/#조작과-무기-선택) · [V7.2 오프라인판](https://github.com/haneulk1004/Head-Shot-Arena/tree/v7.2) · [V6](https://github.com/haneulk1004/Head-Shot-Arena/tree/v6) · [V5](https://github.com/haneulk1004/Head-Shot-Arena/tree/v5)
 
-## V8.4.0
+## V8.4.0 전투 결과 개편
 
-게임 오버 화면에 최종 3D 캐릭터와 전투 기록이 표시됩니다. 무기별 피해량과 처치 비율을 확인하고 바로 다시 도전할 수 있습니다.
+전투가 끝나면 마지막 무기 머리와 도색, 진화 단계가 반영된 **3D 로봇**이 표시됩니다. 최종 점수와 생존 시간, 도달 레벨, 일반 적과 보스 처치 수를 한눈에 확인하세요.
 
-[버전별 소스와 테스트](versions/v8.4.0/) · [V8.4.0 전용 브랜치](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival-v8.4.0/versions/v8.4.0)
+![세이버를 장착한 미니봇과 전투 결과](versions/v8.4.0/docs/Arena-840-Result.jpg)
+
+**무기별 기록**을 열면 각 무기의 피해량과 처치 수, 전체 처치에서 차지한 비율을 볼 수 있습니다. 아래 전투에서는 8기 중 세이버로 7기, 스컬로 1기를 처치했습니다.
+
+![세이버와 스컬의 처치 비율 및 무기별 피해량](versions/v8.4.0/docs/Arena-840-Stats.jpg)
+
+- **다시 도전**을 누르면 레벨 1의 미니봇으로 새 전투를 시작합니다.
+- **메인 화면**으로 돌아가면 변신 체험과 적 도감을 열 수 있습니다.
+- 최고 점수는 플레이한 브라우저에 저장됩니다.
+
+**진화 방법**　보스 코어를 처음 획득하면 미니봇이 하이브리드로, 두 번째 획득하면 타이탄으로 진화합니다. 시작 화면의 **변신 체험**에서 12가지 외형을 확인하세요.
+
+[12가지 외형 비교](versions/v8.4.0/docs/Arena-840-Evolution.png) · [조작과 진화 안내](versions/v8.4.0/#조작과-무기-선택) · [버전별 소스와 테스트](versions/v8.4.0/) · [V8.4.0 전용 브랜치](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival-v8.4.0/versions/v8.4.0)
 
 루트의 `index.html`은 V7.3 보관판입니다. V8.4.0은 `versions/v8.4.0/dist` 폴더를 사용하세요.
 
