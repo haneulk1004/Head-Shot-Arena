@@ -4,7 +4,19 @@
 
 **로봇의 머리가 곧 무기입니다.** 세이버로 가까운 적을 베고, 권총과 라이플로 거리를 벌리세요. 적이 한곳에 몰리면 스컬로 변신해 머리 자체를 던질 수 있습니다. 아레나에서 최대한 오래 살아남아 최고 점수에 도전하세요.
 
-**[최신 V8.4.0 실행 안내](versions/v8.4.0/)** · [V8.4.0 게임 파일](versions/v8.4.0/dist/) · [V7.3 보관판](index.html) · [조작 방법](versions/v8.4.0/#조작과-무기-선택) · [V7.2 오프라인판](https://github.com/haneulk1004/Head-Shot-Arena/tree/v7.2) · [V6](https://github.com/haneulk1004/Head-Shot-Arena/tree/v6) · [V5](https://github.com/haneulk1004/Head-Shot-Arena/tree/v5)
+## [최신 본편 V8.5.0 · 실행 안내](versions/v8.5.0/)
+
+[본편 게임 파일](versions/v8.5.0/dist/) · [보스 훈련 시연](versions/v8.6.0-preview/) · [Muse 버전](muse-version/)
+
+미니봇부터 타이탄까지 무기 머리와 기체의 12가지 조합을 **변신 체험**에서 비교하세요. 보스 코어를 획득하면 기체와 드론이 함께 진화합니다.
+
+## [V8.6.0 보스 시연](versions/v8.6.0-preview/)
+
+개틀링, 캐논, 블레이드, 미사일, 스컬로 변신하는 보스의 공격을 직접 피할 수 있습니다. 시연 전용 화면은 [boss.html](versions/v8.6.0-preview/dist/boss.html)입니다. 본편에는 기존 보스가 등장합니다.
+
+## 이전 버전
+
+**[V8.4.0 실행 안내](versions/v8.4.0/)** · [V8.4.0 게임 파일](versions/v8.4.0/dist/) · [V7.3 보관판](index.html) · [조작 방법](versions/v8.4.0/#조작과-무기-선택) · [V7.2 오프라인판](https://github.com/haneulk1004/Head-Shot-Arena/tree/v7.2) · [V6](https://github.com/haneulk1004/Head-Shot-Arena/tree/v6) · [V5](https://github.com/haneulk1004/Head-Shot-Arena/tree/v5)
 
 ## V8.4.0 전투 결과 개편
 
