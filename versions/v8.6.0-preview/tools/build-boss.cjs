@@ -1,0 +1,8 @@
+const fs=require('fs')
+const src=fs.readFileSync('dist/index.html','utf8')
+const lab=fs.readFileSync('tools/boss-lab.js','utf8')
+const html=src.replace(/<title>.*?<\/title>/,'<title>V8.6 · 보스 공격 시연 | Head-Shot Arena</title>')
+.replace('if(renderer.getContext)readyArena().catch(console.error)\n        updateAmmoUI(); animate();',()=>lab+'\nif(renderer.getContext)bootBossLab()')
+.replace('if(labActive || e.metaKey','if(isGameStarted || labActive || e.metaKey')
+if(!html.includes('function bootBossLab'))throw Error('Missing entry point')
+fs.writeFileSync('dist/boss.html',html)
