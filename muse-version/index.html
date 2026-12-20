@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Head-Shot Arena · Muse 버전 v1.3</title>
+    <title>Head-Shot Arena · Muse 버전 v1.4</title>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&display=swap" rel="stylesheet">
     <style>
         body { margin: 0; overflow: hidden; background: #2f3542; user-select: none; font-family: 'Segoe UI', sans-serif; }
@@ -421,6 +421,39 @@ body.inlab #ui-layer,body.inlab #level-display,body.inlab #game-timer,body.inlab
  #levelup-screen .upgrade-card{min-height:104px}
  #levelup-screen .lu-hint{margin-top:10px}
 }
+
+/* Muse v1.4: 일시정지 */
+#pause-btn{position:fixed;top:72px;right:24px;z-index:150;display:none;width:52px;height:52px;margin:0;padding:0;
+ background:linear-gradient(100deg,#1c2836,#0b121b);border:1px solid #2c4256;color:#57e6ff;font-size:19px;font-weight:900;
+ clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+ box-shadow:0 8px 24px rgba(0,0,0,.55);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#pause-btn:active{transform:translateY(2px);box-shadow:none}
+#pause-screen{overflow-y:auto;padding:24px 0;box-sizing:border-box;z-index:500;
+ background:radial-gradient(ellipse at 50% 42%,rgba(20,38,56,.9),rgba(2,5,9,.96) 78%);
+ font-family:'Segoe UI','Malgun Gothic',sans-serif;color:#dfe9f2}
+#pause-screen .ps-kicker{font-size:12px;letter-spacing:.42em;color:#57e6ff;text-shadow:0 0 12px rgba(87,230,255,.8)}
+#pause-screen h1{font-size:46px;font-weight:900;font-style:italic;letter-spacing:.04em;color:#eaf7ff;
+ text-shadow:0 0 22px rgba(87,230,255,.75),0 3px 0 #0b3d4d;margin:2px 0 4px}
+#pause-screen .ps-sub{font-size:14px;color:#9db4c6;letter-spacing:.12em;margin:0 0 22px;text-align:center}
+#pause-screen .ps-panel{display:flex;flex-direction:column;gap:14px;width:min(520px,94vw)}
+#pause-screen .ps-btn{position:relative;display:flex;align-items:center;gap:16px;margin:0;padding:18px 22px;cursor:pointer;
+ text-align:left;color:#dfe9f2;background:linear-gradient(100deg,#1c2836 0%,#101922 55%,#0b121b 100%);
+ border:1px solid #2c4256;border-radius:0;box-shadow:none;font-family:inherit;text-transform:none;letter-spacing:0;
+ clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);
+ transition:transform .18s,box-shadow .18s,border-color .18s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#pause-screen .ps-btn:hover,#pause-screen .ps-btn:focus-visible{transform:translateX(6px);border-color:#57e6ff;
+ box-shadow:0 12px 34px rgba(0,0,0,.6),0 0 0 1px #57e6ff,0 0 26px rgba(87,230,255,.32)}
+#pause-screen .ps-btn:active{transform:translateX(6px) translateY(2px)}
+#pause-screen .ps-ico{flex:0 0 auto;font-size:22px;color:#57e6ff;text-shadow:0 0 12px rgba(87,230,255,.8)}
+#pause-screen .ps-name{display:block;font-size:24px;font-weight:900;color:#fff;line-height:1.15}
+#pause-screen .ps-desc{display:block;font-size:13px;color:#8fa8bc;margin-top:3px;font-weight:400}
+#pause-screen .ps-hint{margin-top:22px;font-size:12px;color:#6d879e;letter-spacing:.1em;text-align:center}
+@media(max-width:680px){
+ #pause-btn{top:64px;right:14px;width:48px;height:48px}
+ #pause-screen h1{font-size:34px}
+ #pause-screen .ps-btn{padding:14px 16px}
+ #pause-screen .ps-name{font-size:19px}
+}
 </style>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 </head>
@@ -490,7 +523,7 @@ body.inlab #ui-layer,body.inlab #level-display,body.inlab #game-timer,body.inlab
     </div>
 
     <div id="start-screen" class="fullscreen-overlay">
-        <div class="ss-ver"><b>///</b>&nbsp; Muse 버전 v1.3</div>
+        <div class="ss-ver"><b>///</b>&nbsp; Muse 버전 v1.4</div>
         <div id="start-volume-control">
             <span class="ss-vol-box">효과음</span>
             <label for="volume-slider">음량 <span id="volume-val">40%</span></label>
@@ -521,9 +554,22 @@ body.inlab #ui-layer,body.inlab #level-display,body.inlab #game-timer,body.inlab
 @media(max-width:480px){#exhibit button{padding:11px 7px;margin:10px 2px 0;font-size:12px}}
 @media(max-height:460px){#exhibit header{margin:5px}#exhibit b,#exhibit span{display:none}#exhibit footer{bottom:5px}}
 </style>
-<section id="exhibit" hidden><header><b>Muse 버전 v1.3　/　HYBRID</b><h2>추격형　 ×　 중장갑형</h2></header>
+<section id="exhibit" hidden><header><b>Muse 버전 v1.4　/　HYBRID</b><h2>추격형　 ×　 중장갑형</h2></header>
 <footer><span>좌우로 드래그해 회전</span><div><button id="focus7">추격형 확대</button><button id="angle7">전투 시점</button><button id="walk7">걷기</button><button id="close7">돌아가기</button></div></footer></section>
-<div id="levelup-screen" class="fullscreen-overlay">
+<button id="pause-btn" aria-label="일시정지" onclick="togglePause()">❚❚</button>
+<div id="pause-screen" class="fullscreen-overlay">
+        <div class="ps-kicker">SYSTEM HOLD</div>
+        <h1>일시정지</h1>
+        <p class="ps-sub">전투가 멈췄습니다 · Esc / P 키로 계속</p>
+        <div class="ps-panel">
+            <button class="ps-btn" id="pause-resume" onclick="resumeGame()"><span class="ps-ico">▶</span><span><span class="ps-name">계속하기</span><span class="ps-desc">멈춘 지점부터 전투를 이어갑니다</span></span></button>
+            <button class="ps-btn" id="pause-restart" onclick="restartGame()"><span class="ps-ico">↻</span><span><span class="ps-name">다시 시작</span><span class="ps-desc">처음부터 새 생존을 시작합니다</span></span></button>
+            <button class="ps-btn" id="pause-home" onclick="goStartScreen()"><span class="ps-ico">⌂</span><span><span class="ps-name">시작 화면으로</span><span class="ps-desc">전투를 종료하고 시작 화면으로 돌아갑니다</span></span></button>
+        </div>
+        <div class="ps-hint">Esc 또는 P 키로도 계속할 수 있습니다</div>
+    </div>
+
+    <div id="levelup-screen" class="fullscreen-overlay">
         <div class="lu-kicker">SYSTEM UPGRADE</div>
         <h1>LEVEL UP!</h1>
         <p class="lu-sub">장착할 모듈을 선택하세요 · 남은 선택 <b id="levelup-remaining">1회</b></p>
@@ -697,6 +743,7 @@ body.inlab #ui-layer,body.inlab #level-display,body.inlab #game-timer,body.inlab
         const MAP_LIMIT = 44; 
         let hp = 100; let score = 0; let killCount = 0; let level = 1; let exp = 0; let nextLevelExp = 100;
         let isGameOver = false; let isPaused = false; let isGameStarted = false;
+        let pauseShowing = false; // 사용자 일시정지 화면 (레벨업/클리어 정지와 구분)
         let pendingLevelUps = 0; let levelUpShowing = false;
         let levelUpPicks = []; let levelUpRenderId = 0;
         let lastDamageTime = 0; let gameTime = 0; let bossActive = false; let lastShotTime = 0;
@@ -785,7 +832,7 @@ body.inlab #ui-layer,body.inlab #level-display,body.inlab #game-timer,body.inlab
             skin: ['글로우 트림 장착', '어깨 트림 장착', '등 링 트림 장착']
         };
         function upgradePartLabel(type) {
-            const key = type.startsWith('skin_') ? 'skin' : type;
+            const key = type.startsWith('skin_') ? 'skin' : (WEAPON_BUILD_DEFS[type] ? 'dmg' : type);
             const labels = UPGRADE_PART_LABELS[key] || [];
             const lv = upgradePartLevels[key] || 0;
             return lv < labels.length ? labels[lv] : '부품 최대 단계 (수치만 상승)';
@@ -798,6 +845,47 @@ body.inlab #ui-layer,body.inlab #level-display,body.inlab #game-timer,body.inlab
             bomb: { name: 'MECHA SKULL', damage: 150, range: 8, rate: 1500, color: 0xc0392b, slotId: 'slot-bomb', ammo: Infinity, maxAmmo: Infinity }
         };
         let currentWeapon = 'pistol';
+
+        // Muse v1.4: 무기별 빌드 (무기 교체 시에도 유지, 종류별 단계 누적)
+        const weaponBuilds = {
+            pistol: { rate: 0, pierce: 0 },
+            rifle:  { dmg: 0, range: 0 },
+            knife:  { range: 0, spin: 0 },
+            bomb:   { blast: 0, cool: 0 }
+        };
+        const WEAPON_BUILD_DEFS = {
+            pistol_rate:   { weapon: 'pistol', key: 'rate',   max: 5, title: '피스톨 속사',   desc: '피스톨 공격 간격이 12% 짧아집니다.' },
+            pistol_pierce: { weapon: 'pistol', key: 'pierce', max: 3, title: '피스톨 관통탄', desc: '피스톨 총알이 적을 1명 더 관통합니다.' },
+            rifle_dmg:     { weapon: 'rifle',  key: 'dmg',    max: 5, title: '라이플 강화탄', desc: '라이플 데미지가 20% 증가합니다.' },
+            rifle_range:   { weapon: 'rifle',  key: 'range',  max: 5, title: '라이플 장거리 조준', desc: '라이플 사거리가 4 증가합니다.' },
+            knife_range:   { weapon: 'knife',  key: 'range',  max: 5, title: '칼날 확장',     desc: '칼 공격 범위가 0.6 증가합니다.' },
+            knife_spin:    { weapon: 'knife',  key: 'spin',   max: 5, title: '회전 베기',     desc: '회전 속도가 빨라져 칼 공격 간격이 15% 짧아집니다.' },
+            bomb_blast:    { weapon: 'bomb',   key: 'blast',  max: 5, title: '폭발 범위 확장', desc: '메카 폭발 범위가 1 증가합니다.' },
+            bomb_cool:     { weapon: 'bomb',   key: 'cool',   max: 5, title: '머리 재생 가속', desc: '메카 공격 간격과 머리 재생이 15% 빨라집니다.' }
+        };
+        function weaponBuildLevel(type) {
+            const def = WEAPON_BUILD_DEFS[type];
+            return def ? (weaponBuilds[def.weapon][def.key] || 0) : 0;
+        }
+        // 실제 적용 수치 (공통 강화와 곱연산)
+        function effectiveWeaponRate(type) {
+            let factor = 1;
+            if (type === 'pistol') factor = Math.pow(0.88, weaponBuilds.pistol.rate);
+            else if (type === 'knife') factor = Math.pow(0.85, weaponBuilds.knife.spin);
+            else if (type === 'bomb') factor = Math.pow(0.85, weaponBuilds.bomb.cool);
+            return weapons[type].rate * factor / playerStats.fireRateMult;
+        }
+        function effectiveWeaponRange(type) {
+            if (type === 'knife') return weapons.knife.range + 0.6 * weaponBuilds.knife.range;
+            if (type === 'rifle') return weapons.rifle.range + 4 * weaponBuilds.rifle.range;
+            return weapons[type].range;
+        }
+        function effectiveWeaponDamage(type) {
+            const buildMult = type === 'rifle' ? 1 + 0.2 * weaponBuilds.rifle.dmg : 1;
+            return weapons[type].damage * playerStats.damageMult * buildMult;
+        }
+        function bombBlastRadius() { return 5 + weaponBuilds.bomb.blast; }
+        function bombRegenMs() { return Math.round(1500 * Math.pow(0.85, weaponBuilds.bomb.cool)); }
 
         const enemyTypes = {
             normal: { color: 0xa0522d, speed: 0.045, hp: 30, scale: 1.0, exp: 20, debrisMat: MATS.matRust },
@@ -3062,8 +3150,9 @@ document.getElementById('open7').onclick=()=>{
                     if (this.type === 'fast') this.bodyGroup.position.y = -0.2;
                     else if (this.type === 'melee' || this.type === 'boss') this.bodyGroup.position.y = 1.5;
                 }, 0);
-                setTimeout(() => {
-                    if(this.hp<=0 || !enemies.includes(this)) return; // 죽은 뒤 지연 공격 무효
+                const landAttack = () => {
+                    if (isPaused) { setTimeout(landAttack, 100); return; } // 일시정지 중에는 공격 판정도 멈춤
+                    if(this.hp<=0 || !enemies.includes(this)) { this.isAttacking = false; return; } // 죽은 뒤 지연 공격 무효
                     if(this.hybrid){
                         this.hybrid.pose(this.walkCycle,false,1)
                         this.bodyGroup.position.y=0
@@ -3073,13 +3162,16 @@ document.getElementById('open7').onclick=()=>{
                     if (this.type === 'melee' || this.type === 'boss') createDust(this.group.position.clone());
                     const distSq = this.group.position.distanceToSquared(target.group.position);
                     if (distSq < 6.25) dealDamageToPlayer(Math.round(10 * (this.attackMult || 1)), this.group.position);
-                }, 250);
-                setTimeout(() => {
+                };
+                setTimeout(landAttack, 250);
+                const endAttack = () => {
+                    if (isPaused) { setTimeout(endAttack, 100); return; }
                     if(this.hybrid)this.hybrid.pose(this.walkCycle,false)
                     this.bodyGroup.position.copy(originalPos);
                     this.bodyGroup.rotation.x = originalRot;
-                    this.isAttacking = false; 
-                }, 800);
+                    this.isAttacking = false;
+                };
+                setTimeout(endAttack, 800);
             }
 
             morphHead(type) {
@@ -3308,7 +3400,7 @@ document.getElementById('open7').onclick=()=>{
             PART_MAT.skinGlow.color.setHex(WEAPON_SKINS[currentSkin].glowColor);
         }
         function playEquipFx(type) {
-            const key = type.startsWith('skin_') ? 'skin' : type;
+            const key = type.startsWith('skin_') ? 'skin' : (WEAPON_BUILD_DEFS[type] ? 'dmg' : type);
             const lv = upgradePartLevels[key];
             const groups = upgradePartGroups[key] || [];
             if (lv >= 1 && lv <= groups.length) equipPop = { group: groups[lv - 1], start: performance.now() };
@@ -3636,10 +3728,38 @@ labButton('openLab').onclick=()=>{
             }
         }
 
+        function togglePause() {
+            if (!isGameStarted || isGameOver || levelUpShowing || gameCleared) return;
+            if (typeof labActive !== 'undefined' && labActive) return;
+            if (typeof viewOpen !== 'undefined' && viewOpen) return;
+            if (pauseShowing) { resumeGame(); return; }
+            pauseShowing = true; isPaused = true;
+            clearDirections();
+            document.getElementById('pause-screen').style.display = 'flex';
+        }
+        function resumeGame() {
+            if (!pauseShowing) return;
+            pauseShowing = false;
+            document.getElementById('pause-screen').style.display = 'none';
+            if (!levelUpShowing && !gameCleared) isPaused = false;
+            resetClock();
+            if (pendingLevelUps > 0 && !levelUpShowing) showLevelUpScreen();
+        }
+        function restartGame() {
+            try { sessionStorage.setItem('hsa-autostart', '1'); } catch (e) {}
+            location.reload();
+        }
+        function goStartScreen() { location.reload(); }
+        window.addEventListener('keydown', (e) => {
+            if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+            if (e.key === 'Escape' || e.code === 'KeyP') { e.preventDefault(); togglePause(); }
+        });
+
         function startGame() {
             finishPrewarm();
             AudioEngine.init();
-            document.getElementById('start-screen').style.display = 'none'; 
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('pause-btn').style.display = 'block';
             isGameStarted = true;
             updateDangerDisplay(); updateBossTimerDisplay();
             document.getElementById('touch-control-area').style.pointerEvents = 'auto';
@@ -3677,7 +3797,7 @@ labButton('openLab').onclick=()=>{
             const now = Date.now();
             if (player.isMorphing) return;
             if (currentWeapon === 'bomb' && isHeadless) return; 
-            if (now - lastShotTime < weapons[currentWeapon].rate / playerStats.fireRateMult) return;
+            if (now - lastShotTime < effectiveWeaponRate(currentWeapon)) return;
             if (weapons[currentWeapon].ammo <= 0) { if(now - lastShotTime > 500) { AudioEngine.playEmpty(); lastShotTime = now; } return; }
             lastShotTime = now;
             if (weapons[currentWeapon].ammo !== Infinity) { weapons[currentWeapon].ammo--; updateAmmoUI(); }
@@ -3687,8 +3807,9 @@ labButton('openLab').onclick=()=>{
 
             if (currentWeapon === 'knife') {
                 AudioEngine.playShoot('knife');
-                const rangeSq = weapons.knife.range * weapons.knife.range;
-                [...enemies].forEach(enemy => { if (player.group.position.distanceToSquared(enemy.group.position) < rangeSq) hitEnemy(enemy, Math.floor(weapons.knife.damage * playerStats.damageMult), 'knife'); });
+                const knifeRange = effectiveWeaponRange('knife');
+                const rangeSq = knifeRange * knifeRange;
+                [...enemies].forEach(enemy => { if (player.group.position.distanceToSquared(enemy.group.position) < rangeSq) hitEnemy(enemy, Math.floor(effectiveWeaponDamage('knife')), 'knife'); });
             } else if (currentWeapon === 'bomb') {
                  isHeadless = true; player.headGroup.visible = false; AudioEngine.playThrow();
                  lastDamageTime = now + 500; 
@@ -3738,10 +3859,12 @@ labButton('openLab').onclick=()=>{
                     const speed = (currentWeapon === 'rifle') ? 1.2 : 0.8;
                     bullet.velocity = _tempDir.clone().multiplyScalar(speed);
                     bullet.life = 60; 
-                    let dmg = weapons[currentWeapon].damage * playerStats.damageMult;
+                    let dmg = effectiveWeaponDamage(currentWeapon);
                     if(playerStats.multishot) dmg *= 0.4; 
                     bullet.damage = Math.floor(dmg); 
                     bullet.weaponType = currentWeapon;
+                    bullet.pierce = currentWeapon === 'pistol' ? weaponBuilds.pistol.pierce : 0;
+                    if (bullet.hitEnemies) bullet.hitEnemies.clear(); else bullet.hitEnemies = new Set();
                     scene.add(bullet); bullets.push(bullet);
                 }
             }
@@ -3849,7 +3972,7 @@ labButton('openLab').onclick=()=>{
             if (pendingLevelUps > 0) {
                 document.getElementById('level-display').innerText = "LV. " + level;
                 AudioEngine.playLevelUp();
-                if (!levelUpShowing) showLevelUpScreen();
+                if (!levelUpShowing && !pauseShowing) showLevelUpScreen();
             }
             document.getElementById('exp-bar').style.width = (Math.min(exp / nextLevelExp, 1) * 100) + '%';
         }
@@ -3877,6 +4000,34 @@ labButton('openLab').onclick=()=>{
             if (opt.type === 'multi') return { tag: '화력', color: '#ff6a55', glow: 'rgba(255,90,60,.34)', image: UPGRADE_IMAGES.fire,
                 alt: '멀티샷 — 라이플 헤드로 적을 쏘는 플레이어 로봇', big: '3갈래', cap: '동시 발사',
                 statLabel: '발사 갈래', from: '1갈래', to: '3갈래' };
+
+            if (WEAPON_BUILD_DEFS[opt.type]) {
+                const def = WEAPON_BUILD_DEFS[opt.type];
+                const lv = weaponBuildLevel(opt.type);
+                const tag = weapons[def.weapon].name + ' 전용 · Lv.' + (lv + 1);
+                const base = { tag, color: '#ff6a55', glow: 'rgba(255,90,60,.34)', image: UPGRADE_IMAGES.fire,
+                    alt: def.title + ' — 라이플 헤드로 적을 쏘는 플레이어 로봇' };
+                if (opt.type === 'pistol_rate') return { ...base, big: '-12%', cap: '공격 간격',
+                    statLabel: '공격 간격', from: (effectiveWeaponRate('pistol') * playerStats.fireRateMult / 1000).toFixed(2) + '초',
+                    to: (effectiveWeaponRate('pistol') * playerStats.fireRateMult * 0.88 / 1000).toFixed(2) + '초' };
+                if (opt.type === 'pistol_pierce') return { ...base, big: '+1', cap: '관통',
+                    statLabel: '관통 적 수', from: lv + '명', to: (lv + 1) + '명' };
+                if (opt.type === 'rifle_dmg') return { ...base, big: '+20%', cap: '라이플 데미지',
+                    statLabel: '라이플 데미지', from: Math.floor(effectiveWeaponDamage('rifle')),
+                    to: Math.floor(weapons.rifle.damage * playerStats.damageMult * (1 + 0.2 * (lv + 1))) };
+                if (opt.type === 'rifle_range') return { ...base, big: '+4', cap: '사거리',
+                    statLabel: '라이플 사거리', from: effectiveWeaponRange('rifle'), to: effectiveWeaponRange('rifle') + 4 };
+                if (opt.type === 'knife_range') return { ...base, big: '+0.6', cap: '공격 범위',
+                    statLabel: '칼 공격 범위', from: effectiveWeaponRange('knife').toFixed(1), to: (effectiveWeaponRange('knife') + 0.6).toFixed(1) };
+                if (opt.type === 'knife_spin') return { ...base, big: '-15%', cap: '공격 간격',
+                    statLabel: '공격 간격', from: (effectiveWeaponRate('knife') * playerStats.fireRateMult / 1000).toFixed(2) + '초',
+                    to: (effectiveWeaponRate('knife') * playerStats.fireRateMult * 0.85 / 1000).toFixed(2) + '초' };
+                if (opt.type === 'bomb_blast') return { ...base, big: '+1', cap: '폭발 범위',
+                    statLabel: '폭발 범위', from: bombBlastRadius(), to: bombBlastRadius() + 1 };
+                return { ...base, big: '-15%', cap: '재생 시간',
+                    statLabel: '머리 재생', from: (bombRegenMs() / 1000).toFixed(2) + '초',
+                    to: (bombRegenMs() * 0.85 / 1000).toFixed(2) + '초' };
+            }
             const skinData = WEAPON_SKINS[opt.type.split('_')[1]];
             const skinColor = '#' + skinData.glowColor.toString(16).padStart(6, '0');
             return { tag: '외형', color: skinColor, glow: 'rgba(87,230,255,.32)', image: UPGRADE_IMAGES.fire,
@@ -3907,7 +4058,15 @@ labButton('openLab').onclick=()=>{
                 options.push({ type: 'skin_' + randomSkin, title: '무기 도색', desc: `[${skinData.name}] 스킨을 적용합니다.`, icon: '🎨' });
             }
 
+            // 현재 무기 전용 강화를 1칸 보장하고, 나머지는 공통 강화에서 뽑는다
+            const dedicated = Object.keys(WEAPON_BUILD_DEFS)
+                .filter(t => WEAPON_BUILD_DEFS[t].weapon === currentWeapon && weaponBuildLevel(t) < WEAPON_BUILD_DEFS[t].max)
+                .map(t => ({ type: t, title: WEAPON_BUILD_DEFS[t].title, desc: WEAPON_BUILD_DEFS[t].desc, icon: '◆' }));
             const picks = [];
+            if (dedicated.length > 0) {
+                const idx = Math.floor(Math.random() * dedicated.length);
+                picks.push(dedicated[idx]);
+            }
             while(picks.length < 3 && options.length > 0) {
                 const idx = Math.floor(Math.random() * options.length); picks.push(options[idx]); options.splice(idx, 1);
             }
@@ -3947,9 +4106,12 @@ labButton('openLab').onclick=()=>{
                 document.getElementById('hp').innerText = Math.floor(hp); updateDangerState();
             } else if (type === 'multi') {
                 playerStats.multishot = true;
+            } else if (WEAPON_BUILD_DEFS[type]) {
+                const def = WEAPON_BUILD_DEFS[type];
+                weaponBuilds[def.weapon][def.key] = Math.min(def.max, weaponBuilds[def.weapon][def.key] + 1);
             }
 
-            const partKey = type.startsWith('skin_') ? 'skin' : type;
+            const partKey = type.startsWith('skin_') ? 'skin' : (WEAPON_BUILD_DEFS[type] ? 'dmg' : type);
             if (partKey in upgradePartLevels)
                 upgradePartLevels[partKey] = Math.min(3, upgradePartLevels[partKey] + 1);
             refreshUpgradeParts();
@@ -4154,7 +4316,7 @@ labButton('openLab').onclick=()=>{
 
         function autoAimAndShoot() {
             if (isGameOver || isPaused) return; 
-            let nearestEnemy = null; let minDistanceSq = weapons[currentWeapon].range * weapons[currentWeapon].range;
+            let nearestEnemy = null; const aimRange = effectiveWeaponRange(currentWeapon); let minDistanceSq = aimRange * aimRange;
             enemies.forEach(enemy => {
                 if (Math.abs(enemy.group.position.x) > MAP_LIMIT || Math.abs(enemy.group.position.z) > MAP_LIMIT) return;
                 const distSq = player.group.position.distanceToSquared(enemy.group.position);
@@ -4254,14 +4416,17 @@ labButton('openLab').onclick=()=>{
                     const boom = addMesh(scene, GEOS.sphere, new THREE.MeshBasicMaterial({ color: 0xffaa00, transparent: true, opacity: 0.8 }), { scale: 1.5, pos: [g.position.x, g.position.y, g.position.z], castShadow: false });
                     const expandExplosion = () => { boom.scale.multiplyScalar(1.1); boom.material.opacity -= 0.05; if(boom.material.opacity > 0) requestAnimationFrame(expandExplosion); else removeObject(boom); };
                     expandExplosion(); createExplosionDebris(g.position, MATS.skinPlayer);
-                    [...enemies].forEach(enemy => { if (enemy.group.position.distanceToSquared(g.position) < 25.0) { hitEnemy(enemy, Math.floor(weapons.bomb.damage * playerStats.damageMult), 'bomb', g.position); } });
+                    const blastR = bombBlastRadius();
+                    [...enemies].forEach(enemy => { if (enemy.group.position.distanceToSquared(g.position) < blastR * blastR) { hitEnemy(enemy, Math.floor(effectiveWeaponDamage('bomb')), 'bomb', g.position); } });
                     removeObject(g); grenades.splice(i, 1);
-                    setTimeout(() => {
+                    const regenHead = () => {
+                        if (isPaused) { setTimeout(regenHead, 100); return; } // 일시정지 중에는 재생도 멈춤
                         isHeadless = false; AudioEngine.playRegen();
                         if(currentWeapon!=='bomb')return;
                         player.headGroup.visible = true; player.headGroup.scale.setScalar(.1);
                         let scale = 0.1; const grow = setInterval(() => { if(currentWeapon!=='bomb'){clearInterval(grow);return} scale += 0.1; player.headGroup.scale.setScalar(scale); if (scale >= 1.2) { clearInterval(grow); setTimeout(() => player.headGroup.scale.setScalar(1.0), 50); } }, 20);
-                    }, 1500);
+                    };
+                    setTimeout(regenHead, bombRegenMs());
                 }
             }
         }
@@ -4361,8 +4526,14 @@ labButton('openLab').onclick=()=>{
                 if (!hit) {
                     for (let j = enemies.length - 1; j >= 0; j--) {
                         const enemy = enemies[j];
+                        if (b.hitEnemies && b.hitEnemies.has(enemy)) continue; // 관통한 적은 다시 맞지 않음
                         const distSq = (b.position.x - enemy.group.position.x)**2 + (b.position.z - enemy.group.position.z)**2;
-                        if (distSq < (1.5 * enemy.typeData.scale)**2) { hitEnemy(enemy, b.damage, b.weaponType); hit = true; break; }
+                        if (distSq < (1.5 * enemy.typeData.scale)**2) {
+                            hitEnemy(enemy, b.damage, b.weaponType);
+                            if (b.pierce > 0) { b.pierce--; if (b.hitEnemies) b.hitEnemies.add(enemy); }
+                            else hit = true;
+                            break;
+                        }
                     }
                 }
                 if (b.life <= 0 || hit) { bulletPool.release(b); scene.remove(b); bullets.splice(i, 1); }
@@ -4547,6 +4718,12 @@ labButton('openLab').onclick=()=>{
         }
 
         updateAmmoUI(); renderStartBestRecord(); animate();
+        try {
+            if (sessionStorage.getItem('hsa-autostart') === '1') {
+                sessionStorage.removeItem('hsa-autostart');
+                startGame();
+            }
+        } catch (e) {}
         if (window.requestIdleCallback) requestIdleCallback(prewarmStep, { timeout: 500 });
         else setTimeout(prewarmStep, 0);
         window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
