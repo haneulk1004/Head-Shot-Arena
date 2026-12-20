@@ -4,13 +4,21 @@
 
 몰려오는 적을 피해 사방으로 이동하고, 자동 공격으로 적을 처치해 레벨을 올리세요. 강화 능력을 선택하고 보스 코어를 모으면 미니봇이 하이브리드와 타이탄으로 진화합니다.
 
-**[최신 V7.3 게임 파일](index.html)** · [조작 방법](#조작-방법) · [V7.2 오프라인판](https://github.com/haneulk1004/Head-Shot-Arena/tree/v7.2) · [V6](https://github.com/haneulk1004/Head-Shot-Arena/tree/v6) · [V5](https://github.com/haneulk1004/Head-Shot-Arena/tree/v5)
+**[최신 V8.4.0 실행 안내](versions/v8.4.0/)** · [V8.4.0 게임 파일](versions/v8.4.0/dist/) · [V7.3 보관판](index.html) · [조작 방법](#조작-방법) · [V7.2 오프라인판](https://github.com/haneulk1004/Head-Shot-Arena/tree/v7.2) · [V6](https://github.com/haneulk1004/Head-Shot-Arena/tree/v6) · [V5](https://github.com/haneulk1004/Head-Shot-Arena/tree/v5)
+
+## V8.4.0
+
+게임 오버 화면에 최종 3D 캐릭터와 전투 기록이 표시됩니다. 무기별 피해량과 처치 비율을 확인하고 바로 다시 도전할 수 있습니다.
+
+[버전별 소스와 테스트](versions/v8.4.0/) · [V8.4.0 전용 브랜치](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival-v8.4.0/versions/v8.4.0)
+
+루트의 `index.html`은 V7.3 보관판입니다. V8.4.0은 `versions/v8.4.0/dist` 폴더를 사용하세요.
 
 <a id="v73"></a>
 
 ## V7.3
 
-V7.2를 이어서 개선한 버전입니다. 현재 버전 파일은 [index.html](index.html)입니다.
+V7.2를 이어서 개선한 버전입니다. V7.3 파일은 [index.html](index.html)입니다.
 
 ## V7.3에서 달라진 점
 
