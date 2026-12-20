@@ -6,28 +6,28 @@
 
 최신 버전만이 아니라 기존 버전도 아래 목록에서 바로 열 수 있습니다.
 
-| 아레나 생존 모드 | Muse 버전 |
-| --- | --- |
-| [V8.6.0 미리보기 · 보스 시연](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.6.0-preview) | **[Muse v1.4 · 최신](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/muse-version)** |
-| **[V8.5.0 · 최신 본편](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.5.0)** | [Muse v1.3](https://github.com/haneulk1004/Head-Shot-Arena/tree/55e4e7ff970e620c4d293f0333adee67a910b9ae/muse-version) |
-| [V8.4.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.4.0) | [Muse v1.2](https://github.com/haneulk1004/Head-Shot-Arena/tree/07935645f401e0edb29f5963b8b0540e4ca61e79/muse-version) |
-| [V7.3 보관판](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-survival/index.html) | [Muse v1.1](https://github.com/haneulk1004/Head-Shot-Arena/tree/90f29a11c5ec5ddf4371e41b4239b09d547866ac/muse-version) |
-| [V7.2](https://github.com/haneulk1004/Head-Shot-Arena/tree/v7.2) | [Muse v1.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/5bb1951335ccd7c2fcc1dc2d94db0203b0d24f62/muse-version) |
-| [V6](https://github.com/haneulk1004/Head-Shot-Arena/tree/v6) |  |
-| [V5](https://github.com/haneulk1004/Head-Shot-Arena/tree/v5) |  |
+| 아레나 생존 모드 | Muse 버전 | Claude 버전 |
+| --- | --- | --- |
+| [V8.6.0 미리보기 · 보스 시연](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.6.0-preview) | **[Muse v1.4 · 최신](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/muse-version)** | **[V8.4-C3.1 (최신)](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.4-c3.1-claude)** |
+| **[V8.5.0 · 최신 본편](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.5.0)** | [Muse v1.3](https://github.com/haneulk1004/Head-Shot-Arena/tree/55e4e7ff970e620c4d293f0333adee67a910b9ae/muse-version) |  |
+| [V8.4.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.4.0) | [Muse v1.2](https://github.com/haneulk1004/Head-Shot-Arena/tree/07935645f401e0edb29f5963b8b0540e4ca61e79/muse-version) |  |
+| [V7.3 보관판](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-survival/index.html) | [Muse v1.1](https://github.com/haneulk1004/Head-Shot-Arena/tree/90f29a11c5ec5ddf4371e41b4239b09d547866ac/muse-version) |  |
+| [V7.2](https://github.com/haneulk1004/Head-Shot-Arena/tree/v7.2) | [Muse v1.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/5bb1951335ccd7c2fcc1dc2d94db0203b0d24f62/muse-version) |  |
+| [V6](https://github.com/haneulk1004/Head-Shot-Arena/tree/v6) |  |  |
+| [V5](https://github.com/haneulk1004/Head-Shot-Arena/tree/v5) |  |  |
 
 ## 게임 선택
 
-|  | [아레나 생존 모드](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival#readme) | [Muse 버전](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/muse-version) |
-| --- | --- | --- |
-| 최신 버전 | **[V8.5.0 본편](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.5.0)** · [V8.6.0 미리보기](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.6.0-preview) | **[Muse v1.4](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-survival/muse-version/index.html)** |
-| 목표 | 적 무리 속에서 최대한 오래 살아남아 최고 점수에 도전 | 5분 뒤 등장하는 최종 보스를 쓰러뜨려 클리어, 이후 무한 모드 계속 가능 |
-| 특징 | 기체 진화 3단계와 무기 외형 12종, 분해·재조립 진화 연출, 3D 전투 결과 화면과 무기별 기록 | 원자로 아레나 배경과 대치 시작 화면, 끊김 수정, 레벨업마다 붙는 외형 부품, 사수형 원거리 적, 일시정지와 무기별 빌드 |
-| 이동과 공격 | WASD·방향키·왼쪽 드래그로 이동 · 자동 공격 · 무기 머리 교체 1~4 | WASD·방향키·왼쪽 드래그로 이동 · 자동 공격 · 무기 머리 교체 1~4 |
-| 성장과 보급 | 레벨업 강화 선택 · 보스 코어를 모아 HYBRID, TITAN으로 진화 | 레벨업 강화 선택(실제 게임 이미지 행, 외형 부품 장착) · 보스 코어를 모아 HYBRID, TITAN으로 진화 |
-| 적 종류 | 추격형·중장갑형·고속형·치유형·보스 INFERNO REACTOR | 추격형·중장갑형·고속형·사수형(원거리)·치유형·보스 INFERNO REACTOR |
-| 개발 브랜치 | [`arena-survival`](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival) | [`arena-survival`의 `muse-version` 폴더](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/muse-version) |
-| 안내 | [아레나 생존 모드 실행 및 조작법](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival#readme) | [Muse 버전 실행 및 조작법](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-survival/muse-version/README.md) |
+|  | [아레나 생존 모드](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival#readme) | [Muse 버전](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/muse-version) | [Claude 버전](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.4-c3.1-claude) |
+| --- | --- | --- | --- |
+| 최신 버전 | **[V8.5.0 본편](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.5.0)** · [V8.6.0 미리보기](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.6.0-preview) | **[Muse v1.4](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-survival/muse-version/index.html)** | **[V8.4-C3.1](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.4-c3.1-claude)** |
+| 목표 | 적 무리 속에서 최대한 오래 살아남아 최고 점수에 도전 | 5분 뒤 등장하는 최종 보스를 쓰러뜨려 클리어, 이후 무한 모드 계속 가능 | 적 무리 속에서 최대한 오래 살아남아 최고 점수에 도전 (V8.4.0 기반) |
+| 특징 | 기체 진화 3단계와 무기 외형 12종, 분해·재조립 진화 연출, 3D 전투 결과 화면과 무기별 기록 | 원자로 아레나 배경과 대치 시작 화면, 끊김 수정, 레벨업마다 붙는 외형 부품, 사수형 원거리 적, 일시정지와 무기별 빌드 | 방향을 고정한 뒤 쏘는 보스 빔과 착탄 지점을 표시하는 미사일, 머리 무기별 강화 8종, 내 공격은 청록, 적 공격은 빨강으로 나눈 탄 이펙트 |
+| 이동과 공격 | WASD·방향키·왼쪽 드래그로 이동 · 자동 공격 · 무기 머리 교체 1~4 | WASD·방향키·왼쪽 드래그로 이동 · 자동 공격 · 무기 머리 교체 1~4 | WASD, 방향키, 왼쪽 드래그로 이동, 자동 공격, 무기 머리 교체 1~4 |
+| 성장과 보급 | 레벨업 강화 선택 · 보스 코어를 모아 HYBRID, TITAN으로 진화 | 레벨업 강화 선택(실제 게임 이미지 행, 외형 부품 장착) · 보스 코어를 모아 HYBRID, TITAN으로 진화 | 레벨업 카드 3장(지금 든 머리 강화, 다른 머리 강화, 공용), 머리별 강화 완성 시 도색 변경, 보스 코어를 모아 HYBRID, TITAN으로 진화 |
+| 적 종류 | 추격형·중장갑형·고속형·치유형·보스 INFERNO REACTOR | 추격형·중장갑형·고속형·사수형(원거리)·치유형·보스 INFERNO REACTOR | 추격형, 중장갑형, 고속형, 치유형, 보스 INFERNO REACTOR(회차마다 체력 증가) |
+| 개발 브랜치 | [`arena-survival`](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival) | [`arena-survival`의 `muse-version` 폴더](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/muse-version) | [`arena-survival`의 `versions/v8.4-c3.1-claude` 폴더](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.4-c3.1-claude) |
+| 안내 | [아레나 생존 모드 실행 및 조작법](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival#readme) | [Muse 버전 실행 및 조작법](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-survival/muse-version/README.md) | [Claude 버전 실행 및 버전별 변경 내용](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-survival/versions/v8.4-c3.1-claude/README.md) |
 
 ## 버전 기록
 
