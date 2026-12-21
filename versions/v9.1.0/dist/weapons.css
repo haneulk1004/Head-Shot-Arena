@@ -1,0 +1,81 @@
+/* C • keep the key order fixed while the equipped head expands. */
+.weapon-hud{
+ --u:min(1.5vw,1.28dvh,11.5px);position:fixed;z-index:115;left:50%;transform:translateX(-50%);
+ bottom:max(2.3dvh,calc(env(safe-area-inset-bottom) + 6px));display:flex;align-items:flex-end;
+ gap:.72em;font-size:var(--u);pointer-events:none;isolation:isolate
+}
+.weapon-hud .weapon-slot{
+ --cut:polygon(1.22em 0,calc(100% - 1.22em) 0,100% 1.22em,100% calc(100% - 1.22em),calc(100% - 1.22em) 100%,1.22em 100%,0 calc(100% - 1.22em),0 1.22em);
+ --tone:var(--accent);position:relative;width:10.6em;height:7.7em;flex:none;pointer-events:auto;
+ appearance:none;border:none;border-radius:0;box-shadow:none;padding:0;margin:0;cursor:pointer;
+ font:italic 900 1em/1 Arial,sans-serif;font-variant-numeric:tabular-nums;color:white;
+ background:transparent;isolation:isolate;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+ transition:width .17s ease-out,height .17s ease-out,filter .15s;filter:drop-shadow(0 .3em .32em #030814d9)
+}
+.weapon-slot:before,.weapon-slot:after{content:"";position:absolute;inset:0;clip-path:var(--cut);z-index:-2;
+ background:linear-gradient(135deg,#f2f6ff 0%,#576583 19%,#1b293d 38%,#8092ab 60%,var(--tone) 74% 91%,#334362 92%)}
+.weapon-slot:after{inset:.22em;z-index:-1;background:radial-gradient(ellipse at 37% 95%,color-mix(in srgb,var(--tone) 16%,transparent),transparent 68%),linear-gradient(155deg,#23314a,#080e1d 54%,#121d30)}
+#slot-knife{--accent:#50e8ff;--pos:0% 0%}
+#slot-pistol{--accent:#ffab47;--pos:100% 0%}
+#slot-rifle{--accent:#beff45;--pos:0% 100%}
+#slot-bomb{--accent:#df89ff;--pos:100% 100%}
+.weapon-hud .weapon-slot.active{width:25em;height:10.45em;filter:drop-shadow(0 0 .46em color-mix(in srgb,var(--tone) 72%,transparent)) drop-shadow(0 .32em .4em #070b18)}
+.weapon-slot.active:before{background:linear-gradient(140deg,#fff,var(--accent) 23% 55%,#fff 62%,var(--accent) 70%)}
+.weapon-slot.active:after{inset:.32em}
+.weapon-slot:focus-visible{outline:.23em solid #fff;outline-offset:.24em}
+.weapon-hud .weapon-slot:active{transform:scale(.96)}
+.weapon-slot .head871{position:absolute;left:1.1em;bottom:.25em;width:7.2em;aspect-ratio:1;
+ background:url(heads871.webp) var(--pos)/200% 200% no-repeat;mix-blend-mode:screen;transition:width .16s,left .16s,bottom .16s}
+.weapon-slot.active .head871{width:10.2em;left:1.1em;bottom:.08em}
+.weapon-slot .hotkey{position:absolute;left:.55em;top:.33em;font-size:1.92em;text-shadow:0 2px 4px #02020a;-webkit-text-stroke:.035em}
+.weapon-slot.active .hotkey{color:var(--tone);left:5.92em;top:.39em;font-size:2.1em}
+.weapon-slot .gun-name{position:absolute;top:.48em;left:8.5em;opacity:0;font-size:1.87em;letter-spacing:-.025em}
+.weapon-slot.active .gun-name{opacity:1;transition:opacity .12s .07s}
+.weapon-slot .ammo-count{white-space:nowrap;position:absolute;right:.38em;bottom:.27em;font-size:2.42em;text-shadow:0 2px 3px black,0 0 .26em #000,0 0 .35em #000;letter-spacing:-.045em;-webkit-text-stroke:.04em}
+.weapon-slot.active .ammo-count{font-size:4.65em;bottom:.45em;right:1.18em;letter-spacing:-.065em}
+.weapon-slot .capacity{display:none}
+.weapon-slot.active .capacity{display:block;color:#b7c6dc;font-size:1.46em;position:absolute;right:.86em;bottom:1.82em;letter-spacing:-.03em}
+.weapon-slot .track{visibility:hidden;position:absolute}
+.weapon-slot.active .track{visibility:visible;display:block;position:absolute;height:1.07em;right:1.4em;left:9em;bottom:.83em;background:#2b374e;transform:skewX(-24deg);mask-image:repeating-linear-gradient(90deg,#000 0 8.6%,transparent 8.6% 10%)}
+.weapon-slot .fill{display:block;height:100%;width:100%;background:var(--tone);transition:width .21s}
+#slot-knife .ammo-count{font-size:3em;bottom:.09em}
+#slot-knife.active .ammo-count{font-size:6em;bottom:.32em;right:.65em}
+#slot-bomb .ammo-count,.weapon-slot.no-ammo .ammo-count{font-size:1.58em;right:.64em;bottom:.41em}
+#slot-bomb.active .ammo-count,.weapon-slot.active.no-ammo .ammo-count{font-size:3.05em;right:.55em;bottom:.99em}
+.weapon-slot.no-ammo .capacity{display:none}
+.weapon-slot.low{--tone:#ff8b2f}
+.weapon-slot.critical,.weapon-slot.no-ammo{--tone:#ff565f}
+.weapon-slot:is(.low,.critical,.no-ammo) .ammo-count{color:var(--tone)}
+.weapon-slot.critical .ammo-count{animation:ammoPulse .84s ease-in-out infinite alternate}
+.weapon-slot.no-ammo .head871,#slot-bomb.busy .head871{filter:grayscale(.85);opacity:.5}
+#slot-bomb.busy .ammo-count{color:#ebc9ff}
+#slot-bomb.busy .fill{animation:flight871 .75s ease infinite alternate}
+#slot-bomb.returning .fill{animation:back871 1.5s linear both}
+.weapon-slot .gain871{position:absolute;bottom:109%;left:50%;opacity:0;font-size:2em;color:#9affcb;text-shadow:0 1px 5px #031426;pointer-events:none}
+@keyframes ammoPulse{to{color:#fff;text-shadow:0 0 .3em #ff2938}}
+@keyframes flight871{from{width:25%}to{width:65%}}
+@keyframes back871{from{width:0%}to{width:100%}}
+/* Leave the lower edge exclusively for weapon controls. */
+body #boss-hud{bottom:auto;top:68px;width:min(460px,64vw)}
+@media(max-width:780px){body #boss-hud{top:53px;width:75vw}body #boss-name{font-size:12px;padding:3px 7px;letter-spacing:0}}
+@media(max-height:520px){
+ .weapon-hud{--u:min(1.5vw,1.54dvh,7.5px)}
+ body #game-timer{top:10px;font-size:18px}
+ body #boss-hud{top:32px;width:44vw}body #boss-name{font-size:11px;margin-bottom:1px}
+ body #boss-hp-bar-container{height:5px}
+}
+@media(max-width:550px){
+ .weapon-hud{--u:1.57vw}
+ .weapon-hud .weapon-slot{height:9.5em}
+ .weapon-hud .weapon-slot.active{height:11em}
+ .weapon-slot .head871{bottom:1.62em;left:1.45em}
+ .weapon-slot .hotkey{font-size:2em}
+ .weapon-slot:not(.active) .ammo-count{font-size:2.8em}
+ #slot-bomb:not(.active) .ammo-count,.weapon-slot.no-ammo:not(.active) .ammo-count{font-size:1.88em}
+}
+@media(prefers-reduced-motion:reduce){.weapon-hud *{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:no-preference){
+ .weapon-slot.active :is(.ammo-count,.capacity,.hotkey,.track){animation:reveal871 .09s .075s backwards}
+ .weapon-slot.active.critical .ammo-count{animation:reveal871 .09s .075s backwards,ammoPulse .84s .16s ease-in-out infinite alternate}
+}
+@keyframes reveal871{from{opacity:0}to{opacity:1}}
