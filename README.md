@@ -4,13 +4,23 @@
 
 **로봇의 머리가 곧 무기입니다.** 세이버로 가까운 적을 베고, 권총과 라이플로 거리를 벌리세요. 적이 한곳에 몰리면 스컬로 변신해 머리 자체를 던질 수 있습니다. 아레나에서 최대한 오래 살아남아 최고 점수에 도전하세요.
 
-## [최신 본편 V8.8.3 · 실행 안내](versions/v8.8.3/)
+## [아레나 생존 모드 v9.1.4 · 보스 장갑 파괴와 폭주](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.1.4#readme)
+
+**[실행 및 조작 안내](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.1.4#readme)** · [게임 HTML 다운로드](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.1.4/dist/index.html) · [변경 기록](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.1.4/V9.1.4.md) · [테스트](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.1.4/tests)
+
+무기 공장의 **인페르노**를 처치하고 제철소에서 **몰튼 타이탄**에 도전하세요. 두 보스 모두 남은 체력 70%에서 장갑에 균열이 생기고, 40%에서 어깨 장갑이 떨어집니다. 15%가 되면 코어가 드러나고 폭주 공격이 시작됩니다.
+
+최신 개발판은 `arena-v9-dev/versions/v9.1.4`에 있습니다. 게임을 열고 주소 끝에 `#rage-boss` 또는 `#rage-titan`을 붙이면 각 보스의 폭주 구간부터 연습할 수 있습니다.
+
+[생존 모드 v9 개발 기록](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev#readme) · [v9.1.0 단일 파일 실행판](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.1.0-standalone) · [v9.0.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.0.0)
+
+## [보관판 V8.8.3 · 실행 안내](versions/v8.8.3/)
 
 **인페르노의 마그마 코어 탄환**이 적용됐습니다. 무기 공장에서 보스의 다섯 가지 무기 헤드를 상대하고, 훈련 화면에서 각 공격을 0.5배속으로 살펴보세요.
 
 [게임 파일](versions/v8.8.3/dist/) · [변경 기록](versions/v8.8.3/V8.8.3.md) · [소스](versions/v8.8.3/tools/) · [테스트](versions/v8.8.3/tests/)
 
-현재 본편은 무기 공장 한 맵에서 진행되며, 보스 처치 60초 후 인페르노가 다시 등장합니다.
+V8.8.3은 무기 공장 한 맵에서 진행되며, 보스 처치 60초 후 인페르노가 다시 등장합니다.
 
 ## [이전 본편 V8.5.0 · 실행 안내](versions/v8.5.0/)
 
