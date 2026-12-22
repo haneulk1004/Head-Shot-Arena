@@ -1,16 +1,24 @@
 # Head-Shot Arena
 
-무기를 바꾸면 로봇의 머리가 그 무기로 변합니다. 아레나 생존 모드의 버전 기록을 유지합니다.
+무기를 바꾸면 로봇의 머리가 그 무기로 변합니다. 적이 몰리면 스컬로 변신해 머리 자체를 던져 보세요.
+
+## [아레나 생존 모드 v9.1.4 · 보스 장갑 파괴와 폭주](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.1.4#readme)
+
+**[실행 및 조작 안내](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.1.4#readme)** · [게임 HTML 다운로드](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.1.4/dist/index.html) · [변경 기록](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.1.4/V9.1.4.md) · [테스트](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.1.4/tests)
+
+무기 공장의 **인페르노**를 처치하고 제철소에서 **몰튼 타이탄**에 도전하세요. 두 보스 모두 남은 체력 70%에서 장갑에 균열이 생기고, 40%에서 어깨 장갑이 떨어집니다. 15%가 되면 코어가 드러나고 폭주 공격이 시작됩니다.
+
+최신 개발판은 `arena-v9-dev/versions/v9.1.4`에 있습니다. 게임을 열고 주소 끝에 `#rage-boss` 또는 `#rage-titan`을 붙이면 각 보스의 폭주 구간부터 연습할 수 있습니다.
 
 ## 전체 버전 목록
 
-최신 버전만이 아니라 기존 버전도 아래 목록에서 바로 열 수 있습니다.
+아레나 생존 모드의 버전 기록을 관리합니다.
 
 | 아레나 생존 모드 |
 | --- |
-| [V8.6.0 미리보기 · 보스 시연](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.6.0-preview) |
-| **[V8.5.0 · 최신 본편](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.5.0)** |
-| [V8.4.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.4.0) |
+| **[v9.1.4 · 최신 개발판](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.1.4)** |
+| [v9.1.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.1.0-standalone) · [v9.0.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.0.0) |
+| [v8.8.3](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.8.3) · [v8.6.0 시연](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.6.0-preview) · [v8.5.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.5.0) · [V8.4.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.4.0) |
 | [V7.3 보관판](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-survival/index.html) |
 | [V7.2](https://github.com/haneulk1004/Head-Shot-Arena/tree/v7.2) |
 | [V6](https://github.com/haneulk1004/Head-Shot-Arena/tree/v6) |
@@ -20,21 +28,29 @@
 
 |  | [아레나 생존 모드](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival#readme) |
 | --- | --- |
-| 최신 버전 | **[V8.5.0 본편](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.5.0)** · [V8.6.0 미리보기](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.6.0-preview) |
+| 최신 버전 | **[v9.1.4](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.1.4)** |
 | 목표 | 적 무리 속에서 최대한 오래 살아남아 최고 점수에 도전 |
-| 특징 | 기체 진화 3단계와 무기 외형 12종, 분해·재조립 진화 연출, 3D 전투 결과 화면과 무기별 기록 |
+| 특징 | 전장 2곳, 진화 단계별 공격 외형 12종, 보스 장갑 파괴와 폭주 연습 |
 | 이동과 공격 | WASD·방향키·왼쪽 드래그로 이동 · 자동 공격 · 무기 머리 교체 1~4 |
 | 성장과 보급 | 레벨업 강화 선택 · 보스 코어를 모아 HYBRID, TITAN으로 진화 |
-| 적 종류 | 추격형·중장갑형·고속형·치유형·보스 INFERNO REACTOR |
-| 개발 브랜치 | [`arena-survival`](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival) |
-| 안내 | [아레나 생존 모드 실행 및 조작법](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival#readme) |
+| 적 종류 | 추격형·중장갑형·고속형·치유형, 보스 인페르노와 몰튼 타이탄 |
+| 개발 브랜치 | [`arena-v9-dev`](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev) |
+| 안내 | [아레나 생존 모드 실행 및 조작법](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.1.4#readme) |
 
 ## 버전 기록
 
 ### 아레나 생존 모드
 
+- [v9.1.4](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.1.4/V9.1.4.md) · 보스 장갑 파괴, 코어 노출, 폭주 연습
+- [v9.1.3](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.1.4/V9.1.3.md) · 유압 프레스와 회전 톱날 공격 개선
+- [v9.1.2 및 v9.1.2a](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.1.4/V9.1.2.md) · 무기 진화 효과 12종과 탄두 방향 보정
+- [v9.1.1](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.1.4/V9.1.1.md) · 용광로 캐논의 몰튼 코어 포탄
+- [v9.1.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.1.0) · 제철소 보스 몰튼 타이탄
+- [v9.0.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.0.0) · 인페르노 처치 후 제철소로 이동
+- [v8.8.3](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.8.3) · 인페르노 마그마 코어 탄환
+
 - [V8.6.0 미리보기](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.6.0-preview) · 보스가 무기 머리 5종으로 교체하는 보스 공격 훈련 시연
-- [V8.5.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.5.0) · 최신 본편, 기체 진화 3단계와 무기 외형 12종, 분해·재조립 진화 연출
+- [V8.5.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.5.0) · 기체 진화 3단계와 무기 외형 12종, 분해·재조립 진화 연출
 - [V8.4.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.4.0) · 3D 전투 결과 화면, 무기별 기록, 즉시 재도전, 보스 코어 진화 및 조작 안내
 
 <a id="v73"></a>
