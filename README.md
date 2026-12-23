@@ -2,7 +2,15 @@
 
 무기를 바꾸면 로봇의 머리가 그 무기로 변합니다. 적이 몰리면 스컬로 변신해 머리 자체를 던져 보세요.
 
-## [최신 개발판 v9.3.1 · 무기 진화와 특수 적](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.3.1#readme)
+## [최신 개발판 v9.4.1 · 모바일 플레이와 고전압 발전소](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.4.1#readme)
+
+**[웹에서 바로 플레이](https://head-shot-arena-91-haneul.haneulk1004.chatgpt.site/?v=941)** · [레비아탄 연습](https://head-shot-arena-91-haneul.haneulk1004.chatgpt.site/?v=941#volt) · [폭주 연습](https://head-shot-arena-91-haneul.haneulk1004.chatgpt.site/?v=941#rage-volt)
+
+무기 공장과 용광로 제철소를 지나 세 번째 전장 **고전압 발전소**에서 볼트 레비아탄에 도전하세요. 휴대폰에서는 왼쪽을 드래그해 이동하고, 하단의 고정 버튼으로 이동 중에도 무기를 바꿀 수 있습니다.
+
+[조작 안내](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.4.1#readme) · [모바일 업데이트](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.4.1/V9.4.1.md) · [발전소와 신규 보스](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.4.1/V9.4.0.md) · [테스트](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.4.1/tests)
+
+## [이전 개발판 v9.3.1 · 무기 진화와 특수 적](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.3.1#readme)
 
 특수 적 5종에 맞서 네 가지 무기를 진화시키세요. 무기 진화 연습에서는 일반 최고 기록을 유지하며 강화 Ⅱ를 바로 체험합니다. 세이버 검기가 조준한 방향으로 날아가도록 수정했습니다.
 
@@ -22,7 +30,7 @@
 
 | 아레나 생존 모드 |
 | --- |
-| **[v9.3.1 · 최신 개발판](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.3.1)** |
+| **[v9.4.1 · 최신 개발판](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.4.1)** |
 | [v9.1.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.1.0-standalone) · [v9.0.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.0.0) |
 | [v8.8.3](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.8.3) · [v8.6.0 시연](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.6.0-preview) · [v8.5.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.5.0) · [V8.4.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.4.0) |
 | [V7.3 보관판](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-survival/index.html) |
@@ -34,16 +42,20 @@
 
 |  | [아레나 생존 모드](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival#readme) |
 | --- | --- |
-| 최신 버전 | **[v9.3.1](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.3.1)** |
+| 최신 버전 | **[v9.4.1](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.4.1)** |
 | 목표 | 적 무리 속에서 최대한 오래 살아남아 최고 점수에 도전 |
-| 특징 | 전장 2곳, 진화 단계별 공격 외형 12종, 보스 장갑 파괴와 폭주 연습 |
-| 이동과 공격 | WASD·방향키·왼쪽 드래그로 이동 · 자동 공격 · 무기 머리 교체 1~4 |
+| 특징 | 전장 3곳, 진화 단계별 공격 외형 12종, 보스 장갑 파괴와 폭주 연습 |
+| 이동과 공격 | WASD·방향키·왼쪽 드래그로 이동 · 자동 공격 · 무기 교체 1~4 또는 버튼 터치 |
 | 성장과 보급 | 레벨업 강화 선택 · 보스 코어를 모아 HYBRID, TITAN으로 진화 |
-| 적 종류 | 추격형·중장갑형·고속형·치유형, 보스 인페르노와 몰튼 타이탄 |
+| 적 종류 | 추격형·중장갑형·고속형·치유형, 보스 인페르노·몰튼 타이탄·볼트 레비아탄 |
 | 개발 브랜치 | [`arena-v9-dev`](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev) |
-| 안내 | [아레나 생존 모드 실행 및 조작법](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.3.1#readme) |
+| 안내 | [아레나 생존 모드 실행 및 조작법](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.4.1#readme) |
 
 ## 버전 기록
+
+- [v9.4.1](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.4.1/V9.4.1.md) 모바일 조작, 가로·세로 화면 배치 및 자동 해상도 조절
+- [v9.4.0](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.4.1/V9.4.0.md) 고전압 발전소와 볼트 레비아탄
+- [v9.3.1](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.3.1/V9.3.1.md) 무기 진화 연습 기록 분리 및 검기 방향 수정
 
 ### 아레나 생존 모드
 
