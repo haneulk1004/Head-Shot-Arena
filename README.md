@@ -4,13 +4,19 @@
 
 **로봇의 머리가 곧 무기입니다.** 세이버로 가까운 적을 베고, 권총과 라이플로 거리를 벌리세요. 적이 한곳에 몰리면 스컬로 변신해 머리 자체를 던질 수 있습니다. 아레나에서 최대한 오래 살아남아 최고 점수에 도전하세요.
 
+## [최신 개발판 v9.3.1 · 무기 진화와 특수 적](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.3.1#readme)
+
+특수 적 5종에 맞서 네 가지 무기를 진화시키세요. 무기 진화 연습에서는 일반 최고 기록을 유지하며 강화 Ⅱ를 바로 체험합니다. 세이버 검기가 조준한 방향으로 날아가도록 수정했습니다.
+
+[게임 HTML](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.3.1/dist/index.html) · [조작과 연습](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.3.1#readme) · [버전 설명](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.3.1/V9.3.1.md) · [테스트](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.3.1/tests)
+
 ## [아레나 생존 모드 v9.1.4 · 보스 장갑 파괴와 폭주](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.1.4#readme)
 
 **[실행 및 조작 안내](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.1.4#readme)** · [게임 HTML 다운로드](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.1.4/dist/index.html) · [변경 기록](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.1.4/V9.1.4.md) · [테스트](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.1.4/tests)
 
 무기 공장의 **인페르노**를 처치하고 제철소에서 **몰튼 타이탄**에 도전하세요. 두 보스 모두 남은 체력 70%에서 장갑에 균열이 생기고, 40%에서 어깨 장갑이 떨어집니다. 15%가 되면 코어가 드러나고 폭주 공격이 시작됩니다.
 
-최신 개발판은 `arena-v9-dev/versions/v9.1.4`에 있습니다. 게임을 열고 주소 끝에 `#rage-boss` 또는 `#rage-titan`을 붙이면 각 보스의 폭주 구간부터 연습할 수 있습니다.
+이전 개발판은 `arena-v9-dev/versions/v9.1.4`에 있습니다. 게임을 열고 주소 끝에 `#rage-boss` 또는 `#rage-titan`을 붙이면 각 보스의 폭주 구간부터 연습할 수 있습니다.
 
 [생존 모드 v9 개발 기록](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev#readme) · [v9.1.0 단일 파일 실행판](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.1.0-standalone) · [v9.0.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.0.0)
 
