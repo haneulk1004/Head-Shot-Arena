@@ -2,13 +2,19 @@
 
 무기를 바꾸면 로봇의 머리가 그 무기로 변합니다. 적이 몰리면 스컬로 변신해 머리 자체를 던져 보세요.
 
+## [최신 개발판 v9.3.1 · 무기 진화와 특수 적](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.3.1#readme)
+
+특수 적 5종에 맞서 네 가지 무기를 진화시키세요. 무기 진화 연습에서는 일반 최고 기록을 유지하며 강화 Ⅱ를 바로 체험합니다. 세이버 검기가 조준한 방향으로 날아가도록 수정했습니다.
+
+[게임 HTML](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.3.1/dist/index.html) · [조작과 연습](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.3.1#readme) · [버전 설명](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.3.1/V9.3.1.md) · [테스트](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.3.1/tests)
+
 ## [아레나 생존 모드 v9.1.4 · 보스 장갑 파괴와 폭주](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.1.4#readme)
 
 **[실행 및 조작 안내](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.1.4#readme)** · [게임 HTML 다운로드](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.1.4/dist/index.html) · [변경 기록](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.1.4/V9.1.4.md) · [테스트](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.1.4/tests)
 
 무기 공장의 **인페르노**를 처치하고 제철소에서 **몰튼 타이탄**에 도전하세요. 두 보스 모두 남은 체력 70%에서 장갑에 균열이 생기고, 40%에서 어깨 장갑이 떨어집니다. 15%가 되면 코어가 드러나고 폭주 공격이 시작됩니다.
 
-최신 개발판은 `arena-v9-dev/versions/v9.1.4`에 있습니다. 게임을 열고 주소 끝에 `#rage-boss` 또는 `#rage-titan`을 붙이면 각 보스의 폭주 구간부터 연습할 수 있습니다.
+이전 개발판은 `arena-v9-dev/versions/v9.1.4`에 있습니다. 게임을 열고 주소 끝에 `#rage-boss` 또는 `#rage-titan`을 붙이면 각 보스의 폭주 구간부터 연습할 수 있습니다.
 
 ## 전체 버전 목록
 
@@ -16,7 +22,7 @@
 
 | 아레나 생존 모드 | Muse 버전 | Claude 버전 |
 | --- | --- | --- |
-| **[v9.1.4 · 최신 개발판](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.1.4)** | **[Muse v1.4 · 최신](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/muse-version)** | **[Claude C5 (최신)](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/claude-c5)** |
+| **[v9.3.1 · 최신 개발판](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.3.1)** | **[Muse v1.4 · 최신](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/muse-version)** | **[Claude C5 (최신)](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/claude-c5)** |
 | [v9.1.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.1.0-standalone) · [v9.0.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.0.0) | [Muse v1.3](https://github.com/haneulk1004/Head-Shot-Arena/tree/55e4e7ff970e620c4d293f0333adee67a910b9ae/muse-version) | [Claude C4](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/claude-c4) |
 | [v8.8.3](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.8.3) · [v8.6.0 시연](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.6.0-preview) · [v8.5.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.5.0) · [V8.4.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.4.0) | [Muse v1.2](https://github.com/haneulk1004/Head-Shot-Arena/tree/07935645f401e0edb29f5963b8b0540e4ca61e79/muse-version) | [Claude C3.1](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/claude-c3.1) |
 | [V7.3 보관판](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-survival/index.html) | [Muse v1.1](https://github.com/haneulk1004/Head-Shot-Arena/tree/90f29a11c5ec5ddf4371e41b4239b09d547866ac/muse-version) |  |
@@ -28,14 +34,14 @@
 
 |  | [아레나 생존 모드](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival#readme) | [Muse 버전](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/muse-version) | [Claude 버전](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/claude-c5) |
 | --- | --- | --- | --- |
-| 최신 버전 | **[v9.1.4](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.1.4)** | **[Muse v1.4](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-survival/muse-version/index.html)** | **[Claude C5](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/claude-c5)** |
+| 최신 버전 | **[v9.3.1](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.3.1)** | **[Muse v1.4](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-survival/muse-version/index.html)** | **[Claude C5](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/claude-c5)** |
 | 목표 | 적 무리 속에서 최대한 오래 살아남아 최고 점수에 도전 | 5분 뒤 등장하는 최종 보스를 쓰러뜨려 클리어, 이후 무한 모드 계속 가능 | 적 무리 속에서 최대한 오래 살아남아 최고 점수에 도전 (V8.4.0 기반) |
 | 특징 | 전장 2곳, 진화 단계별 공격 외형 12종, 보스 장갑 파괴와 폭주 연습 | 원자로 아레나 배경과 대치 시작 화면, 끊김 수정, 레벨업마다 붙는 외형 부품, 사수형 원거리 적, 일시정지와 무기별 빌드 | 방향을 고정한 뒤 쏘는 보스 빔, 빔 직후 과열로 생기는 보스 반격 틈, 착탄 지점을 표시하는 미사일, 머리 무기별 강화 8종과 머리 색으로 구분한 레벨업 카드, 머리 아이콘과 탄약 막대를 넣은 무기 칸, 화면 안에서만 공격을 시작하는 적 |
 | 이동과 공격 | WASD·방향키·왼쪽 드래그로 이동 · 자동 공격 · 무기 머리 교체 1~4 | WASD·방향키·왼쪽 드래그로 이동 · 자동 공격 · 무기 머리 교체 1~4 | WASD, 방향키, 왼쪽 드래그로 이동, 자동 공격, 무기 머리 교체 1~4(휴대폰은 오른쪽 아래 무기 칸) |
 | 성장과 보급 | 레벨업 강화 선택 · 보스 코어를 모아 HYBRID, TITAN으로 진화 | 레벨업 강화 선택(실제 게임 이미지 행, 외형 부품 장착) · 보스 코어를 모아 HYBRID, TITAN으로 진화 | 레벨업 카드 3장(지금 든 머리 강화, 다른 머리 강화, 공용), 키보드 1~3 선택, 현재 빌드 표시, 머리별 강화 완성 시 도색 변경, 보스 코어를 모아 HYBRID, TITAN으로 진화 |
 | 적 종류 | 추격형·중장갑형·고속형·치유형, 보스 인페르노와 몰튼 타이탄 | 추격형·중장갑형·고속형·사수형(원거리)·치유형·보스 INFERNO REACTOR | 추격형, 중장갑형, 고속형, 치유형, 보스 INFERNO REACTOR(회차마다 체력 증가) |
 | 개발 브랜치 | [`arena-v9-dev`](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev) | [`arena-survival`의 `muse-version` 폴더](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/muse-version) | [`arena-survival`의 `versions/claude-c5` 폴더](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/claude-c5) |
-| 안내 | [아레나 생존 모드 실행 및 조작법](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.1.4#readme) | [Muse 버전 실행 및 조작법](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-survival/muse-version/README.md) | [Claude 버전 실행 및 버전별 변경 내용](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-survival/versions/claude-c5/README.md) |
+| 안내 | [아레나 생존 모드 실행 및 조작법](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.3.1#readme) | [Muse 버전 실행 및 조작법](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-survival/muse-version/README.md) | [Claude 버전 실행 및 버전별 변경 내용](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-survival/versions/claude-c5/README.md) |
 
 ## 버전 기록
 
