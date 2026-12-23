@@ -4,7 +4,22 @@
 
 **로봇의 머리가 곧 무기입니다.** 세이버로 가까운 적을 베고, 권총과 라이플로 거리를 벌리세요. 적이 한곳에 몰리면 스컬로 변신해 머리 자체를 던질 수 있습니다. 아레나에서 최대한 오래 살아남아 최고 점수에 도전하세요.
 
-## [최신 GitHub 보관판 v9.5.0 · 오버로드](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.5.0#readme)
+## [최신 GitHub 보관판 v9.10.0 · 보스 파괴와 기체 진화](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.10.0#readme)
+
+**[게임 바로 시작](https://head-shot-arena-91-haneul.haneulk1004.chatgpt.site/?v=9100)** · [버전 설명](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.10.0/V9.10.0.md) · [실행 파일](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.10.0/dist/index.html)
+
+보스를 쓰러뜨리면 코어가 플레이어에게 흡수되고, 장갑과 무기 머리가 새 기체에 맞게 재조립됩니다. 약 4초간 전투가 멈추며 연출을 건너뛰어도 진화와 레벨업 보상을 받습니다.
+
+| 보스 | 처치 후 변화 | 바로 체험 |
+| --- | --- | --- |
+| 인페르노 | 미니봇 → 하이브리드 | [장갑 결합](https://head-shot-arena-91-haneul.haneulk1004.chatgpt.site/?v=9100#evo1) |
+| 몰튼 타이탄 | 하이브리드 → 타이탄 | [중장갑 착지](https://head-shot-arena-91-haneul.haneulk1004.chatgpt.site/?v=9100#evo2) |
+| 볼트 레비아탄 | 타이탄 → 오버로드 | [공중 각성](https://head-shot-arena-91-haneul.haneulk1004.chatgpt.site/?v=9100#evo3) |
+| 네메시스 | 오버로드 유지 및 체력 회복 | [코어 재충전](https://head-shot-arena-91-haneul.haneulk1004.chatgpt.site/?v=9100#evo4) |
+
+체험 링크에서 시작 버튼을 누르면 보스 처치 장면부터 재생됩니다. 체험 점수는 일반 최고 기록에 반영되지 않습니다.
+
+## [이전 보관판 v9.5.0 · 오버로드](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.5.0#readme)
 
 [현재 게임 플레이](https://head-shot-arena-91-haneul.haneulk1004.chatgpt.site/) · [오버로드 연습](https://head-shot-arena-91-haneul.haneulk1004.chatgpt.site/#overload) · [버전 설명](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.5.0/V9.5.0.md)
 
