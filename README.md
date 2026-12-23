@@ -4,7 +4,13 @@
 
 **로봇의 머리가 곧 무기입니다.** 세이버로 가까운 적을 베고, 권총과 라이플로 거리를 벌리세요. 적이 한곳에 몰리면 스컬로 변신해 머리 자체를 던질 수 있습니다. 아레나에서 최대한 오래 살아남아 최고 점수에 도전하세요.
 
-## [최신 개발판 v9.1.4 · 보스 장갑 파괴와 폭주](versions/v9.1.4/)
+## [최신 개발판 v9.3.1 · 무기 진화와 특수 적](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.3.1#readme)
+
+특수 적 5종에 맞서 네 가지 무기를 진화시키세요. 무기 진화 연습에서는 일반 최고 기록을 유지하며 강화 Ⅱ를 바로 체험합니다. 세이버 검기가 조준한 방향으로 날아가도록 수정했습니다.
+
+[게임 HTML](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.3.1/dist/index.html) · [조작과 연습](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.3.1#readme) · [버전 설명](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.3.1/V9.3.1.md) · [테스트](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.3.1/tests)
+
+## [이전 개발판 v9.1.4 · 보스 장갑 파괴와 폭주](versions/v9.1.4/)
 
 인페르노와 몰튼 타이탄의 장갑이 남은 체력에 따라 파손됩니다. 15%에서 코어가 노출되고 폭주 공격이 시작됩니다. 두 보스의 폭주 연습과 플레이어 무기 12종의 진화 효과도 포함했습니다.
 
