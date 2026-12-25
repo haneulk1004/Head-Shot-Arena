@@ -4,7 +4,15 @@
 
 **로봇의 머리가 곧 무기입니다.** 세이버로 가까운 적을 베고, 권총과 라이플로 거리를 벌리세요. 적이 한곳에 몰리면 스컬로 변신해 머리 자체를 던질 수 있습니다. 아레나에서 최대한 오래 살아남아 최고 점수에 도전하세요.
 
-## [최신 GitHub 보관판 v9.10.0 · 보스 파괴와 기체 진화](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.10.0#readme)
+## [최신 GitHub 보관판 v9.22.0 · 새 캐릭터와 스테이지 배경](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.22.0#readme)
+
+[게임 파일 내려받기](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.22.0/dist/index.html) · [버전 설명](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.22.0/V9.22.0.md) · [실행 안내](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.22.0#readme)
+
+![보스 네 종과 스테이지](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.22.0/images/stages.jpg)
+
+플레이어, 적, 보스를 2.5등신 로봇으로 새로 만들고 스테이지 1~3에 새 배경을 넣었습니다. 내려받은 파일을 브라우저로 열면 바로 플레이할 수 있습니다.
+
+## [이전 보관판 v9.10.0 · 보스 파괴와 기체 진화](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.10.0#readme)
 
 **[게임 바로 시작](https://head-shot-arena-91-haneul.haneulk1004.chatgpt.site/?v=9100)** · [버전 설명](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.10.0/V9.10.0.md) · [실행 파일](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.10.0/dist/index.html)
 
