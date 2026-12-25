@@ -2,13 +2,13 @@
 
 무기를 바꾸면 로봇의 머리가 그 무기로 변합니다. 적이 몰리면 스컬로 변신해 머리 자체를 던져 보세요.
 
-## [최신 GitHub 보관판 v9.22.0 · 새 캐릭터와 스테이지 배경](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.22.0#readme)
+## [최신 GitHub 보관판 v9.24.0 · 머리가 무기로 변하는 보스](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.24.0#readme)
 
-[게임 파일 내려받기](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.22.0/dist/index.html) · [버전 설명](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.22.0/V9.22.0.md) · [실행 안내](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.22.0#readme)
+[게임 파일 내려받기](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.24.0/dist/index.html) · [버전 설명](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.24.0/V9.24.0.md) · [실행 안내](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.24.0#readme) · [이전 보관판 v9.22.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.22.0#readme)
 
-![보스 네 종과 스테이지](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.22.0/images/stages.jpg)
+![보스 네 종](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.24.0/images/stages.jpg)
 
-플레이어, 적, 보스를 2.5등신 로봇으로 새로 만들고 스테이지 1~3에 새 배경을 넣었습니다. 내려받은 파일을 브라우저로 열면 바로 플레이할 수 있습니다.
+플레이어, 적, 보스를 2.5등신 로봇으로 새로 만들고 스테이지 1~3에 새 배경을 넣었습니다. 보스도 머리가 무기로 변하고, 마지막 보스의 코어를 흡수하면 체력이 차오릅니다. 내려받은 파일을 브라우저로 열면 바로 플레이할 수 있습니다.
 
 ## [이전 보관판 v9.10.0 · 보스 파괴와 기체 진화](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.10.0#readme)
 
@@ -59,8 +59,8 @@
 
 | 아레나 생존 모드 |
 | --- |
-| **[v9.22.0 · 최신 개발판](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.22.0)** |
-| [v9.10.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.10.0) · [v9.5.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.5.0) · [v9.1.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.1.0-standalone) · [v9.0.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.0.0) |
+| **[v9.24.0 · 최신 개발판](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.24.0)** |
+| [v9.22.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.22.0) · [v9.10.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.10.0) · [v9.5.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.5.0) · [v9.1.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.1.0-standalone) · [v9.0.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.0.0) |
 | [v8.8.3](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.8.3) · [v8.6.0 시연](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.6.0-preview) · [v8.5.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.5.0) · [V8.4.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.4.0) |
 | [V7.3 보관판](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-survival/index.html) |
 | [V7.2](https://github.com/haneulk1004/Head-Shot-Arena/tree/v7.2) |
@@ -71,17 +71,18 @@
 
 |  | [아레나 생존 모드](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival#readme) |
 | --- | --- |
-| 최신 버전 | **[v9.22.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.22.0)** |
+| 최신 버전 | **[v9.24.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.24.0)** |
 | 목표 | 적 무리 속에서 최대한 오래 살아남아 최고 점수에 도전 |
 | 특징 | 전장 3곳, 진화 단계별 공격 외형 16종, 보스 장갑 파괴와 폭주 연습 |
 | 이동과 공격 | WASD·방향키·왼쪽 드래그로 이동 · 자동 공격 · 무기 교체 1~4 또는 버튼 터치 |
 | 성장과 보급 | 레벨업 강화 선택 · 보스 코어를 모아 HYBRID, TITAN, OVERLORD로 진화 |
 | 적 종류 | 추격형·중장갑형·고속형·치유형, 보스 인페르노·몰튼 타이탄·볼트 레비아탄 |
 | 개발 브랜치 | [`arena-v9-dev`](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev) |
-| 안내 | [아레나 생존 모드 실행 및 조작법](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.22.0#readme) |
+| 안내 | [아레나 생존 모드 실행 및 조작법](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.24.0#readme) |
 
 ## 버전 기록
 
+- [v9.24.0](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.24.0/V9.24.0.md) 보스 머리의 무기 변신, 코어 재충전 장면
 - [v9.22.0](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.22.0/V9.22.0.md) 새 캐릭터·보스 무기·스테이지 배경, 보스전 화면 위치 조정
 - [v9.10.0](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.10.0/V9.10.0.md) 보스 파괴와 코어 흡수, [v9.9.0](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.10.0/V9.9.0.md) 기체 진화 연출 통합
 - [v9.5.0](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.5.0/V9.5.0.md) 오버로드 진화와 최종 무기 4종
