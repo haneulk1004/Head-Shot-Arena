@@ -2,7 +2,20 @@
 
 무기를 바꾸면 로봇의 머리가 그 무기로 변합니다. 적이 몰리면 스컬로 변신해 머리 자체를 던져 보세요.
 
-## [최신 GitHub 보관판 v9.28.0 · 거대 로봇 무덤과 새 네메시스](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.28.0#readme)
+## 지금 플레이하기 · v9.29.0
+
+| 🖥️ PC | 📱 모바일 |
+| :---: | :---: |
+| **[PC로 플레이](https://haneulk1004.github.io/Head-Shot-Arena/pc/)** | **[모바일로 플레이](https://haneulk1004.github.io/Head-Shot-Arena/mobile/)** |
+| 키보드 조작 | 화면 터치 조작 |
+
+[버전 설명](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.29.0/V9.29.0.md) · [파일 내려받기와 실행 안내](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.29.0#readme)
+
+![PC와 모바일 화면](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.29.0/images/editions.jpg)
+
+캐릭터, 보스, 스테이지, 공격 수치는 두 버전이 똑같습니다.
+
+## [이전 보관판 v9.28.0 · 거대 로봇 무덤과 새 네메시스](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.28.0#readme)
 
 [게임 파일 내려받기](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.28.0/dist/index.html) · [버전 설명](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.28.0/V9.28.0.md) · [실행 안내](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.28.0#readme) · [이전 보관판 v9.24.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.24.0#readme)
 
