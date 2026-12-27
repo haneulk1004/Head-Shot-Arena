@@ -4,13 +4,13 @@
 
 **로봇의 머리가 곧 무기입니다.** 세이버로 가까운 적을 베고, 권총과 라이플로 거리를 벌리세요. 적이 한곳에 몰리면 스컬로 변신해 머리 자체를 던질 수 있습니다. 아레나에서 최대한 오래 살아남아 최고 점수에 도전하세요.
 
-## [최신 GitHub 보관판 v9.24.0 · 머리가 무기로 변하는 보스](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.24.0#readme)
+## [최신 GitHub 보관판 v9.28.0 · 거대 로봇 무덤과 새 네메시스](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.28.0#readme)
 
-[게임 파일 내려받기](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.24.0/dist/index.html) · [버전 설명](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.24.0/V9.24.0.md) · [실행 안내](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.24.0#readme) · [이전 보관판 v9.22.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.22.0#readme)
+[게임 파일 내려받기](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.28.0/dist/index.html) · [버전 설명](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.28.0/V9.28.0.md) · [실행 안내](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.28.0#readme) · [이전 보관판 v9.24.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.24.0#readme)
 
-![보스 네 종](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.24.0/images/stages.jpg)
+![새 네메시스](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.28.0/images/boss4.jpg)
 
-플레이어, 적, 보스를 2.5등신 로봇으로 새로 만들고 스테이지 1~3에 새 배경을 넣었습니다. 보스도 머리가 무기로 변하고, 마지막 보스의 코어를 흡수하면 체력이 차오릅니다. 내려받은 파일을 브라우저로 열면 바로 플레이할 수 있습니다.
+마지막 스테이지가 노을 지는 사막의 거대 로봇 무덤으로 바뀌고, 보스 네메시스도 새 모습으로 나옵니다. 강화 카드와 무기 칸의 그림도 새로 넣었습니다. 내려받은 파일을 브라우저로 열면 바로 플레이할 수 있습니다.
 
 ## [이전 보관판 v9.10.0 · 보스 파괴와 기체 진화](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.10.0#readme)
 
