@@ -4,18 +4,22 @@
 
 **로봇의 머리가 곧 무기입니다.** 세이버로 가까운 적을 베고, 권총과 라이플로 거리를 벌리세요. 적이 한곳에 몰리면 스컬로 변신해 머리 자체를 던질 수 있습니다. 아레나에서 최대한 오래 살아남아 최고 점수에 도전하세요.
 
-## 지금 플레이하기 · v9.29.0
+## 지금 플레이하기
 
-| 🖥️ PC | 📱 모바일 |
+| 🖥️ PC · v9.38.0 | 📱 모바일 · v9.29.0 |
 | :---: | :---: |
 | **[PC로 플레이](https://haneulk1004.github.io/Head-Shot-Arena/pc/)** | **[모바일로 플레이](https://haneulk1004.github.io/Head-Shot-Arena/mobile/)** |
 | 키보드 조작 | 화면 터치 조작 |
 
-[버전 설명](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.29.0/V9.29.0.md) · [파일 내려받기와 실행 안내](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.29.0#readme)
+[PC 버전 설명](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.38.0/V9.38.0.md) · [PC 파일 내려받기와 실행 안내](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.38.0#readme) · [모바일 안내](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.29.0#readme)
 
-![PC와 모바일 화면](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.29.0/images/editions.jpg)
+![글라시어의 얼음 드릴, 냉기포, 얼음벽](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.38.0/images/glacier.jpg)
 
-캐릭터, 보스, 스테이지, 공격 수치는 두 버전이 똑같습니다.
+PC 버전에 눈 내리는 다섯 번째 스테이지와 보스 글라시어가 나왔습니다. 대시로 공격을 피하고, 스테이지마다 다른 목표를 끝내며 보스를 준비하세요.
+
+## [이전 보관판 v9.29.0 · PC와 모바일](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.29.0#readme)
+
+PC와 모바일 버전을 처음 나눈 버전입니다. 지금 모바일 버전이 이 버전입니다. [버전 설명](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.29.0/V9.29.0.md)
 
 ## [이전 보관판 v9.28.0 · 거대 로봇 무덤과 새 네메시스](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.28.0#readme)
 
