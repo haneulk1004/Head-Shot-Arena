@@ -2,7 +2,7 @@
 
 | | HEAD-SHOT ARENA PC | HEAD-SHOT ARENA Mobile |
 | --- | --- | --- |
-| 웹에서 플레이 | **[PC로 플레이](https://haneulk1004.github.io/Head-Shot-Arena/pc/)** | **[모바일로 플레이](https://haneulk1004.github.io/Head-Shot-Arena/mobile/)** |
+| 웹에서 플레이 | **[PC로 플레이](https://haneulk1004.github.io/Head-Shot-Arena/pc/)** | - |
 | 파일 내려받기 | [pc/index.html](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.29.0/pc/index.html) | [mobile/index.html](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.29.0/mobile/index.html) |
 | 조작 | 키보드 | 화면 터치 |
 | 화질 | 그림자 켜짐 | 그림자 꺼짐, 속도에 맞춰 화질 자동 조절 |

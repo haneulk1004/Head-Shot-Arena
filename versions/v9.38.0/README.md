@@ -8,7 +8,7 @@
 
 ![스테이지 5와 화면 위 목표](images/stage5_goals.jpg)
 
-이 버전은 PC 전용입니다. 모바일 버전은 [v9.29.0](../v9.29.0/)이며 [웹에서 플레이](https://haneulk1004.github.io/Head-Shot-Arena/mobile/)할 수 있습니다.
+이 버전은 PC 전용입니다. 모바일 버전은 [v9.29.0](../v9.29.0/)에 있습니다.
 
 ## 실행
 
