@@ -17,6 +17,12 @@
 
 PC 버전에 눈 내리는 다섯 번째 스테이지와 보스 글라시어가 나왔습니다. 대시로 공격을 피하고, 스테이지마다 다른 목표를 끝내며 보스를 준비하세요.
 
+## [새 캐릭터 모델 · 제작 중](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/characters#readme)
+
+미니봇, 일반 적 6종, 보스 5종을 직접 그린 그림에 맞춰 다시 만들고 있습니다. 아직 게임에는 들어가지 않았습니다.
+
+![새 캐릭터 전체 모습](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/characters/images/overview.jpg)
+
 ## [이전 보관판 v9.29.0 · PC와 모바일](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.29.0#readme)
 
 PC와 모바일 버전을 처음 나눈 버전입니다. 지금 모바일 버전이 이 버전입니다. [버전 설명](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.29.0/V9.29.0.md)
