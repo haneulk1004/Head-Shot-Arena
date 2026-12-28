@@ -4,12 +4,12 @@
 
 ## 지금 플레이하기
 
-| 🖥️ PC · v9.38.0 | 📱 모바일 · v9.29.0 |
-| :---: | :---: |
-| **[PC로 플레이](https://haneulk1004.github.io/Head-Shot-Arena/pc/)** | **[모바일로 플레이](https://haneulk1004.github.io/Head-Shot-Arena/mobile/)** |
-| 키보드 조작 | 화면 터치 조작 |
+| 🖥️ PC · v9.38.0 |
+| :---: |
+| **[PC로 플레이](https://haneulk1004.github.io/Head-Shot-Arena/pc/)** |
+| 키보드 조작 |
 
-[PC 버전 설명](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.38.0/V9.38.0.md) · [PC 파일 내려받기와 실행 안내](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.38.0#readme) · [모바일 안내](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.29.0#readme)
+[PC 버전 설명](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.38.0/V9.38.0.md) · [PC 파일 내려받기와 실행 안내](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.38.0#readme)
 
 ![글라시어의 얼음 드릴, 냉기포, 얼음벽](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.38.0/images/glacier.jpg)
 
