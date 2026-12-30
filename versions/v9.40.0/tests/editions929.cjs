@@ -1,5 +1,5 @@
 // Run with node tests/editions929.cjs   The PC file is complete by itself, and the web version waits for stage files that arrive late.
-const fs=require('fs'),assert=require('node:assert/strict'),read=e=>fs.readFileSync(__dirname+'/../'+e+'/index.html','utf8')
+const fs=require('fs'),assert=require('node:assert/strict'),read=e=>require('./open.cjs')(__dirname+'/../'+e+'/index.html')
 const pc=read('pc')
 assert(pc.includes('window.HSA929={edition:"pc"}'));assert(pc.includes('V9.40.0'));assert(!/packs:/.test(pc.match(/<script id="edition929">.*?<\/script>/)[0]))
 // stage packs: load once, hold while missing, retry, continue

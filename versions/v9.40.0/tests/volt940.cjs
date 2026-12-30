@@ -1,7 +1,7 @@
 // Run with node tests/volt940.cjs
 const edition=process.env.EDITION||'pc'
 globalThis.Image=class{set src(v){}decode(){return Promise.resolve()}addEventListener(){}}
-const html=require('fs').readFileSync(__dirname+'/../'+edition+'/index.html','utf8');globalThis.HSA929={edition}
+const html=require('./open.cjs')(__dirname+'/../'+edition+'/index.html');globalThis.HSA929={edition}
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1])
 const bundle={exports:{}}
 new Function('module','exports',scripts.at(0))(bundle,bundle.exports)
