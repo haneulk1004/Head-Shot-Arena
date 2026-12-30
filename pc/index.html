@@ -906,7 +906,16 @@ body.intro983 :is(#ui-layer,#boss-hud,#boss-indicator,#game-timer,#boss-timer-di
 #pick1228 .pic{display:block;height:clamp(84px,calc(60vh - 290px),320px);background:#1b2c49 center/contain no-repeat}
 #pick1228 .pic{position:relative}
 #pick1228 .pic.moving1231{background-image:none!important}
-#pick1228 .live1231{position:absolute;inset:0;width:100%;height:100%;display:block}
+#pick1228 .pic{overflow:hidden}
+#pick1228 .live1231,#pick1228 .ghost1231,#pick1228 .fx1231{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#pick1228 .ghost1231{z-index:0}
+#pick1228 .live1231{z-index:1}
+#pick1228 .fx1231{z-index:2}
+@keyframes idlePick1231{0%,100%{background-position:50% calc(50% - 1px)}50%{background-position:50% calc(50% + 1px)}}
+#pick1228 .card[aria-checked=false] .pic{animation:idlePick1231 3.4s ease-in-out infinite}
+#pick1228 .card[aria-checked=false]:nth-child(2) .pic{animation-delay:-.9s;animation-duration:2.7s}
+#pick1228 .card[aria-checked=false]:nth-child(3) .pic{animation-delay:-1.8s;animation-duration:4.2s}
+@media(prefers-reduced-motion:reduce){#pick1228 .card[aria-checked=false] .pic{animation:none}}
 #pick1228 .nm{display:flex;justify-content:space-between;align-items:baseline;margin:1.4vh 16px 0;font:900 clamp(18px,2.8vh,28px) Arial,sans-serif}
 #pick1228 .nm small{font:700 12px Arial,sans-serif;color:var(--c)}
 #pick1228 .role{margin:.5vh 16px 1.1vh;font-size:clamp(13px,1.7vh,16px);line-height:1.45;min-height:2.9em;word-break:keep-all;color:#b9cbe4}
@@ -4199,7 +4208,10 @@ function cue(what){
  if(AudioEngine.masterVol<=0||owner.preview)return
  soundFX(what==='step'?'step'+Math.min(2,rank):rank===3?'ascend950':rank===1?'hybrid':'titan')
 }
-return {companion,select,transform,tick,muzzle,strike(){shot=rigTime();port=(port+1)%6;if(sample&&(kind===1||kind===2))model.worldToLocal(muzzle(sampleStart))},damage(){hurt=rigTime()},type:()=>selected}
+return {companion,select,transform,tick,muzzle,strike(){shot=rigTime();port=(port+1)%6;if(sample&&(kind===1||kind===2))model.worldToLocal(muzzle(sampleStart))},damage(){hurt=rigTime()},type:()=>selected,
+ // Only the pick preview calls this; force a clean pose without touching any gameplay owner.
+ settlePreview(){if(!owner.preview)return;if(owner.isMorphing){transition(1);owner.isMorphing=false}shot=hurt=landed=-1e6;phase=pace=drift=0;lastFrame=-1;oldFacing=owner.group.rotation.y}
+}
 }
 
 // D series. Bake each moving section once per class, including vertex colours.
@@ -12144,17 +12156,35 @@ function volt940(enemy){
          }
         }
 // ---- character pick, shown between the title and the run ----
-// ---- the picked character moves inside its card: turn, pistol, saber, walking with the rifle, skull throw, and again ----
+// ---- character pick: one-shot hero-specific presentation, then a frozen idle pose ----
+// The preview owns its renderer, effects, clock and RAF; it never changes player stats or weapons.
 const show1231=(()=>{
- const T=THREE,LOOP=[900,9500],WALK=[4500,6500]
- // [time, weapon to change to] or [time] for one attack
- const PLAY=[[950],[1300],[1650],[2250,'knife'],[2950],[3500],[4150,'rifle'],...Array.from({length:7},(_,i)=>[5000+i*170]),[6850,'bomb'],[7600],[8650,'pistol']]
- const YAW=[[0,.62],[2100,.62],[2700,.95],[4100,.8],[4700,1.1],[6500,1.1],[7300,.45],[8600,.45],[9400,.62]]
- const FAR=[[0,6.2],[2150,6.2],[2600,7.3],[4100,7.3],[4700,7.6],[6500,7.6],[7200,6.8],[8500,6.8],[8700,7.4],[9300,7.4],[9500,6.2]]
- let gl=null,off=false,world,eye,at=-1,pic=null,age=0,last=0,step=0,on=false;const units=[]
+ const T=THREE
+ const plans=[
+  {duration:2800,weapon:'pistol',events:[[480,'shot'],[810,'knife'],[1240,'slash'],[1640,'rifle'],[2070,'shot'],[2250,'shot'],[2430,'shot']],
+   yaw:[[0,-Math.PI*2+.25],[430,.44],[740,.44],[1240,.85],[1530,.36],[2040,.28],[2550,.25],[2800,0]],
+   x:[[0,0],[2800,0]],y:[[0,.21],[430,0],[2800,0]],pitch:[[0,0],[2800,0]],far:[[0,7.2],[810,7.2],[1240,8.4],[1640,7.7],[2050,8.3],[2800,7.6]],walk:[-1,-1]},
+  {duration:2400,weapon:'knife',events:[[0,'dash'],[500,'slash'],[850,'rifle'],[1290,'shot'],[1455,'shot'],[1620,'shot'],[1785,'shot']],
+   yaw:[[0,.95],[360,.78],[500,1.04],[805,.26],[1240,.63],[1900,.46],[2400,.24]],
+   x:[[0,-1.35],[360,.32],[830,.2],[1240,.12],[1840,-.48],[2400,0]],y:[[0,.06],[360,0],[2400,0]],
+   pitch:[[0,.22],[340,.16],[790,.03],[1240,-.08],[1840,.04],[2400,.12]],far:[[0,9.5],[360,8.4],[850,8.6],[1240,9],[2400,8.3]],walk:[1180,1860]},
+  {duration:3000,weapon:'pistol',events:[[480,'land'],[930,'lift'],[1680,'heavy']],
+   yaw:[[0,.42],[480,.42],[930,.62],[1550,.28],[1830,.22],[3000,.12]],
+   x:[[0,0],[3000,0]],y:[[0,1.35],[480,0],[580,-.10],[770,0],[3000,0]],
+   pitch:[[0,0],[480,.12],[770,.05],[930,.06],[1550,-.12],[1680,-.12],[1770,-.25],[2050,-.025],[3000,.035]],
+   far:[[0,9.8],[480,8.4],[930,8],[1680,8],[3000,7.9]],walk:[-1,-1]}
+ ]
+ let gl=null,world,eye,fxCanvas,ghostCanvas,fx,ghost,off=false,on=false,raf=0,at=-1,pic=null
+ let age=0,begin=null,last=0,step=0,mode='idle',ready=false,particles=[],finishBase=null,lastSize='',ghostAt=0,shakeAt=-Infinity
+ const units=[]
+ const ease=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)}
+ function along(list,t){for(let i=1;i<list.length;i++)if(t<list[i][0]){const [a,p]=list[i-1],[b,q]=list[i];return p+(q-p)*ease((t-a)/(b-a))}return list[list.length-1][1]}
+ function canvasLayer(cls){const c=document.createElement('canvas');c.className=cls;c.setAttribute('aria-hidden','true');return c}
  function build(){
-  const canvas=document.createElement('canvas');canvas.className='live1231';canvas.setAttribute('aria-hidden','true')
+  const canvas=canvasLayer('live1231')
   gl=new T.WebGLRenderer({canvas,alpha:true,antialias:true});gl.setClearColor(0,0)
+  fxCanvas=canvasLayer('fx1231');ghostCanvas=canvasLayer('ghost1231')
+  fx=fxCanvas.getContext('2d');ghost=ghostCanvas.getContext('2d')
   world=new T.Scene();eye=new T.PerspectiveCamera(22,1,.1,60)
   world.add(new T.HemisphereLight(0xf7fbff,0x9badcf,.95))
   for(const [x,y,z,c,p] of [[4,7,6,0xfff0d6,1.12],[-3,4,-3,0x6acce8,1.65]]){const l=new T.DirectionalLight(c,p);l.position.set(x,y,z);world.add(l)}
@@ -12163,52 +12193,168 @@ const show1231=(()=>{
   if(units[i])return units[i]
   const group=new T.Group(),bodyGroup=new T.Group(),headGroup=new T.Group();group.add(bodyGroup);bodyGroup.add(headGroup);world.add(group)
   const owner={group,bodyGroup,headGroup,preview:true,spawnMorphParticles(){}}
-  return units[i]={group,owner,rig:arenaRig(owner)}
+  return units[i]={group,owner,rig:arenaRig(owner),legs:[]}
  }
- // The rig asks which character is picked, so the pick is lent to it only while the weapon is set.
+ function unbrace(u){for(const b of u.legs){b.node.position.copy(b.position);b.node.quaternion.copy(b.quaternion)}u.legs.length=0}
+ function brace(u,amount){
+  // Only the selected preview rig is posed; the gameplay rig and shared geometry are untouched.
+  if(!amount)return
+  for(const side of ['L','R']){
+   const node=u.owner.bodyGroup.getObjectByName('mini_thigh_'+side)
+   if(!node)continue
+   u.legs.push({node,position:node.position.clone(),quaternion:node.quaternion.clone()})
+   const sign=Math.sign(node.position.x)||(side==='L'?1:-1)
+   node.position.x+=sign*.065*amount
+   node.rotateZ(sign*.13*amount)
+  }
+ }
+ // The rig reads the global selected hero during select(); restore it before returning.
  function arm(i,type,instant){
   const u=unit(i),keep=who1228;who1228=ROSTER[i]
-  try{u.rig.select(type,0,instant)}finally{who1228=keep}
+  try{unbrace(u);u.rig.select(type,0,instant)}finally{who1228=keep}
   if(!instant)u.rig.transform()
  }
- const ease=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)}
- function along(list,t){for(let i=1;i<list.length;i++)if(t<list[i][0]){const [a,p]=list[i-1],[b,q]=list[i];return p+(q-p)*ease((t-a)/(b-a))}return list[0][1]}
- function frame(now){
-  if(!on)return
-  requestAnimationFrame(frame)
-  const kit=kit1231(ROSTER[at].id),canvas=gl.domElement
-  if(!kit.ready()){last=now;return}   // the still picture stays until the paint is loaded
-  const dt=Math.min(50,Math.max(0,now-last));last=now;age+=dt;labTime+=dt
-  const u=units[at]
-  while(step<PLAY.length&&age>=PLAY[step][0]){const type=PLAY[step++][1];if(type)arm(at,type,false);else u.rig.strike()}
-  if(age>=LOOP[1]){age=LOOP[0];step=0}
-  const enter=u.enter=Math.min(1,u.enter+dt/800),e=ease(enter)
-  const long=kit.muzzles.rifle[2]>2?ease((age-4100)/500)*(1-ease((age-6500)/500)):0   // a very long rifle is shown more from the front
-  u.group.rotation.y=along(YAW,age)-.42*long-(1-e)*Math.PI*2;u.group.position.y=.3*Math.sin(Math.PI*enter)*(1-enter*.4)
-  u.rig.tick(age>WALK[0]&&age<WALK[1]);u.rig.companion.visible=false
+ function audio(fn){try{fn()}catch(e){console.warn('pick preview audio',e)}}
+ function cue(id){audio(()=>soundFX(id,true))}
+ function shot(u){u.rig.strike();audio(()=>fireSound(u.rig.type(),undefined,true))}
+ function emit(kind,t){particles.push({kind,t});if(kind==='land'||kind==='heavy')shakeAt=t}
+ function event(u,kind,t,audible){
+  if(kind==='knife'||kind==='rifle'||kind==='pistol'){
+   arm(at,kind,false);if(audible){emit('morph',t);cue('switch-'+kind)}return
+  }
+  if(!audible)return // do not replay a backlog of sounds/attacks when returning from a hidden tab
+  if(kind==='shot'||kind==='heavy'){shot(u);if(kind==='heavy'){emit('heavy',t);cue('heavy')}}
+  else if(kind==='slash'){u.rig.strike();audio(()=>saberSwing(true))}
+  else if(kind==='dash'){emit('dash',t);cue('dash')}
+  else if(kind==='land'){emit('land',t);cue('slam')}
+  else if(kind==='lift')cue('servo86')
+  else if(kind==='load')cue('load882')
+ }
+ function clearLayers(){
+  for(const c of [fxCanvas,ghostCanvas])if(c){const ctx=c.getContext('2d');ctx?.clearRect(0,0,c.width,c.height)}
+ }
+ function screen(v,w,h){v.project(eye);return {x:(v.x*.5+.5)*w,y:(.5-v.y*.5)*h}}
+ function effects(u,w,h,t,dt,trail){
+  const s=Math.min(w,h),tone=ROSTER[at].tone
+  if(ghost){
+   ghost.save();ghost.globalCompositeOperation='destination-out';ghost.fillStyle='rgba(0,0,0,'+Math.min(1,dt/115)+')';ghost.fillRect(0,0,w,h);ghost.restore()
+   if(trail&&t-ghostAt>40){
+    ghostAt=t
+    const offset=(mode==='finish'||t<400?-1:1)*s*.1
+    ghost.save();ghost.globalAlpha=.32;ghost.drawImage(gl.domElement,offset,0,w,h)
+    ghost.globalAlpha=.68;ghost.globalCompositeOperation='source-atop';ghost.fillStyle=tone;ghost.fillRect(0,0,w,h);ghost.restore()
+   }
+  }
+  if(!fx)return
+  fx.clearRect(0,0,w,h)
+  const head=screen(u.owner.headGroup.getWorldPosition(new T.Vector3()),w,h)
+  const foot=screen(u.group.getWorldPosition(new T.Vector3()),w,h)
+  particles=particles.filter(p=>t-p.t<(p.kind==='land'?520:p.kind==='morph'?380:250))
+  for(const p of particles){
+   const life=p.kind==='land'?520:p.kind==='morph'?380:250,q=Math.max(0,(t-p.t)/life),a=1-q
+   fx.save();fx.globalAlpha=a;fx.strokeStyle=tone;fx.fillStyle=tone;fx.lineWidth=Math.max(1,s*.009)
+   if(p.kind==='morph'){
+    const r=s*(.025+.17*q),halo=fx.createRadialGradient(head.x,head.y,0,head.x,head.y,r*1.8)
+    halo.addColorStop(0,'#ffffff');halo.addColorStop(.24,tone);halo.addColorStop(1,'transparent')
+    fx.globalAlpha=a*a*.85;fx.fillStyle=halo;fx.fillRect(head.x-r*1.8,head.y-r*1.8,r*3.6,r*3.6)
+    fx.globalAlpha=a;fx.fillStyle=tone;fx.beginPath();fx.arc(head.x,head.y,r,0,Math.PI*2);fx.stroke()
+    for(let j=0;j<9;j++){const phi=j*Math.PI*2/9+q*1.1,x=head.x+Math.cos(phi)*r*1.5,y=head.y+Math.sin(phi)*r*1.1;fx.fillRect(x,y,s*.018*a,s*.009*a)}
+   }else if(p.kind==='land'){
+    const r=s*(.06+.51*q)
+    fx.beginPath();fx.ellipse(foot.x,foot.y,r,r*.29,0,0,Math.PI*2);fx.stroke()
+    fx.globalAlpha=a*.65;fx.beginPath();fx.ellipse(foot.x,foot.y,r*.68,r*.19,0,0,Math.PI*2);fx.stroke()
+    for(let j=0;j<12;j++){const phi=j*2.399,dx=Math.cos(phi)*r,dy=Math.sin(phi)*r*.28-s*.1*Math.sin(q*Math.PI);fx.globalAlpha=a*.45;fx.fillStyle=j%2?tone:'#eacda5';fx.beginPath();fx.arc(foot.x+dx,foot.y+dy,Math.max(.6,s*.017*a),0,Math.PI*2);fx.fill()}
+   }else if(p.kind==='dash'){
+    for(let j=0;j<7;j++){const y=h*(.30+j*.07),x=w*(.2+(j%3)*.13);fx.globalAlpha=a*.6;fx.beginPath();fx.moveTo(x,y);fx.lineTo(x-s*.24*(1+q),y);fx.stroke()}
+   }else if(p.kind==='heavy'){
+    fx.globalAlpha=a*.8;fx.beginPath();fx.arc(head.x,head.y,s*(.05+.15*q),-.9,.9);fx.stroke()
+   }
+   fx.restore()
+  }
+ }
+ function pose(u,p,t){
+  const finish=mode==='finish',elapsed=finish?Math.min(1,t/540):0
+  let yaw=along(p.yaw,t),x=along(p.x,t),y=along(p.y,t),pitch=along(p.pitch,t),far=along(p.far,t),walk=t>p.walk[0]&&t<p.walk[1]&&p.walk[0]>=0
+  if(!finish&&at===1&&t<360)walk=true
+  if(finish){
+   const b=finishBase
+   yaw=b.yaw;x=b.x;y=b.y;pitch=b.pitch;far=b.far;walk=false
+   if(at===0){yaw+=(.16-yaw)*ease(elapsed);pitch-=.10*Math.sin(Math.PI*elapsed)}
+   else if(at===1){const aspect=pic.clientWidth/Math.max(1,pic.clientHeight),edge=far*Math.max(1,1.25/aspect)*Math.tan(11*Math.PI/180)*aspect;x+=(edge+1.6+Math.abs(b.x))*ease(Math.min(1,elapsed*1.35));pitch=.25;walk=true}
+   else{y+=along([[0,0],[80,.19],[160,-.10],[300,0],[540,0]],t);pitch+=along([[0,0],[80,-.10],[160,.28],[300,.05],[540,0]],t)}
+  }
+  u.group.rotation.set(pitch,yaw,0);u.group.position.set(x,y,0)
+  // Retain the existing attack/movement clips. Emphasize the heavy shot and braced thighs locally.
+  if(!finish&&at===2&&t>=1680&&t<1990){const q=(t-1680)/310;u.group.position.z=-.30*Math.sin(Math.PI*q)}
+  unbrace(u);u.rig.tick(walk);u.rig.companion.visible=false
+  if(at===2)brace(u,finish?1:ease((t-480)/450))
+  return {yaw,x,y,pitch,far}
+ }
+ let shownPose=null
+ function paint(now){
+  const kit=kit1231(ROSTER[at].id),u=units[at],canvas=gl.domElement,p=plans[at]
+  if(!kit.ready()){last=now;return}
+  const first=begin===null
+  const dt=first?0:Math.min(100,Math.max(0,now-last));last=now
   const w=pic.clientWidth,h=pic.clientHeight,r=Math.min(2,devicePixelRatio||1)
   if(!w||!h)return
-  if(canvas.width!==Math.floor(w*r)||canvas.height!==Math.floor(h*r)){gl.setPixelRatio(r);gl.setSize(w,h,false)}
-  eye.aspect=w/h;const d=(along(FAR,age)+.9*long)*Math.max(1,1.25/eye.aspect),y=1+(d-6.2)*.1;eye.position.set(0,y+d*.3,d);eye.lookAt(0,y,0);eye.updateProjectionMatrix()
+  const size=w+'x'+h+'@'+r,resize=size!==lastSize
+  if(mode==='idle'&&!resize)return
+  if(resize){
+   lastSize=size;gl.setPixelRatio(r);gl.setSize(w,h,false)
+   for(const c of [fxCanvas,ghostCanvas]){c.width=Math.round(w*r);c.height=Math.round(h*r);c.getContext('2d')?.setTransform(c.width/w,0,0,c.height/h,0,0)}
+  }
+  if(mode!=='idle'){
+   age=first?0:Math.min(mode==='finish'?540:p.duration,Math.max(0,now-begin));labTime+=dt
+   const events=mode==='finish'?(at===0?[[0,'pistol'],[390,'load']]:at===1?[[0,'dash']]:[[160,'land']]):p.events
+   while(!first&&step<events.length&&age>=events[step][0]){const [t,kind]=events[step++];event(u,kind,t,age-t<=195)}
+   if(mode==='action'&&age>=p.duration)u.rig.settlePreview()
+   shownPose=pose(u,p,age)
+   if(mode==='action'&&age>=p.duration){mode='idle';particles=[];clearLayers()}
+  }
+  const d=shownPose.far*Math.max(1,1.25/(w/h)),center=1+(d-6.2)*.08+(mode==='action'&&at===2?.32*(1-ease(age/480)):0)
+  const shake=at===2&&age-shakeAt>=0&&age-shakeAt<210?Math.sin((age-shakeAt)*.095)*.065*(1-(age-shakeAt)/210):0
+  eye.aspect=w/h;eye.position.set(shake,center+d*.27+shake,d);eye.lookAt(0,center,0);eye.updateProjectionMatrix()
   gl.render(world,eye)
-  if(canvas.parentNode!==pic){pic.appendChild(canvas)}
-  pic.classList.add('moving1231')
+  if(canvas.parentNode!==pic){pic.append(ghostCanvas,canvas,fxCanvas);pic.classList.add('moving1231')}
+  if(mode!=='idle')effects(u,w,h,age,dt,at===1&&(mode==='finish'||age<400||age>1180&&age<1870))
+  // Warm the selected rig at age 0; shader/render startup must not consume its entrance or cues.
+  if(first){begin=last=performance.now();ready=true}
  }
- function rest(){on=false;pic?.classList.remove('moving1231');gl?.domElement.remove();for(const u of units)if(u)u.group.visible=false}
+ function frame(now){
+  raf=0;if(!on)return
+  try{if(quietMotion.matches){rest();return}paint(now)}
+  catch(e){off=true;rest();console.warn('pick preview off',e);return}
+  if(on)raf=requestAnimationFrame(frame)
+ }
+ function rest(){
+  on=false;if(raf)cancelAnimationFrame(raf);raf=0;ready=false
+  pic?.classList.remove('moving1231');gl?.domElement.remove();fxCanvas?.remove();ghostCanvas?.remove()
+  for(const u of units)if(u){unbrace(u);u.group.visible=false}
+  particles=[];clearLayers();stopDemo()
+ }
  return {
   pick(i,card){
-   if(off||quietMotion.matches){rest();return}
+   rest();if(off||quietMotion.matches)return
    try{
-    rest();if(!gl)build()
+    if(!gl)build()
     for(const h of ROSTER)kit1231(h.id)
-    at=i;pic=card.querySelector('.pic');age=step=0;arm(i,'pistol',true);units[i].enter=0;units[i].group.visible=true;last=performance.now();on=true;requestAnimationFrame(frame)
-   }catch(e){off=true;rest();console.warn('pick preview off',e)}   // the still pictures keep working
+    at=i;pic=card.querySelector('.pic');age=step=0;begin=null;mode='action';lastSize='';ghostAt=-Infinity;shakeAt=-Infinity;shownPose=null
+    const u=unit(i);u.group.position.set(0,0,0);u.group.rotation.set(0,0,0)
+    arm(i,plans[i].weapon,true);u.rig.settlePreview();u.group.visible=true;last=performance.now();on=true;raf=requestAnimationFrame(frame)
+   }catch(e){off=true;rest();console.warn('pick preview off',e)}
+  },
+  finish(){
+   if(!on||!ready||!shownPose||quietMotion.matches||off)return false
+   stopDemo();particles=[];clearLayers();finishBase={...shownPose};mode='finish';step=age=0;begin=performance.now();last=begin;ghostAt=-Infinity;shakeAt=-Infinity
+   if(at===2&&units[at].rig.type()!=='pistol')arm(at,'pistol',true)
+   return true
   },
   stop(done){rest();if(done&&gl){gl.dispose();gl.forceContextLoss();gl=null;units.length=0}}
  }
 })()
 const pick1228=(()=>{
- const el=document.getElementById('pick1228'),row=el.querySelector('.row'),go=document.getElementById('pickGo1228');let at=0
+ const el=document.getElementById('pick1228'),row=el.querySelector('.row'),go=document.getElementById('pickGo1228');let at=0;let launchTimer=0;const goLabel=go.textContent
  const base=ROSTER[0],num=t=>parseFloat(t)
  // Every number is compared with Mini Bot as shown on screen, so equal texts never get a mark.
  const mark=(t,b)=>num(t)===num(b)?t:'<em class="'+(num(t)>num(b)?'up':'dn')+'">'+t+'<u>'+(num(t)>num(b)?'▲':'▼')+'</u></em>'
@@ -12224,15 +12370,30 @@ const pick1228=(()=>{
    +bar('체력',h.hp[0],125,h.hp[0]+'',base.hp[0]+'')+bar('속도',h.speed,.105,(h.speed*60).toFixed(1),(base.speed*60).toFixed(1))
    +'<span class="cap">무기가 1초 동안 주는 피해</span>'+gun('권총','pistol',h,'탄약')+gun('칼','knife',h,'거리')+gun('소총','rifle',h,'탄약')
   b.onclick=()=>aim(i);b.ondblclick=start;row.appendChild(b);return b})
- function aim(i){at=(i+3)%3;cards.forEach((c,j)=>{c.setAttribute('aria-checked',String(j===at));c.tabIndex=j===at?0:-1});cards[at].focus({preventScroll:true});show1231.pick(at,cards[at])}
- function start(){if(preparing||isGameStarted)return;el.hidden=true;show1231.stop(true);become1228(ROSTER[at].id);startGame()}
- function open(){if(preparing||isGameStarted)return;el.hidden=false;aim(at)}
- function close(){el.hidden=true;show1231.stop();document.getElementById('launch8').focus()}
+ function cancelLaunch(){if(launchTimer)clearTimeout(launchTimer);launchTimer=0;go.textContent=goLabel}
+ function aim(i,force=false){
+  const next=(i+3)%3
+  if(launchTimer&&!force&&next===at)return
+  const replay=force||next!==at||!!launchTimer
+  cancelLaunch();at=next
+  cards.forEach((c,j)=>{c.setAttribute('aria-checked',String(j===at));c.tabIndex=j===at?0:-1});cards[at].focus({preventScroll:true})
+  if(replay)show1231.pick(at,cards[at])
+ }
+ function enter(){cancelLaunch();if(el.hidden||preparing||isGameStarted)return;el.hidden=true;show1231.stop(true);become1228(ROSTER[at].id);startGame()}
+ function start(){
+  if(el.hidden||preparing||isGameStarted)return
+  if(launchTimer){enter();return} // second press / Enter skips the finish immediately
+  AudioEngine.init()
+  if(!show1231.finish()){enter();return}
+  go.textContent='건너뛰고 시작';launchTimer=setTimeout(enter,540)
+ }
+ function open(){if(preparing||isGameStarted)return;AudioEngine.init();el.hidden=false;aim(at,true)}
+ function close(){cancelLaunch();el.hidden=true;show1231.stop();document.getElementById('launch8').focus()}
  go.onclick=start;document.getElementById('pickBack1228').onclick=close
  addEventListener('keydown',e=>{
   if(el.hidden||e.ctrlKey||e.metaKey||e.altKey)return
   const n=/^(?:Digit|Numpad)([1-3])$/.exec(e.code)?.[1],step={ArrowLeft:-1,ArrowRight:1}[e.key],onCard=cards.includes(document.activeElement)
-  if(n)aim(n-1);else if(step)aim(at+step);else if(e.key==='Escape')close();else if(e.key==='Enter'&&onCard){if(!e.repeat)start()}else return
+  if(n)aim(n-1);else if(step)aim(at+step);else if(e.key==='Escape')close();else if(e.key==='Enter'&&(onCard||document.activeElement===go||(launchTimer&&document.activeElement!==document.getElementById('pickBack1228')))){if(!e.repeat)start()}else return
   e.preventDefault();e.stopImmediatePropagation()
  },true)
  return {open,start,aim}
