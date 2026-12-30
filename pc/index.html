@@ -12160,20 +12160,8 @@ function volt940(enemy){
 // The preview owns its renderer, effects, clock and RAF; it never changes player stats or weapons.
 const show1231=(()=>{
  const T=THREE
- const plans=[
-  {duration:2800,weapon:'pistol',events:[[480,'shot'],[810,'knife'],[1240,'slash'],[1640,'rifle'],[2070,'shot'],[2250,'shot'],[2430,'shot']],
-   yaw:[[0,-Math.PI*2+.25],[430,.44],[740,.44],[1240,.85],[1530,.36],[2040,.28],[2550,.25],[2800,0]],
-   x:[[0,0],[2800,0]],y:[[0,.21],[430,0],[2800,0]],pitch:[[0,0],[2800,0]],far:[[0,7.2],[810,7.2],[1240,8.4],[1640,7.7],[2050,8.3],[2800,7.6]],walk:[-1,-1]},
-  {duration:2400,weapon:'knife',events:[[0,'dash'],[500,'slash'],[850,'rifle'],[1290,'shot'],[1455,'shot'],[1620,'shot'],[1785,'shot']],
-   yaw:[[0,.95],[360,.78],[500,1.04],[805,.26],[1240,.63],[1900,.46],[2400,.24]],
-   x:[[0,-1.35],[360,.32],[830,.2],[1240,.12],[1840,-.48],[2400,0]],y:[[0,.06],[360,0],[2400,0]],
-   pitch:[[0,.22],[340,.16],[790,.03],[1240,-.08],[1840,.04],[2400,.12]],far:[[0,9.5],[360,8.4],[850,8.6],[1240,9],[2400,8.3]],walk:[1180,1860]},
-  {duration:3000,weapon:'pistol',events:[[480,'land'],[930,'lift'],[1680,'heavy']],
-   yaw:[[0,.42],[480,.42],[930,.62],[1550,.28],[1830,.22],[3000,.12]],
-   x:[[0,0],[3000,0]],y:[[0,1.35],[480,0],[580,-.10],[770,0],[3000,0]],
-   pitch:[[0,0],[480,.12],[770,.05],[930,.06],[1550,-.12],[1680,-.12],[1770,-.25],[2050,-.025],[3000,.035]],
-   far:[[0,9.8],[480,8.4],[930,8],[1680,8],[3000,7.9]],walk:[-1,-1]}
- ]
+ const plans=[0,1,2].map(()=>({duration:3600,weapon:'pistol',events:[],
+   yaw:[[0,0],[3600,Math.PI*2]],x:[[0,0],[3600,0]],y:[[0,0],[3600,0]],pitch:[[0,0],[3600,0]],far:[[0,8.6],[3600,8.6]],walk:[-1,-1]}))
  let gl=null,world,eye,fxCanvas,ghostCanvas,fx,ghost,off=false,on=false,raf=0,at=-1,pic=null
  let age=0,begin=null,last=0,step=0,mode='idle',ready=false,particles=[],finishBase=null,lastSize='',ghostAt=0,shakeAt=-Infinity
  const units=[]
@@ -12192,6 +12180,10 @@ const show1231=(()=>{
  function unit(i){
   if(units[i])return units[i]
   const group=new T.Group(),bodyGroup=new T.Group(),headGroup=new T.Group();group.add(bodyGroup);bodyGroup.add(headGroup);world.add(group)
+  const disc=new T.Mesh(new T.CylinderGeometry(1.08,1.16,.16,48),new T.MeshStandardMaterial({color:0x22344f,metalness:.55,roughness:.38}))
+  disc.position.y=-.08;group.add(disc)
+  const rim=new T.Mesh(new T.TorusGeometry(1.08,.035,10,64),new T.MeshStandardMaterial({color:new T.Color(ROSTER[i].tone),emissive:new T.Color(ROSTER[i].tone),emissiveIntensity:.45,metalness:.35,roughness:.3}))
+  rim.rotation.x=Math.PI/2;rim.position.y=.005;group.add(rim)
   const owner={group,bodyGroup,headGroup,preview:true,spawnMorphParticles(){}}
   return units[i]={group,owner,rig:arenaRig(owner),legs:[]}
  }
@@ -12287,7 +12279,6 @@ const show1231=(()=>{
   // Retain the existing attack/movement clips. Emphasize the heavy shot and braced thighs locally.
   if(!finish&&at===2&&t>=1680&&t<1990){const q=(t-1680)/310;u.group.position.z=-.30*Math.sin(Math.PI*q)}
   unbrace(u);u.rig.tick(walk);u.rig.companion.visible=false
-  if(at===2)brace(u,finish?1:ease((t-480)/450))
   return {yaw,x,y,pitch,far}
  }
  let shownPose=null
@@ -12344,12 +12335,7 @@ const show1231=(()=>{
     arm(i,plans[i].weapon,true);u.rig.settlePreview();u.group.visible=true;last=performance.now();on=true;raf=requestAnimationFrame(frame)
    }catch(e){off=true;rest();console.warn('pick preview off',e)}
   },
-  finish(){
-   if(!on||!ready||!shownPose||quietMotion.matches||off)return false
-   stopDemo();particles=[];clearLayers();finishBase={...shownPose};mode='finish';step=age=0;begin=performance.now();last=begin;ghostAt=-Infinity;shakeAt=-Infinity
-   if(at===2&&units[at].rig.type()!=='pistol')arm(at,'pistol',true)
-   return true
-  },
+  finish(){return false},
   stop(done){rest();if(done&&gl){gl.dispose();gl.forceContextLoss();gl=null;units.length=0}}
  }
 })()
