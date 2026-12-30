@@ -912,7 +912,7 @@ body.intro983 :is(#ui-layer,#boss-hud,#boss-indicator,#game-timer,#boss-timer-di
 #pick1228 .live1231{z-index:1}
 #pick1228 .fx1231{z-index:2}
 @keyframes idlePick1231{0%,100%{background-position:50% calc(50% - 1px)}50%{background-position:50% calc(50% + 1px)}}
-#pick1228 .card[aria-checked=false] .pic{animation:idlePick1231 3.4s ease-in-out infinite}
+#pick1228 .card .pic{animation:none}
 #pick1228 .card[aria-checked=false]:nth-child(2) .pic{animation-delay:-.9s;animation-duration:2.7s}
 #pick1228 .card[aria-checked=false]:nth-child(3) .pic{animation-delay:-1.8s;animation-duration:4.2s}
 @media(prefers-reduced-motion:reduce){#pick1228 .card[aria-checked=false] .pic{animation:none}}
@@ -12326,16 +12326,7 @@ const show1231=(()=>{
   particles=[];clearLayers();stopDemo()
  }
  return {
-  pick(i,card){
-   rest();if(off||quietMotion.matches)return
-   try{
-    if(!gl)build()
-    for(const h of ROSTER)kit1231(h.id)
-    at=i;pic=card.querySelector('.pic');age=step=0;begin=null;mode='action';lastSize='';ghostAt=-Infinity;shakeAt=-Infinity;shownPose=null
-    const u=unit(i);u.group.position.set(0,0,0);u.group.rotation.set(0,0,0)
-    arm(i,plans[i].weapon,true);u.rig.settlePreview();u.group.visible=true;u.discGroup.visible=true;last=performance.now();on=true;raf=requestAnimationFrame(frame)
-   }catch(e){off=true;rest();console.warn('pick preview off',e)}
-  },
+  pick(i,card){rest()},
   finish(){return false},
   stop(done){rest();if(done&&gl){gl.dispose();gl.forceContextLoss();gl=null;units.length=0}}
  }
