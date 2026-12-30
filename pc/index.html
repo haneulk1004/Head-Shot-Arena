@@ -901,7 +901,7 @@ body.intro983 :is(#ui-layer,#boss-hud,#boss-indicator,#game-timer,#boss-timer-di
 #pick1228 .row{display:flex;gap:clamp(10px,1.4vw,26px);align-items:stretch;justify-content:center}
 #pick1228 .card{--c:#5ce7ff;width:clamp(210px,24vw,370px);display:flex;flex-direction:column;padding:0 0 1.6vh;border:2px solid #2e4365;border-radius:14px;background:#0d192cf2;color:inherit;font:inherit;text-align:left;cursor:pointer;box-shadow:none;overflow:hidden}
 #pick1228 .card:hover{border-color:#6c88b4}
-#pick1228 .card[aria-checked=true]{border-color:var(--c);background:#132542;box-shadow:0 0 0 2px var(--c)}
+#pick1228 .card[aria-checked=true],#pick1228 .card.selected{border-color:var(--c);background:#132542;box-shadow:0 0 0 2px var(--c)}
 #pick1228 .card:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #pick1228 .pic{display:block;height:clamp(84px,calc(60vh - 290px),320px);background:#1b2c49 center/contain no-repeat}
 #pick1228 .pic{position:relative}
@@ -12345,14 +12345,14 @@ const pick1228=(()=>{
   b.innerHTML='<span class="pic" style="background-image:url('+(heroPics[h.id]?.card||'')+')"></span><span class="nm">'+h.name+'<small>'+h.en+'</small></span><span class="role">'+h.role+'</span>'
    +bar('체력',h.hp[0],125,h.hp[0]+'',base.hp[0]+'')+bar('속도',h.speed,.105,(h.speed*60).toFixed(1),(base.speed*60).toFixed(1))
    +'<span class="cap">무기가 1초 동안 주는 피해</span>'+gun('권총','pistol',h,'탄약')+gun('칼','knife',h,'거리')+gun('소총','rifle',h,'탄약')
-  b.onclick=()=>aim(i);b.ondblclick=start;row.appendChild(b);return b})
+  b.onpointerdown=()=>aim(i);b.onclick=()=>aim(i);b.ondblclick=start;row.appendChild(b);return b})
  function cancelLaunch(){if(launchTimer)clearTimeout(launchTimer);launchTimer=0;go.textContent=goLabel}
  function aim(i,force=false){
   const next=(i+3)%3
   if(launchTimer&&!force&&next===at)return
   const replay=force||next!==at||!!launchTimer
   cancelLaunch();at=next
-  cards.forEach((c,j)=>{c.setAttribute('aria-checked',String(j===at));c.tabIndex=j===at?0:-1});cards[at].focus({preventScroll:true})
+  cards.forEach((c,j)=>{c.setAttribute('aria-checked',String(j===at));c.classList.toggle('selected',j===at);c.tabIndex=j===at?0:-1});cards[at].focus({preventScroll:true})
   if(replay)show1231.pick(at,cards[at])
  }
  function enter(){cancelLaunch();if(el.hidden||preparing||isGameStarted)return;el.hidden=true;show1231.stop(true);become1228(ROSTER[at].id);startGame()}
