@@ -4,16 +4,22 @@
 
 ## 지금 플레이하기
 
-| 🖥️ PC · v9.38.0 |
+| 🖥️ PC · v9.40.0 |
 | :---: |
 | **[PC로 플레이](https://haneulk1004.github.io/Head-Shot-Arena/pc/)** |
 | 키보드 조작 |
 
-[PC 버전 설명](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.38.0/V9.38.0.md) · [PC 파일 내려받기와 실행 안내](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.38.0#readme)
+[PC 버전 설명](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.40.0/V9.40.0.md) · [PC 파일 내려받기와 실행 안내](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.40.0#readme)
+
+![미니봇, 제피르, 볼더 중 한 명을 고르는 화면](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.40.0/images/select.jpg)
+
+시작할 때 미니봇, 제피르, 볼더 중 한 명을 고를 수 있습니다. 진화한 몸, 무기 머리, 적과 보스, 동료 로봇의 모습도 모두 새로 만들었습니다.
+
+## [이전 보관판 v9.38.0 · 얼어붙은 연구소와 글라시어](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.38.0#readme)
 
 ![글라시어의 얼음 드릴, 냉기포, 얼음벽](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.38.0/images/glacier.jpg)
 
-PC 버전에 눈 내리는 다섯 번째 스테이지와 보스 글라시어가 나왔습니다. 대시로 공격을 피하고, 스테이지마다 다른 목표를 끝내며 보스를 준비하세요.
+눈 내리는 다섯 번째 스테이지와 보스 글라시어가 나온 버전입니다. 대시로 공격을 피하고, 스테이지마다 다른 목표를 끝내며 보스를 준비하세요.
 
 ## [이전 보관판 v9.29.0 · PC와 모바일](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.29.0#readme)
 
@@ -76,7 +82,7 @@ PC와 모바일 버전을 처음 나눈 버전입니다. 지금 모바일 버전
 
 | 아레나 생존 모드 |
 | --- |
-| **[v9.38.0 · 최신 PC 버전](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.38.0)** · **[v9.29.0 · 최신 모바일 버전](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.29.0)** |
+| **[v9.40.0 · 최신 PC 버전](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.40.0)** · [v9.38.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.38.0) · **[v9.29.0 · 최신 모바일 버전](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.29.0)** |
 | [v9.28.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.28.0) · [v9.24.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.24.0) · [v9.22.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.22.0) · [v9.10.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.10.0) · [v9.5.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.5.0) · [v9.1.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.1.0-standalone) · [v9.0.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.0.0) |
 | [v8.8.3](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.8.3) · [v8.6.0 시연](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.6.0-preview) · [v8.5.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.5.0) · [V8.4.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival/versions/v8.4.0) |
 | [V7.3 보관판](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-survival/index.html) |
@@ -88,17 +94,18 @@ PC와 모바일 버전을 처음 나눈 버전입니다. 지금 모바일 버전
 
 |  | [아레나 생존 모드](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-survival#readme) |
 | --- | --- |
-| 최신 버전 | **[PC v9.38.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.38.0)** · **[모바일 v9.29.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.29.0)** |
+| 최신 버전 | **[PC v9.40.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.40.0)** · **[모바일 v9.29.0](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.29.0)** |
 | 목표 | 적 무리 속에서 최대한 오래 살아남아 최고 점수에 도전 |
 | 특징 | 전장 5곳(모바일 4곳), 진화 단계별 공격 외형 16종, 보스 장갑 파괴와 폭주 연습 |
 | 이동과 공격 | WASD·방향키·왼쪽 드래그로 이동 · 자동 공격 · 무기 교체 1~4 또는 버튼 터치 |
 | 성장과 보급 | 레벨업 강화 선택 · 보스 코어를 모아 HYBRID, TITAN, OVERLORD로 진화 |
 | 적 종류 | 추격형·중장갑형·고속형·치유형, 보스 인페르노·몰튼 타이탄·볼트 레비아탄·네메시스·글라시어(PC) |
 | 개발 브랜치 | [`arena-v9-dev`](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev) |
-| 안내 | [아레나 생존 모드 실행 및 조작법](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.38.0#readme) |
+| 안내 | [아레나 생존 모드 실행 및 조작법](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.40.0#readme) |
 
 ## 버전 기록
 
+- [v9.40.0](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.40.0/V9.40.0.md) PC: 캐릭터 3명 선택, 진화와 무기 머리, 적과 보스, 동료 로봇의 새 모습
 - [v9.38.0](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.38.0/V9.38.0.md) PC: 스테이지 5와 보스 글라시어, 대시, 스테이지별 목표, 경고 자막, 새 피해 숫자
 - [v9.29.0](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.29.0/V9.29.0.md) PC와 모바일 버전 분리, 웹 버전 용량 줄이기
 - [v9.28.0](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.28.0/V9.28.0.md) 스테이지 4 거대 로봇 무덤, 새 네메시스, 강화 카드와 무기 그림
