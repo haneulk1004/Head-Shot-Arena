@@ -12160,8 +12160,8 @@ function volt940(enemy){
 // The preview owns its renderer, effects, clock and RAF; it never changes player stats or weapons.
 const show1231=(()=>{
  const T=THREE
- const plans=[0,1,2].map(()=>({duration:7000,weapon:'pistol',events:[],
-   yaw:[[0,Math.PI/2],[7000,Math.PI/2]],x:[[0,0],[7000,0]],y:[[0,0],[7000,0]],pitch:[[0,0],[7000,0]],far:[[0,8.6],[6000,8.6]],walk:[0,7000]}))
+ const plans=[0,1,2].map(()=>({duration:100,weapon:'pistol',events:[],
+   yaw:[[0,-.65],[100,-.65]],x:[[0,0],[100,0]],y:[[0,0],[100,0]],pitch:[[0,0],[100,0]],far:[[0,7.6],[100,7.6]],walk:[-1,-1]}))
  let gl=null,world,eye,fxCanvas,ghostCanvas,fx,ghost,off=false,on=false,raf=0,at=-1,pic=null
  let age=0,begin=null,last=0,step=0,mode='idle',ready=false,particles=[],finishBase=null,lastSize='',ghostAt=0,shakeAt=-Infinity
  const units=[]
@@ -12274,9 +12274,7 @@ const show1231=(()=>{
    else if(at===1){const aspect=pic.clientWidth/Math.max(1,pic.clientHeight),edge=far*Math.max(1,1.25/aspect)*Math.tan(11*Math.PI/180)*aspect;x+=(edge+1.6+Math.abs(b.x))*ease(Math.min(1,elapsed*1.35));pitch=.25;walk=true}
    else{y+=along([[0,0],[80,.19],[160,-.10],[300,0],[540,0]],t);pitch+=along([[0,0],[80,-.10],[160,.28],[300,.05],[540,0]],t)}
   }
-  let z=0
-  if(!finish){const q=Math.min(1,t/p.duration),a=Math.PI*2*(q-Math.sin(Math.PI*2*q)/(Math.PI*2)*.3);x=Math.sin(a)*.55;z=Math.cos(a)*.55;yaw=a+Math.PI/2}
-  u.group.rotation.set(pitch,yaw,0);u.group.position.set(x,y,z)
+  u.group.rotation.set(pitch,yaw,0);u.group.position.set(x,y,0)
   // Retain the existing attack/movement clips. Emphasize the heavy shot and braced thighs locally.
   if(!finish&&at===2&&t>=1680&&t<1990){const q=(t-1680)/310;u.group.position.z=-.30*Math.sin(Math.PI*q)}
   unbrace(u);u.rig.tick(walk);u.rig.companion.visible=false
@@ -12326,7 +12324,16 @@ const show1231=(()=>{
   particles=[];clearLayers();stopDemo()
  }
  return {
-  pick(i,card){rest()},
+  pick(i,card){
+   rest();if(off||quietMotion.matches)return
+   try{
+    if(!gl)build()
+    for(const h of ROSTER)kit1231(h.id)
+    at=i;pic=card.querySelector('.pic');age=step=0;begin=null;mode='action';lastSize='';ghostAt=-Infinity;shakeAt=-Infinity;shownPose=null
+    const u=unit(i);u.group.position.set(0,0,0);u.group.rotation.set(0,-.65,0)
+    arm(i,plans[i].weapon,true);u.rig.settlePreview();u.group.visible=true;u.discGroup.visible=false;last=performance.now();on=true;raf=requestAnimationFrame(frame)
+   }catch(e){off=true;rest();console.warn('pick preview off',e)}
+  },
   finish(){return false},
   stop(done){rest();if(done&&gl){gl.dispose();gl.forceContextLoss();gl=null;units.length=0}}
  }
