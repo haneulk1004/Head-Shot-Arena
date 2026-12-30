@@ -12330,16 +12330,7 @@ const show1231=(()=>{
   particles=[];clearLayers();stopDemo()
  }
  return {
-  pick(i,card){
-   if(off)return
-   rest();at=i;pic=card.querySelector('.pic')
-   if(quietMotion.matches)return
-   if(!gl)build()
-   const u=unit(i);units.forEach((x,j)=>{if(x){x.group.visible=j===i;x.discGroup.visible=false}})
-   arm(i,plans[i].weapon,true)
-   mode='action';age=0;begin=null;last=0;step=0;particles=[];shownPose=null;lastSize='';shakeAt=-Infinity
-   on=true;raf=requestAnimationFrame(frame)
-  },
+  pick(i,card){rest()},
   finish(){return false},
   stop(done){rest();if(done&&gl){gl.dispose();gl.forceContextLoss();gl=null;units.length=0}}
  }
