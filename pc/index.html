@@ -12160,8 +12160,11 @@ function volt940(enemy){
 // The preview owns its renderer, effects, clock and RAF; it never changes player stats or weapons.
 const show1231=(()=>{
  const T=THREE
- const plans=[0,1,2].map(()=>({duration:100,weapon:'pistol',events:[],
-   yaw:[[0,-.65],[100,-.65]],x:[[0,0],[100,0]],y:[[0,0],[100,0]],pitch:[[0,0],[100,0]],far:[[0,7.6],[100,7.6]],walk:[-1,-1]}))
+ const plans=[
+  {duration:1600,weapon:'pistol',events:[[900,'balance']],yaw:[[0,-.65],[1600,-.65]],x:[[0,0],[1600,0]],y:[[0,0],[1600,0]],pitch:[[0,0],[1600,0]],roll:[[0,0],[300,-.07],[600,.07],[900,0],[1600,0]],far:[[0,7.6],[1600,7.6]],walk:[-1,-1]},
+  {duration:1600,weapon:'pistol',events:[[120,'scan'],[620,'scan']],yaw:[[0,-.65],[180,-1.02],[480,-1.02],[680,-.28],[980,-.28],[1250,-.65],[1600,-.65]],x:[[0,0],[1600,0]],y:[[0,0],[1600,0]],pitch:[[0,0],[1600,0]],roll:[[0,0],[1600,0]],far:[[0,7.6],[1600,7.6]],walk:[-1,-1]},
+  {duration:2200,weapon:'pistol',events:[[760,'brace']],yaw:[[0,-.65],[2200,-.65]],x:[[0,0],[2200,0]],y:[[0,0],[760,-.07],[1500,-.07],[2200,0]],pitch:[[0,0],[760,.13],[1500,.13],[2200,0]],roll:[[0,0],[2200,0]],far:[[0,7.9],[2200,7.9]],walk:[-1,-1]}
+ ]
  let gl=null,world,eye,fxCanvas,ghostCanvas,fx,ghost,off=false,on=false,raf=0,at=-1,pic=null
  let age=0,begin=null,last=0,step=0,mode='idle',ready=false,particles=[],finishBase=null,lastSize='',ghostAt=0,shakeAt=-Infinity
  const units=[]
@@ -12219,6 +12222,9 @@ const show1231=(()=>{
   else if(kind==='slash'){u.rig.strike();audio(()=>saberSwing(true))}
   else if(kind==='dash'){emit('dash',t);cue('dash')}
   else if(kind==='land'){emit('land',t);cue('slam')}
+  else if(kind==='balance'){emit('morph',t);cue('servo86')}
+  else if(kind==='scan'){emit('dash',t);cue('dash')}
+  else if(kind==='brace'){emit('land',t);cue('slam')}
   else if(kind==='lift')cue('servo86')
   else if(kind==='load')cue('load882')
  }
@@ -12266,7 +12272,7 @@ const show1231=(()=>{
  }
  function pose(u,p,t){
   const finish=mode==='finish',elapsed=finish?Math.min(1,t/540):0
-  let yaw=along(p.yaw,t),x=along(p.x,t),y=along(p.y,t),pitch=along(p.pitch,t),far=along(p.far,t),walk=t>p.walk[0]&&t<p.walk[1]&&p.walk[0]>=0
+  let yaw=along(p.yaw,t),x=along(p.x,t),y=along(p.y,t),pitch=along(p.pitch,t),roll=along(p.roll,t),far=along(p.far,t),walk=t>p.walk[0]&&t<p.walk[1]&&p.walk[0]>=0
   if(finish){
    const b=finishBase
    yaw=b.yaw;x=b.x;y=b.y;pitch=b.pitch;far=b.far;walk=false
@@ -12274,11 +12280,11 @@ const show1231=(()=>{
    else if(at===1){const aspect=pic.clientWidth/Math.max(1,pic.clientHeight),edge=far*Math.max(1,1.25/aspect)*Math.tan(11*Math.PI/180)*aspect;x+=(edge+1.6+Math.abs(b.x))*ease(Math.min(1,elapsed*1.35));pitch=.25;walk=true}
    else{y+=along([[0,0],[80,.19],[160,-.10],[300,0],[540,0]],t);pitch+=along([[0,0],[80,-.10],[160,.28],[300,.05],[540,0]],t)}
   }
-  u.group.rotation.set(pitch,yaw,0);u.group.position.set(x,y,0)
+  u.group.rotation.set(pitch,yaw,roll);u.group.position.set(x,y,0)
   // Retain the existing attack/movement clips. Emphasize the heavy shot and braced thighs locally.
   if(!finish&&at===2&&t>=1680&&t<1990){const q=(t-1680)/310;u.group.position.z=-.30*Math.sin(Math.PI*q)}
-  unbrace(u);u.rig.tick(walk);u.rig.companion.visible=false
-  return {yaw,x,y,pitch,far}
+  unbrace(u);u.rig.tick(walk);if(at===2)brace(u,Math.min(1,Math.max(0,pitch/.13)));u.rig.companion.visible=false
+  return {yaw,x,y,pitch,roll,far}
  }
  let shownPose=null
  function paint(now){
@@ -12307,7 +12313,7 @@ const show1231=(()=>{
   eye.aspect=w/h;eye.position.set(shake,center+d*.27+shake,d);eye.lookAt(0,center,0);eye.updateProjectionMatrix()
   gl.render(world,eye)
   if(canvas.parentNode!==pic){pic.append(ghostCanvas,canvas,fxCanvas);pic.classList.add('moving1231')}
-  if(mode!=='idle')effects(u,w,h,age,dt,at===1&&(mode==='finish'||age<400||age>1180&&age<1870))
+  if(mode!=='idle')effects(u,w,h,age,dt,false)
   // Warm the selected rig at age 0; shader/render startup must not consume its entrance or cues.
   if(first){begin=last=performance.now();ready=true}
  }
@@ -12324,7 +12330,16 @@ const show1231=(()=>{
   particles=[];clearLayers();stopDemo()
  }
  return {
-  pick(i,card){rest()},
+  pick(i,card){
+   if(off)return
+   rest();at=i;pic=card.querySelector('.pic')
+   if(quietMotion.matches)return
+   if(!gl)build()
+   const u=unit(i);units.forEach((x,j)=>{if(x){x.group.visible=j===i;x.discGroup.visible=false}})
+   arm(i,plans[i].weapon,true)
+   mode='action';age=0;begin=null;last=0;step=0;particles=[];shownPose=null;lastSize='';shakeAt=-Infinity
+   on=true;raf=requestAnimationFrame(frame)
+  },
   finish(){return false},
   stop(done){rest();if(done&&gl){gl.dispose();gl.forceContextLoss();gl=null;units.length=0}}
  }
