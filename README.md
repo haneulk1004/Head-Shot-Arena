@@ -6,22 +6,22 @@
 
 ## 지금 플레이하기
 
-| 🖥️ PC · v9.38.0 |
+| 🖥️ PC · v9.40.0 |
 | :---: |
 | **[PC로 플레이](https://haneulk1004.github.io/Head-Shot-Arena/pc/)** |
 | 키보드 조작 |
 
-[PC 버전 설명](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.38.0/V9.38.0.md) · [PC 파일 내려받기와 실행 안내](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.38.0#readme) · [모바일 안내](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.29.0#readme)
+[PC 버전 설명](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.40.0/V9.40.0.md) · [PC 파일 내려받기와 실행 안내](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.40.0#readme) · [모바일 안내](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.29.0#readme)
+
+![미니봇, 제피르, 볼더 중 한 명을 고르는 화면](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.40.0/images/select.jpg)
+
+시작할 때 미니봇, 제피르, 볼더 중 한 명을 고를 수 있습니다. 진화한 몸, 무기 머리, 적과 보스, 동료 로봇의 모습도 모두 새로 만들었습니다.
+
+## [이전 보관판 v9.38.0 · 얼어붙은 연구소와 글라시어](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.38.0#readme)
 
 ![글라시어의 얼음 드릴, 냉기포, 얼음벽](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.38.0/images/glacier.jpg)
 
-PC 버전에 눈 내리는 다섯 번째 스테이지와 보스 글라시어가 나왔습니다. 대시로 공격을 피하고, 스테이지마다 다른 목표를 끝내며 보스를 준비하세요.
-
-## [새 캐릭터 모델 · 제작 중](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/characters#readme)
-
-미니봇, 일반 적 6종, 보스 5종을 직접 그린 그림에 맞춰 다시 만들고 있습니다. 아직 게임에는 들어가지 않았습니다.
-
-![새 캐릭터 전체 모습](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/characters/images/overview.jpg)
+눈 내리는 다섯 번째 스테이지와 보스 글라시어가 나온 버전입니다. 대시로 공격을 피하고, 스테이지마다 다른 목표를 끝내며 보스를 준비하세요.
 
 ## [이전 보관판 v9.29.0 · PC와 모바일](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.29.0#readme)
 
