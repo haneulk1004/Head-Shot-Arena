@@ -12324,16 +12324,7 @@ const show1231=(()=>{
   particles=[];clearLayers();stopDemo()
  }
  return {
-  pick(i,card){
-   rest();if(off||quietMotion.matches)return
-   try{
-    if(!gl)build()
-    for(const h of ROSTER)kit1231(h.id)
-    at=i;pic=card.querySelector('.pic');age=step=0;begin=null;mode='action';lastSize='';ghostAt=-Infinity;shakeAt=-Infinity;shownPose=null
-    const u=unit(i);u.group.position.set(0,0,0);u.group.rotation.set(0,-.65,0)
-    arm(i,plans[i].weapon,true);u.rig.settlePreview();u.group.visible=true;u.discGroup.visible=false;last=performance.now();on=true;raf=requestAnimationFrame(frame)
-   }catch(e){off=true;rest();console.warn('pick preview off',e)}
-  },
+  pick(i,card){rest()},
   finish(){return false},
   stop(done){rest();if(done&&gl){gl.dispose();gl.forceContextLoss();gl=null;units.length=0}}
  }
