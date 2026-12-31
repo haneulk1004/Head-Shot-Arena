@@ -47,6 +47,14 @@
 
 Node.js로 이 폴더에서 실행합니다.
 
+모든 검사를 동시에 실행합니다. 하나라도 실패하면 실패로 끝납니다.
+
+```sh
+node run-tests.cjs
+```
+
+하나씩 실행하려면 다음을 씁니다.
+
 ```sh
 export EDITION=pc
 for t in tests/*.cjs; do case "$t" in tests/evolution990.cjs|tests/view922.cjs) ;; *) node "$t" || exit 1;; esac; done
