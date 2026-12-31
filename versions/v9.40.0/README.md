@@ -30,6 +30,17 @@
 
 `#winter`를 붙이면 스테이지 5의 첫 목표부터 시작합니다.
 
+이 버전만 받으려면 전체 복제 대신 다음을 씁니다.
+
+```sh
+git clone --filter=blob:none --no-checkout --single-branch -b arena-v9-dev https://github.com/haneulk1004/Head-Shot-Arena.git
+cd Head-Shot-Arena
+git sparse-checkout set --no-cone /versions/v9.40.0/ /AGENTS.md /README.md
+git checkout arena-v9-dev
+```
+
+Windows의 Git Bash에서는 먼저 `export MSYS_NO_PATHCONV=1`을 실행합니다.
+
 ## 조작 방법
 
 | 동작 | 키 |
