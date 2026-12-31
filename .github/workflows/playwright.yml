@@ -1,7 +1,9 @@
 name: playwright
 on:
   push:
+    paths-ignore: ['pc/**', 'shared/**', 'versions/**', 'characters/**', '.agents/**', '**.md']
   pull_request:
+    paths-ignore: ['pc/**', 'shared/**', 'versions/**', 'characters/**', '.agents/**', '**.md']
 jobs:
   test:
     runs-on: ubuntu-latest
