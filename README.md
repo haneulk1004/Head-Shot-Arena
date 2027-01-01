@@ -2,18 +2,18 @@
 
 무기를 바꾸면 로봇의 머리가 그 무기로 변합니다. 적이 몰리면 스컬로 변신해 머리 자체를 던져 보세요.
 
-## 지금 플레이하기
+## PC 전용 · V9.40.0
 
-| 🖥️ PC · v9.40.0 |
-| :---: |
-| **[PC로 플레이](https://haneulk1004.github.io/Head-Shot-Arena/pc/)** |
-| 키보드 조작 |
+**[웹에서 바로 플레이](https://haneulk1004.github.io/Head-Shot-Arena/pc/)** · [PC판 다운로드 · HTML 약 44.8MB](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.40.0/pc/index.html) · [조작법과 보스전 연습 안내](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.40.0#readme)
 
-[PC 버전 설명](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.40.0/V9.40.0.md) · [PC 파일 내려받기와 실행 안내](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.40.0#readme)
+[![HEAD-SHOT ARENA · 스테이지 보스와 맞서는 제피르, 미니봇, 볼더](https://github.com/haneulk1004/Head-Shot-Arena/raw/main/pc/title-v13.webp)](https://haneulk1004.github.io/Head-Shot-Arena/pc/)
 
-![미니봇, 제피르, 볼더 중 한 명을 고르는 화면](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.40.0/images/select.jpg)
+## V9.40.0에서 달라진 점
 
-시작할 때 미니봇, 제피르, 볼더 중 한 명을 고를 수 있습니다. 진화한 몸, 무기 머리, 적과 보스, 동료 로봇의 모습도 모두 새로 만들었습니다.
+- **캐릭터와 드론** — 선택 화면에서 미니봇, 제피르, 볼더의 정지 그림을 비교하세요. 제피르와 볼더는 진화 단계에 따라 전용 드론의 모습도 4단계로 바뀝니다.
+- **보급품 찾기** — 청록 십자가는 체력, 주황 총알은 탄약, 보라 다이아몬드는 보스 코어입니다. 대형 보급품에는 빛기둥과 ‘보급품’ 표시가 뜹니다. 화면 밖으로 벗어나면 가장자리 화살표를 따라가세요.
+- **스테이지 1 전력 장치** — 장치마다 원 안에서 5초를 채우면 체력 5와 권총 5발, 라이플 10발을 회복합니다. 두 곳을 모두 켜면 인페르노 등장 연출이 끝난 뒤 15초 동안 공격력이 10% 오릅니다.
+- **스테이지 사운드** — 스테이지 1~5에 배경음악 5곡과 환경음 5개를 넣었습니다. 다음 스테이지로 이동할 때 두 곡이 자연스럽게 이어집니다.
 
 ## [이전 보관판 v9.38.0 · 얼어붙은 연구소와 글라시어](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.38.0#readme)
 
@@ -23,7 +23,7 @@
 
 ## [이전 보관판 v9.29.0 · PC와 모바일](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.29.0#readme)
 
-PC와 모바일 버전을 처음 나눈 버전입니다. 지금 모바일 버전이 이 버전입니다. [버전 설명](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.29.0/V9.29.0.md)
+PC와 모바일 버전을 처음 나눈 버전입니다. 모바일판은 과거 기록으로만 보관하며 현재는 PC판만 지원합니다. [버전 설명](https://github.com/haneulk1004/Head-Shot-Arena/blob/arena-v9-dev/versions/v9.29.0/V9.29.0.md)
 
 ## [이전 보관판 v9.28.0 · 거대 로봇 무덤과 새 네메시스](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.28.0#readme)
 
