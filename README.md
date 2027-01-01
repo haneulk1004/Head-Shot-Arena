@@ -4,11 +4,13 @@
 
 ## PC 전용 · V9.40.0
 
-**[웹에서 바로 플레이](https://haneulk1004.github.io/Head-Shot-Arena/pc/)** · [PC판 다운로드 · HTML 약 44.8MB](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.40.0/pc/index.html) · [조작법과 보스전 연습 안내](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.40.0#readme)
+**[웹에서 바로 플레이](https://haneulk1004.github.io/Head-Shot-Arena/pc/)** · [PC판 다운로드 · HTML 약 33.6MB](https://github.com/haneulk1004/Head-Shot-Arena/raw/arena-v9-dev/versions/v9.40.0/pc/index.html) · [조작법과 보스전 연습 안내](https://github.com/haneulk1004/Head-Shot-Arena/tree/arena-v9-dev/versions/v9.40.0#readme)
 
 [![HEAD-SHOT ARENA · 스테이지 보스와 맞서는 제피르, 미니봇, 볼더](https://github.com/haneulk1004/Head-Shot-Arena/raw/main/pc/title-v13.webp)](https://haneulk1004.github.io/Head-Shot-Arena/pc/)
 
 ## V9.40.0에서 달라진 점
+
+- **다운로드 용량 25% 감소** — PC판 HTML 파일을 44.76MB에서 33.59MB로 줄였습니다. 시작 그림은 2048×1152 해상도를 유지하고 캐릭터 색상 이미지 38개와 음원 10개를 압축했습니다.
 
 - **캐릭터와 드론** — 선택 화면에서 미니봇, 제피르, 볼더의 정지 그림을 비교하세요. 제피르와 볼더는 진화 단계에 따라 전용 드론의 모습도 4단계로 바뀝니다.
 - **보급품 찾기** — 청록 십자가는 체력, 주황 총알은 탄약, 보라 다이아몬드는 보스 코어입니다. 대형 보급품에는 빛기둥과 ‘보급품’ 표시가 뜹니다. 화면 밖으로 벗어나면 가장자리 화살표를 따라가세요.
